@@ -81,7 +81,7 @@ function openWindow(kind, file, w, h, opts = {}) {
   const win = new BrowserWindow({ ...baseWinOpts(w, h, opts.pos), ...(opts.win || {}) });
   wins[kind] = win;
   win.setAlwaysOnTop(true, opts.top || 'floating');
-  const query = { theme: process.env.DC_THEME || 'candy', ...(opts.query || {}) };
+  const query = { theme: process.env.DC_THEME || 'chrome', ...(opts.query || {}) };
   win.loadFile(path.join('windows', file), { query });
   win.once('ready-to-show', () => {
     if (win.isDestroyed()) return;
@@ -359,11 +359,9 @@ app.whenReady().then(() => {
       await sleep(1500);
       await js(wins.throw, `document.querySelectorAll('.chip')[1].click()`); // "지금 하고 있는 일"
       await sleep(1000);
-      for (let i = 0; i < 6; i++) {
-        await js(wins.throw, `document.getElementById('toss').click()`);
-        await sleep(1750);
-      }
-      await sleep(2600); // finish-cast → 결과 창 전환 대기
+      await js(wins.throw, `document.getElementById('draw').click()`); // 고양이가 여섯 효를 뽑는다
+      await sleep(6 * 900 + 1200); // 뽑기 완료 대기
+      await sleep(2200); // finish-cast → 결과 창 전환 대기
       for (let y = 0; y <= 1600 && wins.result; y += 40) {
         await js(wins.result, `document.getElementById('content').scrollTo({top:${y}})`);
         await sleep(90);

@@ -15,24 +15,23 @@
   .opt {
     -webkit-app-region: no-drag;
     flex: 1; min-width: 120px;
-    border: 2px solid var(--accent-soft);
+    border: 1px solid var(--line);
     border-radius: var(--radius-s);
     background: var(--card);
     font-family: var(--font);
-    font-size: 13px; font-weight: 700;
-    color: var(--ink);
+    font-size: 13px; font-weight: 600;
+    color: var(--ink-soft);
     padding: 12px 10px;
     cursor: pointer;
-    transition: transform .14s cubic-bezier(.34, 1.56, .64, 1);
+    transition: all .15s ease;
   }
-  :root[data-theme="pixel"] .opt { border: var(--btn-border); }
-  .opt:hover { transform: scale(1.03); }
-  .opt.on { border-color: var(--accent); background: var(--accent-soft); }
+  .opt:hover { color: var(--ink); border-color: var(--ink-soft); }
+  .opt.on { border-color: var(--accent); color: var(--ink); background: var(--accent-soft); font-weight: 700; }
   .toggle-row {
     display: flex; align-items: center; justify-content: space-between;
     background: var(--card); border-radius: var(--radius-s);
-    border: var(--border, none);
-    padding: 12px 14px; font-size: 13px; font-weight: 700;
+    border: 1px solid var(--line);
+    padding: 12px 14px; font-size: 13px; font-weight: 600;
   }
   .footer { padding: 18px 0 8px; }
   .privacy { font-size: 11px; color: var(--ink-soft); padding-bottom: 4px; }
@@ -46,7 +45,7 @@
 <div class="card">
   <div class="titlebar"></div>
   <div class="content">
-    <div class="hero">🪙</div>
+    <div style="display:flex;justify-content:center;padding-top:2px"><div id="cat" style="width:110px"></div></div>
     <h1 id="welcome"></h1>
     <div class="intro soft" id="intro"></div>
 
@@ -74,10 +73,12 @@
     <div class="privacy" id="privacy"></div>
   </div>
 </div>
+<script src="cat.js"></script>
 <script>
   const q = new URLSearchParams(location.search);
-  document.documentElement.dataset.theme = q.get('theme') || 'candy';
+  document.documentElement.dataset.theme = q.get('theme') || 'chrome';
   const $ = (id) => document.getElementById(id);
+  mountCat(document.getElementById('cat'));
   const state = { lang: 'ko', knockHour: 9, knockEnabled: true };
   let koStrings = null, enStrings = null;
 

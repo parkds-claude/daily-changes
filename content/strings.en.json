@@ -1,7 +1,6 @@
 {
   "app_name": "DailyChanges",
-  "tagline": "Six coin tosses, every morning",
-  "coin": "1cent",
+  "tagline": "One hexagram, every morning",
   "presets": [
     "The day ahead",
     "The work in front of me",
@@ -24,20 +23,24 @@
   },
   "knock": {
     "title": "Ready for today's hexagram?",
-    "sub": "Six coin tosses is all it takes",
+    "sub": "The cat will pick today's hexagram for you",
     "accept": "Let's cast",
     "dismiss": "Not today"
   },
   "throw": {
     "question_label": "What's on your mind?",
     "question_placeholder": "Type it, pick one, or leave it blank",
-    "skip": "Just toss",
-    "toss_button": "Toss the coins",
-    "toss_again": "Toss again",
-    "toss_count": "Toss {n} of 6",
-    "line_names": ["Line 1", "Line 2", "Line 3", "Line 4", "Line 5", "Line 6"],
-    "moving_badge": "Moving!",
-    "done": "Your hexagram is complete"
+    "draw_button": "Draw my hexagram",
+    "drawing": "Drawing",
+    "done": "Your hexagram is complete",
+    "line_names": [
+      "Line 1",
+      "Line 2",
+      "Line 3",
+      "Line 4",
+      "Line 5",
+      "Line 6"
+    ]
   },
   "result": {
     "hex_no": "Hexagram {n}",
@@ -66,12 +69,16 @@
   },
   "onboarding": {
     "welcome": "Hello!",
-    "intro": "Six coin tosses each morning\nto feel out the day ahead",
+    "intro": "A little cat draws your hexagram\nto feel out the day ahead",
     "lang_label": "Which language?",
-    "lang_ko": "한국어 (₩100 coin)",
-    "lang_en": "English (1¢ coin)",
+    "lang_ko": "한국어 (Korean)",
+    "lang_en": "English",
     "knock_label": "When should I knock each morning?",
-    "knock_choices": [8, 9, 10],
+    "knock_choices": [
+      8,
+      9,
+      10
+    ],
     "knock_off": "No knock, I'll come by myself",
     "autostart_label": "Start automatically at login?",
     "start": "Get started",

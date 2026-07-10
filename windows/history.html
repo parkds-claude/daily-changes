@@ -9,14 +9,14 @@
   .item {
     display: flex; align-items: center; gap: 13px;
     background: var(--card);
-    border: var(--border, none);
+    border: 1px solid var(--line);
     border-radius: var(--radius-s);
     padding: 12px 14px;
     margin-bottom: 8px;
     cursor: pointer;
-    transition: transform .13s cubic-bezier(.34, 1.56, .64, 1);
+    transition: border-color .15s ease;
   }
-  .item:hover { transform: scale(1.015); }
+  .item:hover { border-color: var(--ink-soft); }
   .item .glyph { font-size: 30px; color: var(--accent); line-height: 1; }
   .item .meta { flex: 1; min-width: 0; }
   .item .q {
@@ -37,7 +37,7 @@
     <h1 id="title"></h1>
     <div id="list"></div>
     <div class="empty" id="empty" style="display:none">
-      <div class="big">🪙</div>
+      <div class="big" style="color:var(--accent)">◯</div>
       <div id="empty-msg" style="font-weight:800"></div>
       <div class="soft" id="empty-sub" style="font-size:12.5px;margin-top:6px"></div>
     </div>
@@ -46,14 +46,14 @@
 </div>
 <script>
   const q = new URLSearchParams(location.search);
-  document.documentElement.dataset.theme = q.get('theme') || 'candy';
+  document.documentElement.dataset.theme = q.get('theme') || 'chrome';
   const $ = (id) => document.getElementById(id);
 
   (async () => {
     const init = await window.dc.invoke('get-init');
     const s = init.strings;
     const ko = init.lang === 'ko';
-    $('title').textContent = '📜 ' + s.history.title;
+    $('title').textContent = s.history.title;
     $('note').textContent = s.history.local_note;
 
     let items = [];

@@ -10,19 +10,18 @@
     padding: 6px 2px 16px;
   }
   .glyph {
-    font-size: 64px; line-height: 1;
+    font-size: 60px; line-height: 1;
     color: var(--accent);
-    filter: drop-shadow(0 3px 0 var(--accent-soft));
   }
-  .names .no { font-size: 11.5px; font-weight: 800; color: var(--ink-soft); letter-spacing: .06em; }
+  .names .no { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); letter-spacing: .14em; text-transform: uppercase; }
   .names h1 { margin: 2px 0; }
   .names .hanja { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
   .tagline {
-    background: var(--accent-soft);
-    border-radius: var(--radius-s);
-    padding: 12px 15px;
-    font-size: 14px; font-weight: 700;
-    margin-bottom: 14px;
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 14px;
+    font-size: 15px; font-weight: 700;
+    letter-spacing: -0.2px;
+    margin-bottom: 16px;
   }
   .qwas { font-size: 12px; color: var(--ink-soft); margin: -6px 0 14px; }
   .qwas b { color: var(--ink); }
@@ -31,31 +30,31 @@
   .minihex .hexline .seg { border-radius: 4px; }
   .minihex .hexlines { gap: 4px; }
   .minihex .hexline.moving::after { font-size: 11px; right: -15px; top: -2px; }
-  section { margin-bottom: 16px; }
-  section > h2 { margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  section { margin-bottom: 18px; }
   .gwasa { font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; margin-top: 6px; font-style: italic; }
   ul.plain { list-style: none; }
   ul.plain li {
-    font-size: 13.5px; line-height: 1.65;
-    padding: 8px 12px; margin-bottom: 6px;
+    font-size: 13.5px; line-height: 1.7;
+    padding: 9px 13px; margin-bottom: 6px;
     background: var(--card); border-radius: var(--radius-s);
-    border: var(--border, none);
+    border: 1px solid var(--line);
   }
-  ul.plain li::before { content: "· "; color: var(--accent); font-weight: 900; }
+  ul.plain li::before { content: "—  "; color: var(--accent); font-weight: 800; }
   .movecard {
     background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--moving);
     border-radius: var(--radius-s);
-    border-left: 4px solid var(--moving);
-    padding: 12px 14px;
+    padding: 13px 15px;
     margin-bottom: 8px;
   }
-  :root[data-theme="pixel"] .movecard { border: var(--btn-border); border-left: 6px solid var(--moving); }
   .movecard .lt { font-size: 12px; font-weight: 800; color: var(--ink-soft); margin-bottom: 4px; }
   .movecard .tr { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
   .movecard .gd { font-size: 13px; line-height: 1.7; }
   .transformed {
     display: flex; align-items: center; gap: 14px;
     background: var(--accent-soft);
+    border: 1px solid var(--line);
     border-radius: var(--radius-s);
     padding: 13px 15px;
   }
@@ -86,7 +85,7 @@
     <div class="qwas" id="qwas" style="display:none"></div>
 
     <section>
-      <h2 id="core-title"></h2>
+      <h2 class="sec-title" id="core-title"></h2>
       <p class="prose" id="core"></p>
       <p class="gwasa" id="gwasa"></p>
     </section>
@@ -94,22 +93,22 @@
     <section id="lenses"></section>
 
     <section>
-      <h2 id="cautions-title"></h2>
+      <h2 class="sec-title" id="cautions-title"></h2>
       <ul class="plain" id="cautions"></ul>
     </section>
 
     <section>
-      <h2 id="reflections-title"></h2>
+      <h2 class="sec-title" id="reflections-title"></h2>
       <ul class="plain" id="reflections"></ul>
     </section>
 
     <section id="moving-section" style="display:none">
-      <h2 id="moving-title"></h2>
+      <h2 class="sec-title" id="moving-title"></h2>
       <div id="moving-cards"></div>
     </section>
 
     <section id="transformed-section" style="display:none">
-      <h2 id="transformed-title"></h2>
+      <h2 class="sec-title" id="transformed-title"></h2>
       <div class="transformed">
         <div class="glyph" id="t-glyph"></div>
         <div>
@@ -127,14 +126,12 @@
 </div>
 <script>
   const q = new URLSearchParams(location.search);
-  document.documentElement.dataset.theme = q.get('theme') || 'candy';
+  document.documentElement.dataset.theme = q.get('theme') || 'chrome';
   const $ = (id) => document.getElementById(id);
   const YANG = new Set([7, 9]);
   const MOVING = new Set([6, 9]);
 
-  const LENS_META = [
-    ['work', '💼'], ['relations', '🤝'], ['money', '💰'], ['wellbeing', '🌱'],
-  ];
+  const LENS_KEYS = ['work', 'relations', 'money', 'wellbeing'];
 
   function miniHex(values) {
     const box = $('minihex');
@@ -170,30 +167,30 @@
       );
     }
 
-    $('core-title').textContent = '☀️ ' + s.result.core_title;
+    $('core-title').textContent = s.result.core_title;
     $('core').textContent = h.core;
     $('gwasa').textContent = `"${h.gwasa_translation}" — ${h.gwasa.hanmun}`;
 
     const lensBox = $('lenses');
-    for (const [key, emoji] of LENS_META) {
+    for (const key of LENS_KEYS) {
       const div = document.createElement('div');
       div.className = 'lens';
       const title = document.createElement('h2');
-      title.textContent = `${emoji} ${s.result['lens_' + key]}`;
+      title.textContent = s.result['lens_' + key];
       const body = document.createElement('p');
       body.textContent = h.lens[key];
       div.append(title, body);
       lensBox.appendChild(div);
     }
 
-    $('cautions-title').textContent = '⚠️ ' + s.result.cautions_title;
+    $('cautions-title').textContent = s.result.cautions_title;
     h.cautions.forEach((c) => {
       const li = document.createElement('li');
       li.textContent = c;
       $('cautions').appendChild(li);
     });
 
-    $('reflections-title').textContent = '🔍 ' + s.result.reflections_title;
+    $('reflections-title').textContent = s.result.reflections_title;
     h.reflections.forEach((r) => {
       const li = document.createElement('li');
       li.textContent = r;
@@ -202,7 +199,7 @@
 
     if (p.moving.length) {
       $('moving-section').style.display = '';
-      $('moving-title').textContent = '✦ ' + s.result.moving_title;
+      $('moving-title').textContent = s.result.moving_title;
       p.moving.forEach((idx) => {
         const line = h.lines[idx];
         const div = document.createElement('div');
@@ -223,7 +220,7 @@
 
     if (p.transformed) {
       $('transformed-section').style.display = '';
-      $('transformed-title').textContent = '🧭 ' + s.result.transformed_title;
+      $('transformed-title').textContent = s.result.transformed_title;
       $('t-glyph').textContent = p.transformed.unicode;
       $('t-name').textContent = ko
         ? `${p.transformed.name_ko} ${p.transformed.name_hanja}`
