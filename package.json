@@ -22,6 +22,6 @@
     "demo": "DC_TEST=demo electron ."
   },
   "devDependencies": {
-    "electron": "^33.0.0"
+    "electron": "^43.1.0"
   }
 }
