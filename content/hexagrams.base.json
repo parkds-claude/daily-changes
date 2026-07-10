@@ -1,0 +1,2946 @@
+[
+ {
+  "num": 1,
+  "name_ko": "중천건",
+  "name_hanja": "重天乾",
+  "name_en": "The Creative",
+  "lines": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷀",
+  "trigram_desc": "하늘 위에 하늘",
+  "gwasa": {
+   "hanmun": "乾 元亨利貞",
+   "eumdok": "건 원형이정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "潛龍勿用",
+    "eumdok": "잠룡물용"
+   },
+   {
+    "hanmun": "見龍在田 利見大人",
+    "eumdok": "현룡재전 이견대인"
+   },
+   {
+    "hanmun": "君子終日乾乾 夕惕若 厲无咎",
+    "eumdok": "군자종일건건 석척약 여무구"
+   },
+   {
+    "hanmun": "或躍在淵 无咎",
+    "eumdok": "혹약재연 무구"
+   },
+   {
+    "hanmun": "飛龍在天 利見大人",
+    "eumdok": "비룡재천 이견대인"
+   },
+   {
+    "hanmun": "亢龍有悔",
+    "eumdok": "항룡유회"
+   }
+  ]
+ },
+ {
+  "num": 2,
+  "name_ko": "중지곤",
+  "name_hanja": "重地坤",
+  "name_en": "The Receptive",
+  "lines": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷁",
+  "trigram_desc": "땅 위에 땅",
+  "gwasa": {
+   "hanmun": "坤 元亨 利牝馬之貞 君子有攸往 先迷後得主 利 西南得朋 東北喪朋 安貞吉",
+   "eumdok": "곤 원형 이빈마지정 군자유유왕 선미후득주 이 서남득붕 동북상붕 안정길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "履霜堅冰至",
+    "eumdok": "이상견빙지"
+   },
+   {
+    "hanmun": "直方大 不習无不利",
+    "eumdok": "직방대 불습무불리"
+   },
+   {
+    "hanmun": "含章可貞 或從王事 无成有終",
+    "eumdok": "함장가정 혹종왕사 무성유종"
+   },
+   {
+    "hanmun": "括囊 无咎无譽",
+    "eumdok": "괄낭 무구무예"
+   },
+   {
+    "hanmun": "黃裳元吉",
+    "eumdok": "황상원길"
+   },
+   {
+    "hanmun": "龍戰于野 其血玄黃",
+    "eumdok": "용전우야 기혈현황"
+   }
+  ]
+ },
+ {
+  "num": 3,
+  "name_ko": "수뢰둔",
+  "name_hanja": "水雷屯",
+  "name_en": "Difficulty at the Beginning",
+  "lines": [
+   1,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷂",
+  "trigram_desc": "구름 아래 우레",
+  "gwasa": {
+   "hanmun": "屯 元亨利貞 勿用有攸往 利建侯",
+   "eumdok": "둔 원형이정 물용유유왕 이건후"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "磐桓 利居貞 利建侯",
+    "eumdok": "반환 이거정 이건후"
+   },
+   {
+    "hanmun": "屯如邅如 乘馬班如 匪寇婚媾 女子貞不字 十年乃字",
+    "eumdok": "둔여전여 승마반여 비구혼구 여자정부자 십년내자"
+   },
+   {
+    "hanmun": "卽鹿无虞 惟入于林中 君子幾 不如舍 往吝",
+    "eumdok": "즉록무우 유입우림중 군자기 불여사 왕린"
+   },
+   {
+    "hanmun": "乘馬班如 求婚媾 往吉 无不利",
+    "eumdok": "승마반여 구혼구 왕길 무불리"
+   },
+   {
+    "hanmun": "屯其膏 小貞吉 大貞凶",
+    "eumdok": "둔기고 소정길 대정흉"
+   },
+   {
+    "hanmun": "乘馬班如 泣血漣如",
+    "eumdok": "승마반여 읍혈련여"
+   }
+  ]
+ },
+ {
+  "num": 4,
+  "name_ko": "산수몽",
+  "name_hanja": "山水蒙",
+  "name_en": "Youthful Folly",
+  "lines": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷃",
+  "trigram_desc": "산 아래 샘물",
+  "gwasa": {
+   "hanmun": "蒙 亨 匪我求童蒙 童蒙求我 初筮告 再三瀆 瀆則不告 利貞",
+   "eumdok": "몽 형 비아구동몽 동몽구아 초서곡 재삼독 독즉불곡 이정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "發蒙 利用刑人 用說桎梏 以往吝",
+    "eumdok": "발몽 이용형인 용탈질곡 이왕린"
+   },
+   {
+    "hanmun": "包蒙吉 納婦吉 子克家",
+    "eumdok": "포몽길 납부길 자극가"
+   },
+   {
+    "hanmun": "勿用取女 見金夫 不有躬 无攸利",
+    "eumdok": "물용취녀 견금부 불유궁 무유리"
+   },
+   {
+    "hanmun": "困蒙 吝",
+    "eumdok": "곤몽 인"
+   },
+   {
+    "hanmun": "童蒙 吉",
+    "eumdok": "동몽 길"
+   },
+   {
+    "hanmun": "擊蒙 不利爲寇 利禦寇",
+    "eumdok": "격몽 불리위구 이어구"
+   }
+  ]
+ },
+ {
+  "num": 5,
+  "name_ko": "수천수",
+  "name_hanja": "水天需",
+  "name_en": "Waiting",
+  "lines": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷄",
+  "trigram_desc": "하늘 위에 구름",
+  "gwasa": {
+   "hanmun": "需 有孚 光亨 貞吉 利涉大川",
+   "eumdok": "수 유부 광형 정길 이섭대천"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "需于郊 利用恒 无咎",
+    "eumdok": "수우교 이용항 무구"
+   },
+   {
+    "hanmun": "需于沙 小有言 終吉",
+    "eumdok": "수우사 소유언 종길"
+   },
+   {
+    "hanmun": "需于泥 致寇至",
+    "eumdok": "수우니 치구지"
+   },
+   {
+    "hanmun": "需于血 出自穴",
+    "eumdok": "수우혈 출자혈"
+   },
+   {
+    "hanmun": "需于酒食 貞吉",
+    "eumdok": "수우주식 정길"
+   },
+   {
+    "hanmun": "入于穴 有不速之客三人來 敬之終吉",
+    "eumdok": "입우혈 유불속지객삼인래 경지종길"
+   }
+  ]
+ },
+ {
+  "num": 6,
+  "name_ko": "천수송",
+  "name_hanja": "天水訟",
+  "name_en": "Conflict",
+  "lines": [
+   0,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷅",
+  "trigram_desc": "하늘 아래 물",
+  "gwasa": {
+   "hanmun": "訟 有孚窒惕 中吉 終凶 利見大人 不利涉大川",
+   "eumdok": "송 유부질척 중길 종흉 이견대인 불리섭대천"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "不永所事 小有言 終吉",
+    "eumdok": "불영소사 소유언 종길"
+   },
+   {
+    "hanmun": "不克訟 歸而逋 其邑人三百戶 无眚",
+    "eumdok": "불극송 귀이포 기읍인삼백호 무생"
+   },
+   {
+    "hanmun": "食舊德 貞厲 終吉 或從王事 无成",
+    "eumdok": "식구덕 정려 종길 혹종왕사 무성"
+   },
+   {
+    "hanmun": "不克訟 復即命 渝安貞 吉",
+    "eumdok": "불극송 복즉명 투안정 길"
+   },
+   {
+    "hanmun": "訟 元吉",
+    "eumdok": "송 원길"
+   },
+   {
+    "hanmun": "或錫之鞶帶 終朝三褫之",
+    "eumdok": "혹석지반대 종조삼치지"
+   }
+  ]
+ },
+ {
+  "num": 7,
+  "name_ko": "지수사",
+  "name_hanja": "地水師",
+  "name_en": "The Army",
+  "lines": [
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷆",
+  "trigram_desc": "땅 속에 물",
+  "gwasa": {
+   "hanmun": "師 貞 丈人吉 无咎",
+   "eumdok": "사 정 장인길 무구"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "師出以律 否臧凶",
+    "eumdok": "사출이율 부장흉"
+   },
+   {
+    "hanmun": "在師中吉 无咎 王三錫命",
+    "eumdok": "재사중길 무구 왕삼석명"
+   },
+   {
+    "hanmun": "師或輿尸 凶",
+    "eumdok": "사혹여시 흉"
+   },
+   {
+    "hanmun": "師左次 无咎",
+    "eumdok": "사좌차 무구"
+   },
+   {
+    "hanmun": "田有禽 利執言 无咎 長子帥師 弟子輿尸 貞凶",
+    "eumdok": "전유금 이집언 무구 장자솔사 제자여시 정흉"
+   },
+   {
+    "hanmun": "大君有命 開國承家 小人勿用",
+    "eumdok": "대군유명 개국승가 소인물용"
+   }
+  ]
+ },
+ {
+  "num": 8,
+  "name_ko": "수지비",
+  "name_hanja": "水地比",
+  "name_en": "Holding Together",
+  "lines": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷇",
+  "trigram_desc": "땅 위에 물",
+  "gwasa": {
+   "hanmun": "比 吉 原筮元永貞 无咎 不寧方來 後夫凶",
+   "eumdok": "비 길 원서원영정 무구 불녕방래 후부흉"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "有孚比之 无咎 有孚盈缶 終來有它吉",
+    "eumdok": "유부비지 무구 유부영부 종래유타길"
+   },
+   {
+    "hanmun": "比之自內 貞吉",
+    "eumdok": "비지자내 정길"
+   },
+   {
+    "hanmun": "比之匪人",
+    "eumdok": "비지비인"
+   },
+   {
+    "hanmun": "外比之 貞吉",
+    "eumdok": "외비지 정길"
+   },
+   {
+    "hanmun": "顯比 王用三驅 失前禽 邑人不誡 吉",
+    "eumdok": "현비 왕용삼구 실전금 읍인불계 길"
+   },
+   {
+    "hanmun": "比之无首 凶",
+    "eumdok": "비지무수 흉"
+   }
+  ]
+ },
+ {
+  "num": 9,
+  "name_ko": "풍천소축",
+  "name_hanja": "風天小畜",
+  "name_en": "The Taming Power of the Small",
+  "lines": [
+   1,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷈",
+  "trigram_desc": "하늘 위에 바람",
+  "gwasa": {
+   "hanmun": "小畜 亨 密雲不雨 自我西郊",
+   "eumdok": "소축 형 밀운불우 자아서교"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "復自道 何其咎 吉",
+    "eumdok": "복자도 하기구 길"
+   },
+   {
+    "hanmun": "牽復 吉",
+    "eumdok": "견복 길"
+   },
+   {
+    "hanmun": "輿說輻 夫妻反目",
+    "eumdok": "여탈복 부처반목"
+   },
+   {
+    "hanmun": "有孚 血去惕出 无咎",
+    "eumdok": "유부 혈거척출 무구"
+   },
+   {
+    "hanmun": "有孚攣如 富以其鄰",
+    "eumdok": "유부련여 부이기린"
+   },
+   {
+    "hanmun": "旣雨旣處 尙德載 婦貞厲 月幾望 君子征凶",
+    "eumdok": "기우기처 상덕재 부정려 월기망 군자정흉"
+   }
+  ]
+ },
+ {
+  "num": 10,
+  "name_ko": "천택리",
+  "name_hanja": "天澤履",
+  "name_en": "Treading",
+  "lines": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷉",
+  "trigram_desc": "하늘 아래 못",
+  "gwasa": {
+   "hanmun": "履虎尾 不咥人 亨",
+   "eumdok": "이호미 부질인 형"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "素履往 无咎",
+    "eumdok": "소리왕 무구"
+   },
+   {
+    "hanmun": "履道坦坦 幽人貞吉",
+    "eumdok": "이도탄탄 유인정길"
+   },
+   {
+    "hanmun": "眇能視 跛能履 履虎尾 咥人凶 武人爲于大君",
+    "eumdok": "묘능시 파능리 이호미 질인흉 무인위우대군"
+   },
+   {
+    "hanmun": "履虎尾 愬愬終吉",
+    "eumdok": "이호미 색색종길"
+   },
+   {
+    "hanmun": "夬履 貞厲",
+    "eumdok": "쾌리 정려"
+   },
+   {
+    "hanmun": "視履考祥 其旋元吉",
+    "eumdok": "시리고상 기선원길"
+   }
+  ]
+ },
+ {
+  "num": 11,
+  "name_ko": "지천태",
+  "name_hanja": "地天泰",
+  "name_en": "Peace",
+  "lines": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷊",
+  "trigram_desc": "하늘 위에 땅",
+  "gwasa": {
+   "hanmun": "泰 小往大來 吉亨",
+   "eumdok": "태 소왕대래 길형"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "拔茅茹 以其彙 征吉",
+    "eumdok": "발모여 이기휘 정길"
+   },
+   {
+    "hanmun": "包荒 用馮河 不遐遺 朋亡 得尚于中行",
+    "eumdok": "포황 용빙하 불하유 붕망 득상우중행"
+   },
+   {
+    "hanmun": "无平不陂 无往不復 艱貞无咎 勿恤其孚 于食有福",
+    "eumdok": "무평불피 무왕불복 간정무구 물휼기부 우식유복"
+   },
+   {
+    "hanmun": "翩翩不富以其鄰 不戒以孚",
+    "eumdok": "편편불부이기린 불계이부"
+   },
+   {
+    "hanmun": "帝乙歸妹 以祉元吉",
+    "eumdok": "제을귀매 이지원길"
+   },
+   {
+    "hanmun": "城復于隍 勿用師 自邑告命 貞吝",
+    "eumdok": "성복우황 물용사 자읍고명 정린"
+   }
+  ]
+ },
+ {
+  "num": 12,
+  "name_ko": "천지비",
+  "name_hanja": "天地否",
+  "name_en": "Standstill",
+  "lines": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷋",
+  "trigram_desc": "땅 위에 하늘",
+  "gwasa": {
+   "hanmun": "否之匪人 不利君子貞 大往小來",
+   "eumdok": "비지비인 불리군자정 대왕소래"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "拔茅茹 以其彙 貞吉 亨",
+    "eumdok": "발모여 이기휘 정길 형"
+   },
+   {
+    "hanmun": "包承 小人吉 大人否 亨",
+    "eumdok": "포승 소인길 대인비 형"
+   },
+   {
+    "hanmun": "包羞",
+    "eumdok": "포수"
+   },
+   {
+    "hanmun": "有命无咎 疇離祉",
+    "eumdok": "유명무구 주리지"
+   },
+   {
+    "hanmun": "休否 大人吉 其亡其亡 繫于苞桑",
+    "eumdok": "휴비 대인길 기망기망 계우포상"
+   },
+   {
+    "hanmun": "傾否 先否後喜",
+    "eumdok": "경비 선비후희"
+   }
+  ]
+ },
+ {
+  "num": 13,
+  "name_ko": "천화동인",
+  "name_hanja": "天火同人",
+  "name_en": "Fellowship with Men",
+  "lines": [
+   1,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷌",
+  "trigram_desc": "하늘 아래 불",
+  "gwasa": {
+   "hanmun": "同人于野 亨 利涉大川 利君子貞",
+   "eumdok": "동인우야 형 이섭대천 이군자정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "同人于門 无咎",
+    "eumdok": "동인우문 무구"
+   },
+   {
+    "hanmun": "同人于宗 吝",
+    "eumdok": "동인우종 인"
+   },
+   {
+    "hanmun": "伏戎于莽 升其高陵 三歲不興",
+    "eumdok": "복융우망 승기고릉 삼세불흥"
+   },
+   {
+    "hanmun": "乘其墉 弗克攻 吉",
+    "eumdok": "승기용 불극공 길"
+   },
+   {
+    "hanmun": "同人先號咷而後笑 大師克相遇",
+    "eumdok": "동인선호도이후소 대사극상우"
+   },
+   {
+    "hanmun": "同人于郊 无悔",
+    "eumdok": "동인우교 무회"
+   }
+  ]
+ },
+ {
+  "num": 14,
+  "name_ko": "화천대유",
+  "name_hanja": "火天大有",
+  "name_en": "Possession in Great Measure",
+  "lines": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷍",
+  "trigram_desc": "하늘 위에 불",
+  "gwasa": {
+   "hanmun": "大有 元亨",
+   "eumdok": "대유 원형"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "无交害 匪咎 艱則无咎",
+    "eumdok": "무교해 비구 간즉무구"
+   },
+   {
+    "hanmun": "大車以載 有攸往 无咎",
+    "eumdok": "대거이재 유유왕 무구"
+   },
+   {
+    "hanmun": "公用亨于天子 小人弗克",
+    "eumdok": "공용향우천자 소인불극"
+   },
+   {
+    "hanmun": "匪其彭 无咎",
+    "eumdok": "비기방 무구"
+   },
+   {
+    "hanmun": "厥孚交如 威如 吉",
+    "eumdok": "궐부교여 위여 길"
+   },
+   {
+    "hanmun": "自天祐之 吉无不利",
+    "eumdok": "자천우지 길무불리"
+   }
+  ]
+ },
+ {
+  "num": 15,
+  "name_ko": "지산겸",
+  "name_hanja": "地山謙",
+  "name_en": "Modesty",
+  "lines": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷎",
+  "trigram_desc": "땅 속에 산",
+  "gwasa": {
+   "hanmun": "謙 亨 君子有終",
+   "eumdok": "겸 형 군자유종"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "謙謙君子 用涉大川 吉",
+    "eumdok": "겸겸군자 용섭대천 길"
+   },
+   {
+    "hanmun": "鳴謙 貞吉",
+    "eumdok": "명겸 정길"
+   },
+   {
+    "hanmun": "勞謙君子 有終 吉",
+    "eumdok": "노겸군자 유종 길"
+   },
+   {
+    "hanmun": "无不利 撝謙",
+    "eumdok": "무불리 휘겸"
+   },
+   {
+    "hanmun": "不富以其鄰 利用侵伐 无不利",
+    "eumdok": "불부이기린 이용침벌 무불리"
+   },
+   {
+    "hanmun": "鳴謙 利用行師 征邑國",
+    "eumdok": "명겸 이용행사 정읍국"
+   }
+  ]
+ },
+ {
+  "num": 16,
+  "name_ko": "뇌지예",
+  "name_hanja": "雷地豫",
+  "name_en": "Enthusiasm",
+  "lines": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷏",
+  "trigram_desc": "땅 위에 우레",
+  "gwasa": {
+   "hanmun": "豫 利建侯行師",
+   "eumdok": "예 이건후행사"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "鳴豫 凶",
+    "eumdok": "명예 흉"
+   },
+   {
+    "hanmun": "介于石 不終日 貞吉",
+    "eumdok": "개우석 부종일 정길"
+   },
+   {
+    "hanmun": "盱豫悔 遲有悔",
+    "eumdok": "우예회 지유회"
+   },
+   {
+    "hanmun": "由豫 大有得 勿疑朋盍簪",
+    "eumdok": "유예 대유득 물의붕합잠"
+   },
+   {
+    "hanmun": "貞疾 恒不死",
+    "eumdok": "정질 항불사"
+   },
+   {
+    "hanmun": "冥豫成 有渝无咎",
+    "eumdok": "명예성 유유무구"
+   }
+  ]
+ },
+ {
+  "num": 17,
+  "name_ko": "택뢰수",
+  "name_hanja": "澤雷隨",
+  "name_en": "Following",
+  "lines": [
+   1,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷐",
+  "trigram_desc": "못 속에 우레",
+  "gwasa": {
+   "hanmun": "隨 元亨利貞 无咎",
+   "eumdok": "수 원형이정 무구"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "官有渝 貞吉 出門交有功",
+    "eumdok": "관유유 정길 출문교유공"
+   },
+   {
+    "hanmun": "係小子 失丈夫",
+    "eumdok": "계소자 실장부"
+   },
+   {
+    "hanmun": "係丈夫 失小子 隨有求得 利居貞",
+    "eumdok": "계장부 실소자 수유구득 이거정"
+   },
+   {
+    "hanmun": "隨有獲 貞凶 有孚在道 以明 何咎",
+    "eumdok": "수유획 정흉 유부재도 이명 하구"
+   },
+   {
+    "hanmun": "孚于嘉 吉",
+    "eumdok": "부우가 길"
+   },
+   {
+    "hanmun": "拘係之乃從維之 王用亨于西山",
+    "eumdok": "구계지내종유지 왕용향우서산"
+   }
+  ]
+ },
+ {
+  "num": 18,
+  "name_ko": "산풍고",
+  "name_hanja": "山風蠱",
+  "name_en": "Work on What Has Been Spoiled",
+  "lines": [
+   0,
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷑",
+  "trigram_desc": "산 아래 바람",
+  "gwasa": {
+   "hanmun": "蠱 元亨 利涉大川 先甲三日 後甲三日",
+   "eumdok": "고 원형 이섭대천 선갑삼일 후갑삼일"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "幹父之蠱 有子 考无咎 厲終吉",
+    "eumdok": "간부지고 유자 고무구 여종길"
+   },
+   {
+    "hanmun": "幹母之蠱 不可貞",
+    "eumdok": "간모지고 불가정"
+   },
+   {
+    "hanmun": "幹父之蠱 小有悔 无大咎",
+    "eumdok": "간부지고 소유회 무대구"
+   },
+   {
+    "hanmun": "裕父之蠱 往見吝",
+    "eumdok": "유부지고 왕견린"
+   },
+   {
+    "hanmun": "幹父之蠱 用譽",
+    "eumdok": "간부지고 용예"
+   },
+   {
+    "hanmun": "不事王侯 高尙其事",
+    "eumdok": "불사왕후 고상기사"
+   }
+  ]
+ },
+ {
+  "num": 19,
+  "name_ko": "지택림",
+  "name_hanja": "地澤臨",
+  "name_en": "Approach",
+  "lines": [
+   1,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷒",
+  "trigram_desc": "못 위에 땅",
+  "gwasa": {
+   "hanmun": "臨 元亨利貞 至于八月有凶",
+   "eumdok": "임 원형이정 지우팔월유흉"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "咸臨 貞吉",
+    "eumdok": "함림 정길"
+   },
+   {
+    "hanmun": "咸臨 吉无不利",
+    "eumdok": "함림 길무불리"
+   },
+   {
+    "hanmun": "甘臨 无攸利 旣憂之 无咎",
+    "eumdok": "감림 무유리 기우지 무구"
+   },
+   {
+    "hanmun": "至臨 无咎",
+    "eumdok": "지림 무구"
+   },
+   {
+    "hanmun": "知臨 大君之宜 吉",
+    "eumdok": "지림 대군지의 길"
+   },
+   {
+    "hanmun": "敦臨 吉 无咎",
+    "eumdok": "돈림 길 무구"
+   }
+  ]
+ },
+ {
+  "num": 20,
+  "name_ko": "풍지관",
+  "name_hanja": "風地觀",
+  "name_en": "Contemplation",
+  "lines": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷓",
+  "trigram_desc": "땅 위에 바람",
+  "gwasa": {
+   "hanmun": "觀 盥而不薦 有孚顒若",
+   "eumdok": "관 관이불천 유부옹약"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "童觀 小人无咎 君子吝",
+    "eumdok": "동관 소인무구 군자린"
+   },
+   {
+    "hanmun": "闚觀 利女貞",
+    "eumdok": "규관 이녀정"
+   },
+   {
+    "hanmun": "觀我生進退",
+    "eumdok": "관아생진퇴"
+   },
+   {
+    "hanmun": "觀國之光 利用賓于王",
+    "eumdok": "관국지광 이용빈우왕"
+   },
+   {
+    "hanmun": "觀我生 君子无咎",
+    "eumdok": "관아생 군자무구"
+   },
+   {
+    "hanmun": "觀其生 君子无咎",
+    "eumdok": "관기생 군자무구"
+   }
+  ]
+ },
+ {
+  "num": 21,
+  "name_ko": "화뢰서합",
+  "name_hanja": "火雷噬嗑",
+  "name_en": "Biting Through",
+  "lines": [
+   1,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷔",
+  "trigram_desc": "우레와 번개",
+  "gwasa": {
+   "hanmun": "噬嗑 亨 利用獄",
+   "eumdok": "서합 형 이용옥"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "屨校滅趾 无咎",
+    "eumdok": "구교멸지 무구"
+   },
+   {
+    "hanmun": "噬膚滅鼻 无咎",
+    "eumdok": "서부멸비 무구"
+   },
+   {
+    "hanmun": "噬腊肉 遇毒 小吝 无咎",
+    "eumdok": "서석육 우독 소린 무구"
+   },
+   {
+    "hanmun": "噬乾胏 得金矢 利艱貞 吉",
+    "eumdok": "서건자 득금시 이간정 길"
+   },
+   {
+    "hanmun": "噬乾肉 得黃金 貞厲 无咎",
+    "eumdok": "서건육 득황금 정려 무구"
+   },
+   {
+    "hanmun": "何校滅耳 凶",
+    "eumdok": "하교멸이 흉"
+   }
+  ]
+ },
+ {
+  "num": 22,
+  "name_ko": "산화비",
+  "name_hanja": "山火賁",
+  "name_en": "Grace",
+  "lines": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷕",
+  "trigram_desc": "산 아래 불",
+  "gwasa": {
+   "hanmun": "賁 亨 小利有攸往",
+   "eumdok": "비 형 소리유유왕"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "賁其趾 舍車而徒",
+    "eumdok": "비기지 사거이도"
+   },
+   {
+    "hanmun": "賁其須",
+    "eumdok": "비기수"
+   },
+   {
+    "hanmun": "賁如濡如 永貞吉",
+    "eumdok": "비여유여 영정길"
+   },
+   {
+    "hanmun": "賁如皤如 白馬翰如 匪寇婚媾",
+    "eumdok": "비여파여 백마한여 비구혼구"
+   },
+   {
+    "hanmun": "賁于丘園 束帛戔戔 吝 終吉",
+    "eumdok": "비우구원 속백전전 인 종길"
+   },
+   {
+    "hanmun": "白賁 无咎",
+    "eumdok": "백비 무구"
+   }
+  ]
+ },
+ {
+  "num": 23,
+  "name_ko": "산지박",
+  "name_hanja": "山地剝",
+  "name_en": "Splitting Apart",
+  "lines": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷖",
+  "trigram_desc": "땅 위에 산",
+  "gwasa": {
+   "hanmun": "剝 不利有攸往",
+   "eumdok": "박 불리유유왕"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "剝牀以足 蔑貞凶",
+    "eumdok": "박상이족 멸정흉"
+   },
+   {
+    "hanmun": "剝牀以辨 蔑貞凶",
+    "eumdok": "박상이변 멸정흉"
+   },
+   {
+    "hanmun": "剝之无咎",
+    "eumdok": "박지무구"
+   },
+   {
+    "hanmun": "剝牀以膚 凶",
+    "eumdok": "박상이부 흉"
+   },
+   {
+    "hanmun": "貫魚以宮人寵 无不利",
+    "eumdok": "관어이궁인총 무불리"
+   },
+   {
+    "hanmun": "碩果不食 君子得輿 小人剝廬",
+    "eumdok": "석과불식 군자득여 소인박려"
+   }
+  ]
+ },
+ {
+  "num": 24,
+  "name_ko": "지뢰복",
+  "name_hanja": "地雷復",
+  "name_en": "Return",
+  "lines": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷗",
+  "trigram_desc": "땅 속에 우레",
+  "gwasa": {
+   "hanmun": "復 亨 出入无疾 朋來无咎 反復其道 七日來復 利有攸往",
+   "eumdok": "복 형 출입무질 붕래무구 반복기도 칠일래복 이유유왕"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "不遠復 无祗悔 元吉",
+    "eumdok": "불원복 무지회 원길"
+   },
+   {
+    "hanmun": "休復 吉",
+    "eumdok": "휴복 길"
+   },
+   {
+    "hanmun": "頻復 厲 无咎",
+    "eumdok": "빈복 여 무구"
+   },
+   {
+    "hanmun": "中行獨復",
+    "eumdok": "중행독복"
+   },
+   {
+    "hanmun": "敦復 无悔",
+    "eumdok": "돈복 무회"
+   },
+   {
+    "hanmun": "迷復 凶 有災眚 用行師 終有大敗 以其國君凶 至于十年不克征",
+    "eumdok": "미복 흉 유재생 용행사 종유대패 이기국군흉 지우십년불극정"
+   }
+  ]
+ },
+ {
+  "num": 25,
+  "name_ko": "천뢰무망",
+  "name_hanja": "天雷无妄",
+  "name_en": "Innocence",
+  "lines": [
+   1,
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷘",
+  "trigram_desc": "하늘 아래 우레",
+  "gwasa": {
+   "hanmun": "无妄 元亨利貞 其匪正有眚 不利有攸往",
+   "eumdok": "무망 원형이정 기비정유생 불리유유왕"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "无妄 往吉",
+    "eumdok": "무망 왕길"
+   },
+   {
+    "hanmun": "不耕穫 不菑畬 則利有攸往",
+    "eumdok": "불경확 불치여 즉리유유왕"
+   },
+   {
+    "hanmun": "无妄之災 或繫之牛 行人之得 邑人之災",
+    "eumdok": "무망지재 혹계지우 행인지득 읍인지재"
+   },
+   {
+    "hanmun": "可貞 无咎",
+    "eumdok": "가정 무구"
+   },
+   {
+    "hanmun": "无妄之疾 勿藥有喜",
+    "eumdok": "무망지질 물약유희"
+   },
+   {
+    "hanmun": "无妄 行有眚 无攸利",
+    "eumdok": "무망 행유생 무유리"
+   }
+  ]
+ },
+ {
+  "num": 26,
+  "name_ko": "산천대축",
+  "name_hanja": "山天大畜",
+  "name_en": "The Taming Power of the Great",
+  "lines": [
+   1,
+   1,
+   1,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷙",
+  "trigram_desc": "산 가운데 하늘",
+  "gwasa": {
+   "hanmun": "大畜 利貞 不家食吉 利涉大川",
+   "eumdok": "대축 이정 불가식길 이섭대천"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "有厲 利已",
+    "eumdok": "유려 이이"
+   },
+   {
+    "hanmun": "輿說輹",
+    "eumdok": "여탈복"
+   },
+   {
+    "hanmun": "良馬逐 利艱貞 曰閑輿衛 利有攸往",
+    "eumdok": "양마축 이간정 왈한여위 이유유왕"
+   },
+   {
+    "hanmun": "童牛之牿 元吉",
+    "eumdok": "동우지곡 원길"
+   },
+   {
+    "hanmun": "豶豕之牙 吉",
+    "eumdok": "분시지아 길"
+   },
+   {
+    "hanmun": "何天之衢 亨",
+    "eumdok": "하천지구 형"
+   }
+  ]
+ },
+ {
+  "num": 27,
+  "name_ko": "산뢰이",
+  "name_hanja": "山雷頤",
+  "name_en": "The Corners of the Mouth",
+  "lines": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷚",
+  "trigram_desc": "산 아래 우레",
+  "gwasa": {
+   "hanmun": "頤 貞吉 觀頤 自求口實",
+   "eumdok": "이 정길 관이 자구구실"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "舍爾靈龜 觀我朶頤 凶",
+    "eumdok": "사이영귀 관아타이 흉"
+   },
+   {
+    "hanmun": "顚頤 拂經 于丘頤 征凶",
+    "eumdok": "전이 불경 우구이 정흉"
+   },
+   {
+    "hanmun": "拂頤 貞凶 十年勿用 无攸利",
+    "eumdok": "불이 정흉 십년물용 무유리"
+   },
+   {
+    "hanmun": "顚頤 吉 虎視眈眈 其欲逐逐 无咎",
+    "eumdok": "전이 길 호시탐탐 기욕축축 무구"
+   },
+   {
+    "hanmun": "拂經 居貞吉 不可涉大川",
+    "eumdok": "불경 거정길 불가섭대천"
+   },
+   {
+    "hanmun": "由頤 厲吉 利涉大川",
+    "eumdok": "유이 여길 이섭대천"
+   }
+  ]
+ },
+ {
+  "num": 28,
+  "name_ko": "택풍대과",
+  "name_hanja": "澤風大過",
+  "name_en": "Preponderance of the Great",
+  "lines": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷛",
+  "trigram_desc": "못에 잠긴 나무",
+  "gwasa": {
+   "hanmun": "大過 棟橈 利有攸往 亨",
+   "eumdok": "대과 동요 이유유왕 형"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "藉用白茅 无咎",
+    "eumdok": "자용백모 무구"
+   },
+   {
+    "hanmun": "枯楊生稊 老夫得其女妻 无不利",
+    "eumdok": "고양생제 노부득기녀처 무불리"
+   },
+   {
+    "hanmun": "棟橈 凶",
+    "eumdok": "동요 흉"
+   },
+   {
+    "hanmun": "棟隆 吉 有它吝",
+    "eumdok": "동륭 길 유타린"
+   },
+   {
+    "hanmun": "枯楊生華 老婦得其士夫 无咎无譽",
+    "eumdok": "고양생화 노부득기사부 무구무예"
+   },
+   {
+    "hanmun": "過涉滅頂 凶 无咎",
+    "eumdok": "과섭멸정 흉 무구"
+   }
+  ]
+ },
+ {
+  "num": 29,
+  "name_ko": "중수감",
+  "name_hanja": "重水坎",
+  "name_en": "The Abysmal",
+  "lines": [
+   0,
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷜",
+  "trigram_desc": "물 위에 물",
+  "gwasa": {
+   "hanmun": "習坎 有孚 維心亨 行有尙",
+   "eumdok": "습감 유부 유심형 행유상"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "習坎 入于坎窞 凶",
+    "eumdok": "습감 입우감담 흉"
+   },
+   {
+    "hanmun": "坎有險 求小得",
+    "eumdok": "감유험 구소득"
+   },
+   {
+    "hanmun": "來之坎坎 險且枕 入于坎窞 勿用",
+    "eumdok": "내지감감 험차침 입우감담 물용"
+   },
+   {
+    "hanmun": "樽酒簋貳 用缶 納約自牖 終无咎",
+    "eumdok": "준주궤이 용부 납약자유 종무구"
+   },
+   {
+    "hanmun": "坎不盈 祗旣平 无咎",
+    "eumdok": "감불영 지기평 무구"
+   },
+   {
+    "hanmun": "係用徽纆 寘于叢棘 三歲不得 凶",
+    "eumdok": "계용휘묵 치우총극 삼세부득 흉"
+   }
+  ]
+ },
+ {
+  "num": 30,
+  "name_ko": "중화리",
+  "name_hanja": "重火離",
+  "name_en": "The Clinging",
+  "lines": [
+   1,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷝",
+  "trigram_desc": "불 위에 불",
+  "gwasa": {
+   "hanmun": "離 利貞 亨 畜牝牛吉",
+   "eumdok": "이 이정 형 휵빈우길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "履錯然 敬之 无咎",
+    "eumdok": "이착연 경지 무구"
+   },
+   {
+    "hanmun": "黃離 元吉",
+    "eumdok": "황리 원길"
+   },
+   {
+    "hanmun": "日昃之離 不鼓缶而歌 則大耋之嗟 凶",
+    "eumdok": "일측지리 불고부이가 즉대질지차 흉"
+   },
+   {
+    "hanmun": "突如其來如 焚如 死如 棄如",
+    "eumdok": "돌여기래여 분여 사여 기여"
+   },
+   {
+    "hanmun": "出涕沱若 戚嗟若 吉",
+    "eumdok": "출체타약 척차약 길"
+   },
+   {
+    "hanmun": "王用出征 有嘉折首 獲匪其醜 无咎",
+    "eumdok": "왕용출정 유가절수 획비기추 무구"
+   }
+  ]
+ },
+ {
+  "num": 31,
+  "name_ko": "택산함",
+  "name_hanja": "澤山咸",
+  "name_en": "Influence",
+  "lines": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷞",
+  "trigram_desc": "산 위에 못",
+  "gwasa": {
+   "hanmun": "咸 亨 利貞 取女吉",
+   "eumdok": "함 형 이정 취녀길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "咸其拇",
+    "eumdok": "함기무"
+   },
+   {
+    "hanmun": "咸其腓 凶 居吉",
+    "eumdok": "함기비 흉 거길"
+   },
+   {
+    "hanmun": "咸其股 執其隨 往吝",
+    "eumdok": "함기고 집기수 왕린"
+   },
+   {
+    "hanmun": "貞吉 悔亡 憧憧往來 朋從爾思",
+    "eumdok": "정길 회망 동동왕래 붕종이사"
+   },
+   {
+    "hanmun": "咸其脢 无悔",
+    "eumdok": "함기매 무회"
+   },
+   {
+    "hanmun": "咸其輔頰舌",
+    "eumdok": "함기보협설"
+   }
+  ]
+ },
+ {
+  "num": 32,
+  "name_ko": "뇌풍항",
+  "name_hanja": "雷風恒",
+  "name_en": "Duration",
+  "lines": [
+   0,
+   1,
+   1,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷟",
+  "trigram_desc": "우레와 바람이 함께함",
+  "gwasa": {
+   "hanmun": "恒 亨 无咎 利貞 利有攸往",
+   "eumdok": "항 형 무구 이정 이유유왕"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "浚恒 貞凶 无攸利",
+    "eumdok": "준항 정흉 무유리"
+   },
+   {
+    "hanmun": "悔亡",
+    "eumdok": "회망"
+   },
+   {
+    "hanmun": "不恒其德 或承之羞 貞吝",
+    "eumdok": "불항기덕 혹승지수 정린"
+   },
+   {
+    "hanmun": "田无禽",
+    "eumdok": "전무금"
+   },
+   {
+    "hanmun": "恒其德 貞 婦人吉 夫子凶",
+    "eumdok": "항기덕 정 부인길 부자흉"
+   },
+   {
+    "hanmun": "振恒 凶",
+    "eumdok": "진항 흉"
+   }
+  ]
+ },
+ {
+  "num": 33,
+  "name_ko": "천산돈",
+  "name_hanja": "天山遯",
+  "name_en": "Retreat",
+  "lines": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷠",
+  "trigram_desc": "하늘 아래 산",
+  "gwasa": {
+   "hanmun": "遯 亨 小利貞",
+   "eumdok": "돈 형 소리정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "遯尾 厲 勿用有攸往",
+    "eumdok": "돈미 여 물용유유왕"
+   },
+   {
+    "hanmun": "執之用黃牛之革 莫之勝說",
+    "eumdok": "집지용황우지혁 막지승탈"
+   },
+   {
+    "hanmun": "係遯 有疾厲 畜臣妾吉",
+    "eumdok": "계돈 유질려 휵신첩길"
+   },
+   {
+    "hanmun": "好遯 君子吉 小人否",
+    "eumdok": "호돈 군자길 소인비"
+   },
+   {
+    "hanmun": "嘉遯 貞吉",
+    "eumdok": "가돈 정길"
+   },
+   {
+    "hanmun": "肥遯 无不利",
+    "eumdok": "비돈 무불리"
+   }
+  ]
+ },
+ {
+  "num": 34,
+  "name_ko": "뇌천대장",
+  "name_hanja": "雷天大壯",
+  "name_en": "The Power of the Great",
+  "lines": [
+   1,
+   1,
+   1,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷡",
+  "trigram_desc": "하늘 위에 우레",
+  "gwasa": {
+   "hanmun": "大壯 利貞",
+   "eumdok": "대장 이정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "壯于趾 征凶 有孚",
+    "eumdok": "장우지 정흉 유부"
+   },
+   {
+    "hanmun": "貞吉",
+    "eumdok": "정길"
+   },
+   {
+    "hanmun": "小人用壯 君子用罔 貞厲 羝羊觸藩 羸其角",
+    "eumdok": "소인용장 군자용망 정려 저양촉번 이기각"
+   },
+   {
+    "hanmun": "貞吉 悔亡 藩決不羸 壯于大輿之輹",
+    "eumdok": "정길 회망 번결불리 장우대여지복"
+   },
+   {
+    "hanmun": "喪羊于易 无悔",
+    "eumdok": "상양우이 무회"
+   },
+   {
+    "hanmun": "羝羊觸藩 不能退 不能遂 无攸利 艱則吉",
+    "eumdok": "저양촉번 불능퇴 불능수 무유리 간즉길"
+   }
+  ]
+ },
+ {
+  "num": 35,
+  "name_ko": "화지진",
+  "name_hanja": "火地晉",
+  "name_en": "Progress",
+  "lines": [
+   0,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷢",
+  "trigram_desc": "땅 위로 나오는 밝음",
+  "gwasa": {
+   "hanmun": "晉 康侯用錫馬蕃庶 晝日三接",
+   "eumdok": "진 강후용석마번서 주일삼접"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "晉如摧如 貞吉 罔孚 裕无咎",
+    "eumdok": "진여최여 정길 망부 유무구"
+   },
+   {
+    "hanmun": "晉如愁如 貞吉 受玆介福 于其王母",
+    "eumdok": "진여수여 정길 수자개복 우기왕모"
+   },
+   {
+    "hanmun": "衆允 悔亡",
+    "eumdok": "중윤 회망"
+   },
+   {
+    "hanmun": "晉如鼫鼠 貞厲",
+    "eumdok": "진여석서 정려"
+   },
+   {
+    "hanmun": "悔亡 失得勿恤 往吉无不利",
+    "eumdok": "회망 실득물휼 왕길무불리"
+   },
+   {
+    "hanmun": "晉其角 維用伐邑 厲吉无咎 貞吝",
+    "eumdok": "진기각 유용벌읍 여길무구 정린"
+   }
+  ]
+ },
+ {
+  "num": 36,
+  "name_ko": "지화명이",
+  "name_hanja": "地火明夷",
+  "name_en": "Darkening of the Light",
+  "lines": [
+   1,
+   0,
+   1,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷣",
+  "trigram_desc": "땅 속으로 들어간 밝음",
+  "gwasa": {
+   "hanmun": "明夷 利艱貞",
+   "eumdok": "명이 이간정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "明夷于飛 垂其翼 君子于行 三日不食 有攸往 主人有言",
+    "eumdok": "명이우비 수기익 군자우행 삼일불식 유유왕 주인유언"
+   },
+   {
+    "hanmun": "明夷 夷于左股 用拯馬壯 吉",
+    "eumdok": "명이 이우좌고 용증마장 길"
+   },
+   {
+    "hanmun": "明夷于南狩 得其大首 不可疾貞",
+    "eumdok": "명이우남수 득기대수 불가질정"
+   },
+   {
+    "hanmun": "入于左腹 獲明夷之心 于出門庭",
+    "eumdok": "입우좌복 획명이지심 우출문정"
+   },
+   {
+    "hanmun": "箕子之明夷 利貞",
+    "eumdok": "기자지명이 이정"
+   },
+   {
+    "hanmun": "不明晦 初登于天 後入于地",
+    "eumdok": "불명회 초등우천 후입우지"
+   }
+  ]
+ },
+ {
+  "num": 37,
+  "name_ko": "풍화가인",
+  "name_hanja": "風火家人",
+  "name_en": "The Family",
+  "lines": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷤",
+  "trigram_desc": "불에서 나오는 바람",
+  "gwasa": {
+   "hanmun": "家人 利女貞",
+   "eumdok": "가인 이녀정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "閑有家 悔亡",
+    "eumdok": "한유가 회망"
+   },
+   {
+    "hanmun": "无攸遂 在中饋 貞吉",
+    "eumdok": "무유수 재중궤 정길"
+   },
+   {
+    "hanmun": "家人嗃嗃 悔厲吉 婦子嘻嘻 終吝",
+    "eumdok": "가인학학 회려길 부자희희 종린"
+   },
+   {
+    "hanmun": "富家 大吉",
+    "eumdok": "부가 대길"
+   },
+   {
+    "hanmun": "王假有家 勿恤 吉",
+    "eumdok": "왕격유가 물휼 길"
+   },
+   {
+    "hanmun": "有孚威如 終吉",
+    "eumdok": "유부위여 종길"
+   }
+  ]
+ },
+ {
+  "num": 38,
+  "name_ko": "화택규",
+  "name_hanja": "火澤睽",
+  "name_en": "Opposition",
+  "lines": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷥",
+  "trigram_desc": "못 위에 불",
+  "gwasa": {
+   "hanmun": "睽 小事吉",
+   "eumdok": "규 소사길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "悔亡 喪馬勿逐 自復 見惡人 无咎",
+    "eumdok": "회망 상마물축 자복 견악인 무구"
+   },
+   {
+    "hanmun": "遇主于巷 无咎",
+    "eumdok": "우주우항 무구"
+   },
+   {
+    "hanmun": "見輿曳 其牛掣 其人天且劓 无初有終",
+    "eumdok": "견여예 기우체 기인천차의 무초유종"
+   },
+   {
+    "hanmun": "睽孤 遇元夫 交孚 厲无咎",
+    "eumdok": "규고 우원부 교부 여무구"
+   },
+   {
+    "hanmun": "悔亡 厥宗噬膚 往何咎",
+    "eumdok": "회망 궐종서부 왕하구"
+   },
+   {
+    "hanmun": "睽孤 見豕負塗 載鬼一車 先張之弧 後說之弧 匪寇婚媾 往遇雨則吉",
+    "eumdok": "규고 견시부도 재귀일거 선장지호 후탈지호 비구혼구 왕우우즉길"
+   }
+  ]
+ },
+ {
+  "num": 39,
+  "name_ko": "수산건",
+  "name_hanja": "水山蹇",
+  "name_en": "Obstruction",
+  "lines": [
+   0,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷦",
+  "trigram_desc": "산 위에 물",
+  "gwasa": {
+   "hanmun": "蹇 利西南 不利東北 利見大人 貞吉",
+   "eumdok": "건 이서남 불리동북 이견대인 정길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "往蹇 來譽",
+    "eumdok": "왕건 내예"
+   },
+   {
+    "hanmun": "王臣蹇蹇 匪躬之故",
+    "eumdok": "왕신건건 비궁지고"
+   },
+   {
+    "hanmun": "往蹇 來反",
+    "eumdok": "왕건 내반"
+   },
+   {
+    "hanmun": "往蹇 來連",
+    "eumdok": "왕건 내련"
+   },
+   {
+    "hanmun": "大蹇 朋來",
+    "eumdok": "대건 붕래"
+   },
+   {
+    "hanmun": "往蹇 來碩 吉 利見大人",
+    "eumdok": "왕건 내석 길 이견대인"
+   }
+  ]
+ },
+ {
+  "num": 40,
+  "name_ko": "뇌수해",
+  "name_hanja": "雷水解",
+  "name_en": "Deliverance",
+  "lines": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷧",
+  "trigram_desc": "물 위에 우레",
+  "gwasa": {
+   "hanmun": "解 利西南 无所往 其來復吉 有攸往 夙吉",
+   "eumdok": "해 이서남 무소왕 기래복길 유유왕 숙길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "无咎",
+    "eumdok": "무구"
+   },
+   {
+    "hanmun": "田獲三狐 得黃矢 貞吉",
+    "eumdok": "전획삼호 득황시 정길"
+   },
+   {
+    "hanmun": "負且乘 致寇至 貞吝",
+    "eumdok": "부차승 치구지 정린"
+   },
+   {
+    "hanmun": "解而拇 朋至斯孚",
+    "eumdok": "해이무 붕지사부"
+   },
+   {
+    "hanmun": "君子維有解 吉 有孚于小人",
+    "eumdok": "군자유유해 길 유부우소인"
+   },
+   {
+    "hanmun": "公用射隼于高墉之上 獲之 无不利",
+    "eumdok": "공용사준우고용지상 획지 무불리"
+   }
+  ]
+ },
+ {
+  "num": 41,
+  "name_ko": "산택손",
+  "name_hanja": "山澤損",
+  "name_en": "Decrease",
+  "lines": [
+   1,
+   1,
+   0,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷨",
+  "trigram_desc": "산 아래 못",
+  "gwasa": {
+   "hanmun": "損 有孚 元吉 无咎 可貞 利有攸往 曷之用 二簋可用享",
+   "eumdok": "손 유부 원길 무구 가정 이유유왕 갈지용 이궤가용향"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "已事遄往 无咎 酌損之",
+    "eumdok": "이사천왕 무구 작손지"
+   },
+   {
+    "hanmun": "利貞 征凶 弗損益之",
+    "eumdok": "이정 정흉 불손익지"
+   },
+   {
+    "hanmun": "三人行則損一人 一人行則得其友",
+    "eumdok": "삼인행즉손일인 일인행즉득기우"
+   },
+   {
+    "hanmun": "損其疾 使遄有喜 无咎",
+    "eumdok": "손기질 사천유희 무구"
+   },
+   {
+    "hanmun": "或益之十朋之龜 弗克違 元吉",
+    "eumdok": "혹익지십붕지귀 불극위 원길"
+   },
+   {
+    "hanmun": "弗損益之 无咎 貞吉 利有攸往 得臣无家",
+    "eumdok": "불손익지 무구 정길 이유유왕 득신무가"
+   }
+  ]
+ },
+ {
+  "num": 42,
+  "name_ko": "풍뢰익",
+  "name_hanja": "風雷益",
+  "name_en": "Increase",
+  "lines": [
+   1,
+   0,
+   0,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷩",
+  "trigram_desc": "우레 위에 바람",
+  "gwasa": {
+   "hanmun": "益 利有攸往 利涉大川",
+   "eumdok": "익 이유유왕 이섭대천"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "利用爲大作 元吉 无咎",
+    "eumdok": "이용위대작 원길 무구"
+   },
+   {
+    "hanmun": "或益之十朋之龜 弗克違 永貞吉 王用享于帝 吉",
+    "eumdok": "혹익지십붕지귀 불극위 영정길 왕용향우제 길"
+   },
+   {
+    "hanmun": "益之用凶事 无咎 有孚中行 告公用圭",
+    "eumdok": "익지용흉사 무구 유부중행 고공용규"
+   },
+   {
+    "hanmun": "中行 告公從 利用爲依遷國",
+    "eumdok": "중행 고공종 이용위의천국"
+   },
+   {
+    "hanmun": "有孚惠心 勿問元吉 有孚惠我德",
+    "eumdok": "유부혜심 물문원길 유부혜아덕"
+   },
+   {
+    "hanmun": "莫益之 或擊之 立心勿恒 凶",
+    "eumdok": "막익지 혹격지 입심물항 흉"
+   }
+  ]
+ },
+ {
+  "num": 43,
+  "name_ko": "택천쾌",
+  "name_hanja": "澤天夬",
+  "name_en": "Breakthrough",
+  "lines": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷪",
+  "trigram_desc": "하늘 위에 못",
+  "gwasa": {
+   "hanmun": "夬 揚于王庭 孚號有厲 告自邑 不利卽戎 利有攸往",
+   "eumdok": "쾌 양우왕정 부호유려 고자읍 불리즉융 이유유왕"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "壯于前趾 往不勝爲咎",
+    "eumdok": "장우전지 왕불승위구"
+   },
+   {
+    "hanmun": "惕號 莫夜有戎 勿恤",
+    "eumdok": "척호 모야유융 물휼"
+   },
+   {
+    "hanmun": "壯于頄 有凶 君子夬夬 獨行遇雨 若濡有慍 无咎",
+    "eumdok": "장우구 유흉 군자쾌쾌 독행우우 약유유온 무구"
+   },
+   {
+    "hanmun": "臀无膚 其行次且 牽羊悔亡 聞言不信",
+    "eumdok": "둔무부 기행자저 견양회망 문언불신"
+   },
+   {
+    "hanmun": "莧陸夬夬 中行无咎",
+    "eumdok": "현륙쾌쾌 중행무구"
+   },
+   {
+    "hanmun": "无號 終有凶",
+    "eumdok": "무호 종유흉"
+   }
+  ]
+ },
+ {
+  "num": 44,
+  "name_ko": "천풍구",
+  "name_hanja": "天風姤",
+  "name_en": "Coming to Meet",
+  "lines": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "unicode": "䷫",
+  "trigram_desc": "하늘 아래 바람",
+  "gwasa": {
+   "hanmun": "姤 女壯 勿用取女",
+   "eumdok": "구 여장 물용취녀"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "繫于金柅 貞吉 有攸往 見凶 羸豕孚蹢躅",
+    "eumdok": "계우금니 정길 유유왕 견흉 이시부척촉"
+   },
+   {
+    "hanmun": "包有魚 无咎 不利賓",
+    "eumdok": "포유어 무구 불리빈"
+   },
+   {
+    "hanmun": "臀无膚 其行次且 厲 无大咎",
+    "eumdok": "둔무부 기행자저 여 무대구"
+   },
+   {
+    "hanmun": "包无魚 起凶",
+    "eumdok": "포무어 기흉"
+   },
+   {
+    "hanmun": "以杞包瓜 含章 有隕自天",
+    "eumdok": "이기포과 함장 유운자천"
+   },
+   {
+    "hanmun": "姤其角 吝 无咎",
+    "eumdok": "구기각 인 무구"
+   }
+  ]
+ },
+ {
+  "num": 45,
+  "name_ko": "택지췌",
+  "name_hanja": "澤地萃",
+  "name_en": "Gathering Together",
+  "lines": [
+   0,
+   0,
+   0,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷬",
+  "trigram_desc": "땅 위에 못",
+  "gwasa": {
+   "hanmun": "萃 亨 王假有廟 利見大人 亨 利貞 用大牲吉 利有攸往",
+   "eumdok": "췌 형 왕격유묘 이견대인 형 이정 용대생길 이유유왕"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "有孚不終 乃亂乃萃 若號 一握爲笑 勿恤 往无咎",
+    "eumdok": "유부부종 내란내췌 약호 일악위소 물휼 왕무구"
+   },
+   {
+    "hanmun": "引吉 无咎 孚乃利用禴",
+    "eumdok": "인길 무구 부내이용약"
+   },
+   {
+    "hanmun": "萃如嗟如 无攸利 往无咎 小吝",
+    "eumdok": "췌여차여 무유리 왕무구 소린"
+   },
+   {
+    "hanmun": "大吉 无咎",
+    "eumdok": "대길 무구"
+   },
+   {
+    "hanmun": "萃有位 无咎 匪孚 元永貞 悔亡",
+    "eumdok": "췌유위 무구 비부 원영정 회망"
+   },
+   {
+    "hanmun": "齎咨涕洟 无咎",
+    "eumdok": "재자체이 무구"
+   }
+  ]
+ },
+ {
+  "num": 46,
+  "name_ko": "지풍승",
+  "name_hanja": "地風升",
+  "name_en": "Pushing Upward",
+  "lines": [
+   0,
+   1,
+   1,
+   0,
+   0,
+   0
+  ],
+  "unicode": "䷭",
+  "trigram_desc": "땅 속에 나무",
+  "gwasa": {
+   "hanmun": "升 元亨 用見大人 勿恤 南征吉",
+   "eumdok": "승 원형 용견대인 물휼 남정길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "允升 大吉",
+    "eumdok": "윤승 대길"
+   },
+   {
+    "hanmun": "孚乃利用禴 无咎",
+    "eumdok": "부내이용약 무구"
+   },
+   {
+    "hanmun": "升虛邑",
+    "eumdok": "승허읍"
+   },
+   {
+    "hanmun": "王用亨于岐山 吉 无咎",
+    "eumdok": "왕용향우기산 길 무구"
+   },
+   {
+    "hanmun": "貞吉 升階",
+    "eumdok": "정길 승계"
+   },
+   {
+    "hanmun": "冥升 利于不息之貞",
+    "eumdok": "명승 이우불식지정"
+   }
+  ]
+ },
+ {
+  "num": 47,
+  "name_ko": "택수곤",
+  "name_hanja": "澤水困",
+  "name_en": "Oppression",
+  "lines": [
+   0,
+   1,
+   0,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷮",
+  "trigram_desc": "물이 빠진 못",
+  "gwasa": {
+   "hanmun": "困 亨 貞 大人吉 无咎 有言不信",
+   "eumdok": "곤 형 정 대인길 무구 유언불신"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "臀困于株木 入于幽谷 三歲不覿",
+    "eumdok": "둔곤우주목 입우유곡 삼세부적"
+   },
+   {
+    "hanmun": "困于酒食 朱紱方來 利用亨祀 征凶 无咎",
+    "eumdok": "곤우주식 주불방래 이용향사 정흉 무구"
+   },
+   {
+    "hanmun": "困于石 據于蒺藜 入于其宮 不見其妻 凶",
+    "eumdok": "곤우석 거우질려 입우기궁 불견기처 흉"
+   },
+   {
+    "hanmun": "來徐徐 困于金車 吝 有終",
+    "eumdok": "내서서 곤우금거 인 유종"
+   },
+   {
+    "hanmun": "劓刖 困于赤紱 乃徐有說 利用祭祀",
+    "eumdok": "의월 곤우적불 내서유열 이용제사"
+   },
+   {
+    "hanmun": "困于葛藟 于臲卼 曰動悔有悔 征吉",
+    "eumdok": "곤우갈류 우얼올 왈동회유회 정길"
+   }
+  ]
+ },
+ {
+  "num": 48,
+  "name_ko": "수풍정",
+  "name_hanja": "水風井",
+  "name_en": "The Well",
+  "lines": [
+   0,
+   1,
+   1,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷯",
+  "trigram_desc": "나무 위에 물",
+  "gwasa": {
+   "hanmun": "井 改邑不改井 无喪无得 往來井井 汔至亦未繘井 羸其瓶 凶",
+   "eumdok": "정 개읍불개정 무상무득 왕래정정 흘지역미율정 이기병 흉"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "井泥不食 舊井无禽",
+    "eumdok": "정니불식 구정무금"
+   },
+   {
+    "hanmun": "井谷射鮒 甕敝漏",
+    "eumdok": "정곡석부 옹폐루"
+   },
+   {
+    "hanmun": "井渫不食 爲我心惻 可用汲 王明 竝受其福",
+    "eumdok": "정설불식 위아심측 가용급 왕명 병수기복"
+   },
+   {
+    "hanmun": "井甃 无咎",
+    "eumdok": "정추 무구"
+   },
+   {
+    "hanmun": "井洌 寒泉食",
+    "eumdok": "정렬 한천식"
+   },
+   {
+    "hanmun": "井收勿幕 有孚元吉",
+    "eumdok": "정수물막 유부원길"
+   }
+  ]
+ },
+ {
+  "num": 49,
+  "name_ko": "택화혁",
+  "name_hanja": "澤火革",
+  "name_en": "Revolution",
+  "lines": [
+   1,
+   0,
+   1,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷰",
+  "trigram_desc": "못 속에 불",
+  "gwasa": {
+   "hanmun": "革 己日乃孚 元亨利貞 悔亡",
+   "eumdok": "혁 기일내부 원형이정 회망"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "鞏用黃牛之革",
+    "eumdok": "공용황우지혁"
+   },
+   {
+    "hanmun": "己日乃革之 征吉 无咎",
+    "eumdok": "기일내혁지 정길 무구"
+   },
+   {
+    "hanmun": "征凶 貞厲 革言三就 有孚",
+    "eumdok": "정흉 정려 혁언삼취 유부"
+   },
+   {
+    "hanmun": "悔亡 有孚改命 吉",
+    "eumdok": "회망 유부개명 길"
+   },
+   {
+    "hanmun": "大人虎變 未占有孚",
+    "eumdok": "대인호변 미점유부"
+   },
+   {
+    "hanmun": "君子豹變 小人革面 征凶 居貞吉",
+    "eumdok": "군자표변 소인혁면 정흉 거정길"
+   }
+  ]
+ },
+ {
+  "num": 50,
+  "name_ko": "화풍정",
+  "name_hanja": "火風鼎",
+  "name_en": "The Cauldron",
+  "lines": [
+   0,
+   1,
+   1,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷱",
+  "trigram_desc": "나무 위에 불",
+  "gwasa": {
+   "hanmun": "鼎 元吉亨",
+   "eumdok": "정 원길형"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "鼎顚趾 利出否 得妾以其子 无咎",
+    "eumdok": "정전지 이출비 득첩이기자 무구"
+   },
+   {
+    "hanmun": "鼎有實 我仇有疾 不我能卽 吉",
+    "eumdok": "정유실 아구유질 불아능즉 길"
+   },
+   {
+    "hanmun": "鼎耳革 其行塞 雉膏不食 方雨虧悔 終吉",
+    "eumdok": "정이혁 기행색 치고불식 방우휴회 종길"
+   },
+   {
+    "hanmun": "鼎折足 覆公餗 其形渥 凶",
+    "eumdok": "정절족 복공속 기형악 흉"
+   },
+   {
+    "hanmun": "鼎黃耳金鉉 利貞",
+    "eumdok": "정황이금현 이정"
+   },
+   {
+    "hanmun": "鼎玉鉉 大吉 无不利",
+    "eumdok": "정옥현 대길 무불리"
+   }
+  ]
+ },
+ {
+  "num": 51,
+  "name_ko": "중뢰진",
+  "name_hanja": "重雷震",
+  "name_en": "The Arousing",
+  "lines": [
+   1,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷲",
+  "trigram_desc": "우레 위에 우레",
+  "gwasa": {
+   "hanmun": "震 亨 震來虩虩 笑言啞啞 震驚百里 不喪匕鬯",
+   "eumdok": "진 형 진래혁혁 소언액액 진경백리 불상비창"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "震來虩虩 後笑言啞啞 吉",
+    "eumdok": "진래혁혁 후소언액액 길"
+   },
+   {
+    "hanmun": "震來厲 億喪貝 躋于九陵 勿逐 七日得",
+    "eumdok": "진래려 억상패 제우구릉 물축 칠일득"
+   },
+   {
+    "hanmun": "震蘇蘇 震行无眚",
+    "eumdok": "진소소 진행무생"
+   },
+   {
+    "hanmun": "震遂泥",
+    "eumdok": "진수니"
+   },
+   {
+    "hanmun": "震往來厲 億无喪 有事",
+    "eumdok": "진왕래려 억무상 유사"
+   },
+   {
+    "hanmun": "震索索 視矍矍 征凶 震不于其躬 于其鄰 无咎 婚媾有言",
+    "eumdok": "진삭삭 시확확 정흉 진불우기궁 우기린 무구 혼구유언"
+   }
+  ]
+ },
+ {
+  "num": 52,
+  "name_ko": "중산간",
+  "name_hanja": "重山艮",
+  "name_en": "Keeping Still",
+  "lines": [
+   0,
+   0,
+   1,
+   0,
+   0,
+   1
+  ],
+  "unicode": "䷳",
+  "trigram_desc": "산 위에 산",
+  "gwasa": {
+   "hanmun": "艮其背 不獲其身 行其庭 不見其人 无咎",
+   "eumdok": "간기배 불획기신 행기정 불견기인 무구"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "艮其趾 无咎 利永貞",
+    "eumdok": "간기지 무구 이영정"
+   },
+   {
+    "hanmun": "艮其腓 不拯其隨 其心不快",
+    "eumdok": "간기비 부증기수 기심불쾌"
+   },
+   {
+    "hanmun": "艮其限 列其夤 厲薰心",
+    "eumdok": "간기한 열기인 여훈심"
+   },
+   {
+    "hanmun": "艮其身 无咎",
+    "eumdok": "간기신 무구"
+   },
+   {
+    "hanmun": "艮其輔 言有序 悔亡",
+    "eumdok": "간기보 언유서 회망"
+   },
+   {
+    "hanmun": "敦艮 吉",
+    "eumdok": "돈간 길"
+   }
+  ]
+ },
+ {
+  "num": 53,
+  "name_ko": "풍산점",
+  "name_hanja": "風山漸",
+  "name_en": "Development",
+  "lines": [
+   0,
+   0,
+   1,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷴",
+  "trigram_desc": "산 위에 나무",
+  "gwasa": {
+   "hanmun": "漸 女歸吉 利貞",
+   "eumdok": "점 여귀길 이정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "鴻漸于干 小子厲 有言 无咎",
+    "eumdok": "홍점우간 소자려 유언 무구"
+   },
+   {
+    "hanmun": "鴻漸于磐 飮食衎衎 吉",
+    "eumdok": "홍점우반 음식간간 길"
+   },
+   {
+    "hanmun": "鴻漸于陸 夫征不復 婦孕不育 凶 利禦寇",
+    "eumdok": "홍점우륙 부정불복 부잉불육 흉 이어구"
+   },
+   {
+    "hanmun": "鴻漸于木 或得其桷 无咎",
+    "eumdok": "홍점우목 혹득기각 무구"
+   },
+   {
+    "hanmun": "鴻漸于陵 婦三歲不孕 終莫之勝 吉",
+    "eumdok": "홍점우릉 부삼세불잉 종막지승 길"
+   },
+   {
+    "hanmun": "鴻漸于陸 其羽可用爲儀 吉",
+    "eumdok": "홍점우륙 기우가용위의 길"
+   }
+  ]
+ },
+ {
+  "num": 54,
+  "name_ko": "뇌택귀매",
+  "name_hanja": "雷澤歸妹",
+  "name_en": "The Marrying Maiden",
+  "lines": [
+   1,
+   1,
+   0,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷵",
+  "trigram_desc": "못 위에 우레",
+  "gwasa": {
+   "hanmun": "歸妹 征凶 无攸利",
+   "eumdok": "귀매 정흉 무유리"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "歸妹以娣 跛能履 征吉",
+    "eumdok": "귀매이제 파능리 정길"
+   },
+   {
+    "hanmun": "眇能視 利幽人之貞",
+    "eumdok": "묘능시 이유인지정"
+   },
+   {
+    "hanmun": "歸妹以須 反歸以娣",
+    "eumdok": "귀매이수 반귀이제"
+   },
+   {
+    "hanmun": "歸妹愆期 遲歸有時",
+    "eumdok": "귀매건기 지귀유시"
+   },
+   {
+    "hanmun": "帝乙歸妹 其君之袂 不如其娣之袂良 月幾望 吉",
+    "eumdok": "제을귀매 기군지몌 불여기제지몌량 월기망 길"
+   },
+   {
+    "hanmun": "女承筐无實 士刲羊无血 无攸利",
+    "eumdok": "여승광무실 사규양무혈 무유리"
+   }
+  ]
+ },
+ {
+  "num": 55,
+  "name_ko": "뇌화풍",
+  "name_hanja": "雷火豐",
+  "name_en": "Abundance",
+  "lines": [
+   1,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷶",
+  "trigram_desc": "불 위에 우레",
+  "gwasa": {
+   "hanmun": "豐 亨 王假之 勿憂 宜日中",
+   "eumdok": "풍 형 왕격지 물우 의일중"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "遇其配主 雖旬无咎 往有尙",
+    "eumdok": "우기배주 수순무구 왕유상"
+   },
+   {
+    "hanmun": "豐其蔀 日中見斗 往得疑疾 有孚發若 吉",
+    "eumdok": "풍기부 일중견두 왕득의질 유부발약 길"
+   },
+   {
+    "hanmun": "豐其沛 日中見沬 折其右肱 无咎",
+    "eumdok": "풍기패 일중견매 절기우굉 무구"
+   },
+   {
+    "hanmun": "豐其蔀 日中見斗 遇其夷主 吉",
+    "eumdok": "풍기부 일중견두 우기이주 길"
+   },
+   {
+    "hanmun": "來章 有慶譽 吉",
+    "eumdok": "내장 유경예 길"
+   },
+   {
+    "hanmun": "豐其屋 蔀其家 闚其戶 闃其无人 三歲不覿 凶",
+    "eumdok": "풍기옥 부기가 규기호 격기무인 삼세부적 흉"
+   }
+  ]
+ },
+ {
+  "num": 56,
+  "name_ko": "화산려",
+  "name_hanja": "火山旅",
+  "name_en": "The Wanderer",
+  "lines": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷷",
+  "trigram_desc": "산 위에 불",
+  "gwasa": {
+   "hanmun": "旅 小亨 旅貞吉",
+   "eumdok": "여 소형 여정길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "旅瑣瑣 斯其所取災",
+    "eumdok": "여쇄쇄 사기소취재"
+   },
+   {
+    "hanmun": "旅卽次 懷其資 得童僕貞",
+    "eumdok": "여즉차 회기자 득동복정"
+   },
+   {
+    "hanmun": "旅焚其次 喪其童僕 貞厲",
+    "eumdok": "여분기차 상기동복 정려"
+   },
+   {
+    "hanmun": "旅于處 得其資斧 我心不快",
+    "eumdok": "여우처 득기자부 아심불쾌"
+   },
+   {
+    "hanmun": "射雉一矢亡 終以譽命",
+    "eumdok": "사치일시망 종이예명"
+   },
+   {
+    "hanmun": "鳥焚其巢 旅人先笑後號咷 喪牛于易 凶",
+    "eumdok": "조분기소 여인선소후호도 상우우이 흉"
+   }
+  ]
+ },
+ {
+  "num": 57,
+  "name_ko": "중풍손",
+  "name_hanja": "重風巽",
+  "name_en": "The Gentle",
+  "lines": [
+   0,
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷸",
+  "trigram_desc": "바람 위에 바람",
+  "gwasa": {
+   "hanmun": "巽 小亨 利有攸往 利見大人",
+   "eumdok": "손 소형 이유유왕 이견대인"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "進退 利武人之貞",
+    "eumdok": "진퇴 이무인지정"
+   },
+   {
+    "hanmun": "巽在牀下 用史巫紛若 吉 无咎",
+    "eumdok": "손재상하 용사무분약 길 무구"
+   },
+   {
+    "hanmun": "頻巽 吝",
+    "eumdok": "빈손 인"
+   },
+   {
+    "hanmun": "悔亡 田獲三品",
+    "eumdok": "회망 전획삼품"
+   },
+   {
+    "hanmun": "貞吉 悔亡 无不利 无初有終 先庚三日 後庚三日 吉",
+    "eumdok": "정길 회망 무불리 무초유종 선경삼일 후경삼일 길"
+   },
+   {
+    "hanmun": "巽在牀下 喪其資斧 貞凶",
+    "eumdok": "손재상하 상기자부 정흉"
+   }
+  ]
+ },
+ {
+  "num": 58,
+  "name_ko": "중택태",
+  "name_hanja": "重澤兌",
+  "name_en": "The Joyous",
+  "lines": [
+   1,
+   1,
+   0,
+   1,
+   1,
+   0
+  ],
+  "unicode": "䷹",
+  "trigram_desc": "못 위에 못",
+  "gwasa": {
+   "hanmun": "兌 亨 利貞",
+   "eumdok": "태 형 이정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "和兌 吉",
+    "eumdok": "화태 길"
+   },
+   {
+    "hanmun": "孚兌 吉 悔亡",
+    "eumdok": "부태 길 회망"
+   },
+   {
+    "hanmun": "來兌 凶",
+    "eumdok": "내태 흉"
+   },
+   {
+    "hanmun": "商兌未寧 介疾有喜",
+    "eumdok": "상태미녕 개질유희"
+   },
+   {
+    "hanmun": "孚于剝 有厲",
+    "eumdok": "부우박 유려"
+   },
+   {
+    "hanmun": "引兌",
+    "eumdok": "인태"
+   }
+  ]
+ },
+ {
+  "num": 59,
+  "name_ko": "풍수환",
+  "name_hanja": "風水渙",
+  "name_en": "Dispersion",
+  "lines": [
+   0,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷺",
+  "trigram_desc": "물 위에 바람",
+  "gwasa": {
+   "hanmun": "渙 亨 王假有廟 利涉大川 利貞",
+   "eumdok": "환 형 왕격유묘 이섭대천 이정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "用拯馬壯 吉",
+    "eumdok": "용증마장 길"
+   },
+   {
+    "hanmun": "渙奔其机 悔亡",
+    "eumdok": "환분기궤 회망"
+   },
+   {
+    "hanmun": "渙其躬 无悔",
+    "eumdok": "환기궁 무회"
+   },
+   {
+    "hanmun": "渙其群 元吉 渙有丘 匪夷所思",
+    "eumdok": "환기군 원길 환유구 비이소사"
+   },
+   {
+    "hanmun": "渙汗其大號 渙王居 无咎",
+    "eumdok": "환한기대호 환왕거 무구"
+   },
+   {
+    "hanmun": "渙其血去逖出 无咎",
+    "eumdok": "환기혈거적출 무구"
+   }
+  ]
+ },
+ {
+  "num": 60,
+  "name_ko": "수택절",
+  "name_hanja": "水澤節",
+  "name_en": "Limitation",
+  "lines": [
+   1,
+   1,
+   0,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷻",
+  "trigram_desc": "못 위에 물",
+  "gwasa": {
+   "hanmun": "節 亨 苦節不可貞",
+   "eumdok": "절 형 고절불가정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "不出戶庭 无咎",
+    "eumdok": "불출호정 무구"
+   },
+   {
+    "hanmun": "不出門庭 凶",
+    "eumdok": "불출문정 흉"
+   },
+   {
+    "hanmun": "不節若 則嗟若 无咎",
+    "eumdok": "부절약 즉차약 무구"
+   },
+   {
+    "hanmun": "安節 亨",
+    "eumdok": "안절 형"
+   },
+   {
+    "hanmun": "甘節 吉 往有尙",
+    "eumdok": "감절 길 왕유상"
+   },
+   {
+    "hanmun": "苦節 貞凶 悔亡",
+    "eumdok": "고절 정흉 회망"
+   }
+  ]
+ },
+ {
+  "num": 61,
+  "name_ko": "풍택중부",
+  "name_hanja": "風澤中孚",
+  "name_en": "Inner Truth",
+  "lines": [
+   1,
+   1,
+   0,
+   0,
+   1,
+   1
+  ],
+  "unicode": "䷼",
+  "trigram_desc": "못 위에 바람",
+  "gwasa": {
+   "hanmun": "中孚 豚魚吉 利涉大川 利貞",
+   "eumdok": "중부 돈어길 이섭대천 이정"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "虞吉 有他不燕",
+    "eumdok": "우길 유타불연"
+   },
+   {
+    "hanmun": "鳴鶴在陰 其子和之 我有好爵 吾與爾靡之",
+    "eumdok": "명학재음 기자화지 아유호작 오여이미지"
+   },
+   {
+    "hanmun": "得敵 或鼓或罷 或泣或歌",
+    "eumdok": "득적 혹고혹파 혹읍혹가"
+   },
+   {
+    "hanmun": "月幾望 馬匹亡 无咎",
+    "eumdok": "월기망 마필망 무구"
+   },
+   {
+    "hanmun": "有孚攣如 无咎",
+    "eumdok": "유부련여 무구"
+   },
+   {
+    "hanmun": "翰音登于天 貞凶",
+    "eumdok": "한음등우천 정흉"
+   }
+  ]
+ },
+ {
+  "num": 62,
+  "name_ko": "뇌산소과",
+  "name_hanja": "雷山小過",
+  "name_en": "Preponderance of the Small",
+  "lines": [
+   0,
+   0,
+   1,
+   1,
+   0,
+   0
+  ],
+  "unicode": "䷽",
+  "trigram_desc": "산 위에 우레",
+  "gwasa": {
+   "hanmun": "小過 亨 利貞 可小事 不可大事 飛鳥遺之音 不宜上 宜下 大吉",
+   "eumdok": "소과 형 이정 가소사 불가대사 비조유지음 불의상 의하 대길"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "飛鳥以凶",
+    "eumdok": "비조이흉"
+   },
+   {
+    "hanmun": "過其祖 遇其妣 不及其君 遇其臣 无咎",
+    "eumdok": "과기조 우기비 불급기군 우기신 무구"
+   },
+   {
+    "hanmun": "弗過防之 從或戕之 凶",
+    "eumdok": "불과방지 종혹장지 흉"
+   },
+   {
+    "hanmun": "无咎 弗過遇之 往厲必戒 勿用永貞",
+    "eumdok": "무구 불과우지 왕려필계 물용영정"
+   },
+   {
+    "hanmun": "密雲不雨 自我西郊 公弋取彼在穴",
+    "eumdok": "밀운불우 자아서교 공익취피재혈"
+   },
+   {
+    "hanmun": "弗遇過之 飛鳥離之 凶 是謂災眚",
+    "eumdok": "불우과지 비조리지 흉 시위재생"
+   }
+  ]
+ },
+ {
+  "num": 63,
+  "name_ko": "수화기제",
+  "name_hanja": "水火旣濟",
+  "name_en": "After Completion",
+  "lines": [
+   1,
+   0,
+   1,
+   0,
+   1,
+   0
+  ],
+  "unicode": "䷾",
+  "trigram_desc": "불 위에 물",
+  "gwasa": {
+   "hanmun": "旣濟 亨小 利貞 初吉終亂",
+   "eumdok": "기제 형소 이정 초길종란"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "曳其輪 濡其尾 无咎",
+    "eumdok": "예기륜 유기미 무구"
+   },
+   {
+    "hanmun": "婦喪其茀 勿逐 七日得",
+    "eumdok": "부상기불 물축 칠일득"
+   },
+   {
+    "hanmun": "高宗伐鬼方 三年克之 小人勿用",
+    "eumdok": "고종벌귀방 삼년극지 소인물용"
+   },
+   {
+    "hanmun": "繻有衣袽 終日戒",
+    "eumdok": "유유의여 종일계"
+   },
+   {
+    "hanmun": "東鄰殺牛 不如西鄰之禴祭 實受其福",
+    "eumdok": "동린살우 불여서린지약제 실수기복"
+   },
+   {
+    "hanmun": "濡其首 厲",
+    "eumdok": "유기수 여"
+   }
+  ]
+ },
+ {
+  "num": 64,
+  "name_ko": "화수미제",
+  "name_hanja": "火水未濟",
+  "name_en": "Before Completion",
+  "lines": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ],
+  "unicode": "䷿",
+  "trigram_desc": "물 위에 불",
+  "gwasa": {
+   "hanmun": "未濟 亨 小狐汔濟 濡其尾 无攸利",
+   "eumdok": "미제 형 소호흘제 유기미 무유리"
+  },
+  "lines_hanmun": [
+   {
+    "hanmun": "濡其尾 吝",
+    "eumdok": "유기미 인"
+   },
+   {
+    "hanmun": "曳其輪 貞吉",
+    "eumdok": "예기륜 정길"
+   },
+   {
+    "hanmun": "未濟 征凶 利涉大川",
+    "eumdok": "미제 정흉 이섭대천"
+   },
+   {
+    "hanmun": "貞吉 悔亡 震用伐鬼方 三年有賞于大國",
+    "eumdok": "정길 회망 진용벌귀방 삼년유상우대국"
+   },
+   {
+    "hanmun": "貞吉 无悔 君子之光 有孚 吉",
+    "eumdok": "정길 무회 군자지광 유부 길"
+   },
+   {
+    "hanmun": "有孚于飮酒 无咎 濡其首 有孚失是",
+    "eumdok": "유부우음주 무구 유기수 유부실시"
+   }
+  ]
+ }
+]

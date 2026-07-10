@@ -1,0 +1,26 @@
+{
+  "name": "daily-changes",
+  "productName": "DailyChanges",
+  "version": "0.1.0",
+  "description": "매일 아침, 동전 여섯 번 — 주역 64괘로 하루를 살피는 macOS 메뉴바 앱 / A cute I Ching menubar app for macOS",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "parkds-claude",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/parkds-claude/daily-changes.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node scripts/test-unit.js",
+    "validate": "node tools/validate.js",
+    "smoke:knock": "DC_TEST=knock electron .",
+    "smoke:throw": "DC_TEST=throw electron .",
+    "smoke:result": "DC_TEST=result electron .",
+    "smoke:onboarding": "DC_TEST=onboarding electron .",
+    "smoke:cycle": "DC_TEST=cycle electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
