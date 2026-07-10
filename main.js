@@ -336,6 +336,44 @@ app.whenReady().then(() => {
       app.exit(1);
     }
   }
+  if (t === 'demo') {
+    // 데모 영상용 자동 재생: 던지기 6회 → 결과 스크롤. 프레임을 DC_FRAMES에 저장
+    // (화면 녹화 권한 없이 창 내용만 캡처 → ffmpeg로 조립)
+    (async () => {
+      const framesDir = process.env.DC_FRAMES || '/tmp/dc-frames';
+      fs.mkdirSync(framesDir, { recursive: true });
+      let frame = 0;
+      const activeWin = () => wins.result || wins.throw || wins.knock;
+      const grabber = setInterval(async () => {
+        const w = activeWin();
+        if (!w || w.isDestroyed()) return;
+        try {
+          const img = await w.webContents.capturePage();
+          fs.writeFileSync(path.join(framesDir, `f-${String(frame++).padStart(4, '0')}.png`), img.toPNG());
+        } catch { /* 창 전환 순간은 건너뜀 */ }
+      }, 100);
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+      const js = (w, code) => w.webContents.executeJavaScript(code).catch(() => {});
+
+      openThrow();
+      await sleep(1500);
+      await js(wins.throw, `document.querySelectorAll('.chip')[1].click()`); // "지금 하고 있는 일"
+      await sleep(1000);
+      for (let i = 0; i < 6; i++) {
+        await js(wins.throw, `document.getElementById('toss').click()`);
+        await sleep(1750);
+      }
+      await sleep(2600); // finish-cast → 결과 창 전환 대기
+      for (let y = 0; y <= 1600 && wins.result; y += 40) {
+        await js(wins.result, `document.getElementById('content').scrollTo({top:${y}})`);
+        await sleep(90);
+      }
+      await sleep(1200);
+      clearInterval(grabber);
+      console.log('demo frames:', frame);
+      app.quit();
+    })();
+  }
   if (t === 'cycle') {
     // 전체 사이클: 노크 → 수락(던지기 창) → 6회 토스 → finish-cast → 히스토리 1건 검증
     (async () => {

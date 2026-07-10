@@ -18,7 +18,8 @@
     "smoke:throw": "DC_TEST=throw electron .",
     "smoke:result": "DC_TEST=result electron .",
     "smoke:onboarding": "DC_TEST=onboarding electron .",
-    "smoke:cycle": "DC_TEST=cycle electron ."
+    "smoke:cycle": "DC_TEST=cycle electron .",
+    "demo": "DC_TEST=demo electron ."
   },
   "devDependencies": {
     "electron": "^33.0.0"

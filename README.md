@@ -1,0 +1,114 @@
+# 🪙 DailyChanges
+
+**매일 아침, 동전 여섯 번 — 주역 64괘로 하루를 살피는 macOS 메뉴바 앱**
+**Six coin tosses every morning — a cute I Ching menubar app for macOS**
+
+<p align="center">
+  <img src="docs/screenshots/throw.png" width="380" alt="동전 던지기 화면">
+</p>
+
+---
+
+## 한국어
+
+### 무엇인가요?
+
+매일 아침 정해진 시간(기본 9시)에 메뉴바에서 살짝 노크해요.
+동전 세 개를 여섯 번 던지면 주역 64괘 중 하나가 나오고,
+오늘 하루를 살피는 해설을 보여줍니다.
+
+- ☀️ **오늘의 흐름** — 괘 전체의 의미
+- 💼🤝💰🌱 **네 가지 렌즈** — 일·과업 / 관계 / 재물 / 마음·컨디션
+- ⚠️ **오늘 경계할 것** / 🔍 **돌아볼 질문**
+- ✦ **변효** — 움직이는 효가 나오면 그 효의 풀이와 흐름이 향하는 괘(지괘)까지
+
+### 왜 동전인가요?
+
+정통 3동전법을 그대로 구현했어요. 동전 3개의 앞뒷면 조합으로
+노음(6)·소양(7)·소음(8)·노양(9)이 **1:3:3:1** 확률로 나옵니다 —
+실제 동전점과 동일한 확률 구조이고, 단위 테스트(10만 회 몬테카를로)로 검증합니다.
+같은 날에도 질문이 바뀌면 얼마든지 다시 던질 수 있어요.
+주역은 "무엇을 생각하며 뽑는가"가 본질이니까요.
+
+### 설치·실행
+
+```bash
+git clone https://github.com/parkds-claude/daily-changes.git
+cd daily-changes
+npm install
+npm start
+```
+
+첫 실행에서 언어(한국어/English)와 노크 시간을 고르면 끝이에요.
+
+### 프라이버시
+
+- **완전 오프라인** — 네트워크 요청이 한 건도 없어요 (API 키·계정·텔레메트리 없음)
+- 뽑은 기록은 `~/Library/Application Support/DailyChanges/` 에만 저장돼요
+
+---
+
+## English
+
+### What is this?
+
+A tiny macOS menubar app. Every morning (9 AM by default) it knocks gently.
+Toss three coins six times, get one of the 64 I Ching hexagrams,
+and read a short take on the day ahead:
+
+- ☀️ **Today's current** — what the hexagram means
+- 💼🤝💰🌱 **Four lenses** — work / relationships / money / body & mind
+- ⚠️ **Watch out for** / 🔍 **Worth asking yourself**
+- ✦ **Moving lines** — with the transformed hexagram when lines move
+
+### Why coins?
+
+It implements the traditional three-coin method faithfully: old yin (6),
+young yang (7), young yin (8), old yang (9) at the authentic **1:3:3:1**
+probabilities, verified by a 100k-toss Monte Carlo unit test.
+Cast as often as you like — in the I Ching, what matters is the question
+you hold while you cast.
+
+Hexagram names follow the Wilhelm-Baynes convention. All interpretations
+are original text written for this project (Korean and English, localized
+separately — not machine-translated).
+
+### Install & run
+
+```bash
+git clone https://github.com/parkds-claude/daily-changes.git
+cd daily-changes
+npm install
+npm start
+```
+
+### Privacy
+
+- **Fully offline** — zero network requests, no API keys, no accounts, no telemetry
+- Readings are stored only in `~/Library/Application Support/DailyChanges/`
+
+---
+
+## 개발 / Development
+
+```bash
+npm test              # 코어 로직 단위 테스트 (동전법 확률·변효·지괘)
+npm run validate      # 콘텐츠 전수 검증 (128 files × schema & tone rules)
+npm run smoke:knock   # 화면별 스모크 테스트 (스크린샷 저장 후 종료)
+npm run smoke:throw
+npm run smoke:result
+```
+
+| 폴더 | 역할 |
+|------|------|
+| `lib/` | 동전법·변효·지괘 계산, 콘텐츠 로더, 설정/기록 저장 (순수 JS, 테스트 대상) |
+| `content/` | 64괘 × 한/영 해설 JSON + UI 문구 (앱과 분리된 정적 데이터) |
+| `windows/` | 온보딩·노크·던지기·결과·히스토리 화면 (HTML/CSS/JS) |
+| `tools/` | 콘텐츠 검증기, 데이터 빌드 스크립트 |
+
+숨은 테마: `DC_THEME=pastel npm start` 또는 `DC_THEME=pixel npm start` 🎨
+
+## License
+
+[MIT](LICENSE) — interpretations, code, everything.
+Hexagram names follow Wilhelm-Baynes (conventional usage).
