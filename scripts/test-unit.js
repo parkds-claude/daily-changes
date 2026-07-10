@@ -156,6 +156,49 @@ test('history: 파손 파일 → 빈 배열', () => {
   eq(store.loadHistory(f), []);
 });
 
+// ---------- schedule ----------
+const schedule = require('../lib/schedule');
+
+console.log('lib/schedule.js');
+
+test('shouldKnock: 노크 시각 정시에 발화 + dayKey 반환', () => {
+  const s = { knockEnabled: true, onboarded: true, knockHour: 9, lastKnockDay: '' };
+  const now = new Date(2026, 6, 10, 9, 0, 10);
+  const r = schedule.shouldKnock(s, now);
+  eq(r.knock, true);
+  eq(r.dayKey, now.toDateString());
+});
+
+test('shouldKnock: grace 구간(+2h) 내 보충 발화, 그 이후는 스킵', () => {
+  const s = { knockEnabled: true, onboarded: true, knockHour: 9, lastKnockDay: '' };
+  eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 11, 59)).knock, true, '11:59 = grace 안');
+  eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 12, 0)).knock, false, '12:00 = grace 밖');
+  eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 8, 59)).knock, false, '노크 시각 전');
+});
+
+test('shouldKnock: 같은 날 중복 발화 방지', () => {
+  const now = new Date(2026, 6, 10, 9, 5);
+  const s = { knockEnabled: true, onboarded: true, knockHour: 9, lastKnockDay: now.toDateString() };
+  eq(schedule.shouldKnock(s, now).knock, false);
+  // 다음 날은 다시 발화
+  const tomorrow = new Date(2026, 6, 11, 9, 5);
+  eq(schedule.shouldKnock(s, tomorrow).knock, true);
+});
+
+test('shouldKnock: 꺼짐/온보딩 전에는 발화하지 않음', () => {
+  const now = new Date(2026, 6, 10, 9, 0);
+  eq(schedule.shouldKnock({ knockEnabled: false, onboarded: true, knockHour: 9 }, now).knock, false);
+  eq(schedule.shouldKnock({ knockEnabled: true, onboarded: false, knockHour: 9 }, now).knock, false);
+});
+
+test('store: 파손 파일은 .bak으로 백업 후 기본값 복구', () => {
+  const f = path.join(tmp, 'corrupt.json');
+  fs.writeFileSync(f, '{broken!!');
+  store.loadSettings(f);
+  ok(fs.existsSync(f + '.bak'), '.bak 백업 생성');
+  eq(fs.readFileSync(f + '.bak', 'utf8'), '{broken!!', '백업 내용 = 원본 파손 파일');
+});
+
 // ---------- content ----------
 const content = require('../lib/content');
 const root = path.join(__dirname, '..');

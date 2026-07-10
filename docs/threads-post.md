@@ -1,4 +1,8 @@
-# 쓰레드 게시용 (초안 — 미디어 제작 후 최종화)
+# 쓰레드 게시용 (최종본)
+
+**첨부 미디어 위치:**
+- 작동 영상: `docs/media/demo.mp4` (20초, 2.3MB — 질문 선택→동전 6회→효 쌓임→결과 스크롤)
+- 스크린샷: `docs/screenshots/` — throw.png(던지기) / result.png(한국어 결과) / result-en.png(영어 결과) / knock.png(노크) / history.png / onboarding.png
 
 ## 본문 (한국어)
 

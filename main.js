@@ -8,6 +8,7 @@ const fs = require('fs');
 const iching = require('./lib/iching');
 const content = require('./lib/content');
 const store = require('./lib/store');
+const schedule = require('./lib/schedule');
 
 const ROOT = __dirname;
 
@@ -130,18 +131,11 @@ function openOnboarding() {
 
 // ---------- 노크 스케줄러 ----------
 // 교훈(리서치): 장기 타이머는 잠자기에서 밀리므로 20초 폴링 + "오늘 실행" 키 저장 +
-// powerMonitor resume 시 즉시 재확인.
-// D8: 잠자기·꺼짐으로 노크 시각을 지나쳤으면 +2시간까지는 보충 노크, 그 이후는 그날 스킵
-//     (오후 3시에 "아침 노크"가 오는 어색함 방지 — 놓쳐도 트레이에서 언제든 뽑기 가능)
-const KNOCK_GRACE_HOURS = 2;
+// powerMonitor resume 시 즉시 재확인. 판정 규칙(D8 포함)은 lib/schedule.js 참고.
 function tick() {
-  if (!settings.knockEnabled || !settings.onboarded) return;
-  const now = new Date();
-  const h = now.getHours();
-  if (h < settings.knockHour || h >= settings.knockHour + 1 + KNOCK_GRACE_HOURS) return;
-  const today = now.toDateString();
-  if (settings.lastKnockDay === today) return;
-  settings.lastKnockDay = today;
+  const { knock, dayKey } = schedule.shouldKnock(settings, new Date());
+  if (!knock) return;
+  settings.lastKnockDay = dayKey;
   saveSettings();
   showKnock();
 }
