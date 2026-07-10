@@ -111,7 +111,7 @@ function showKnock() {
 function openThrow() {
   closeWin('knock');
   closeWin('result');
-  openWindow('throw', 'throw.html', 480, 640);
+  openWindow('throw', 'throw.html', 480, 540);
 }
 
 function openResult() {

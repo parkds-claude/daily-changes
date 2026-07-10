@@ -190,16 +190,16 @@ h2 { font-size: 15px; font-weight: 800; }
   100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 
-/* 동전 */
+/* 동전 — 테마와 무관하게 항상 금색 (동전은 동전다워야 귀엽다) */
 .coin {
   width: 64px; height: 64px;
   border-radius: 50%;
   display: grid; place-items: center;
   font-weight: 900; font-size: 15px;
-  background: radial-gradient(circle at 32% 28%, #FFE9A8, var(--accent-2) 70%);
+  background: radial-gradient(circle at 32% 28%, #FFE9A8, #FFB800 70%);
   color: #7A4E00;
-  border: 3px solid color-mix(in srgb, var(--accent-2) 65%, #7A4E00 35%);
-  box-shadow: 0 4px 0 color-mix(in srgb, var(--accent-2) 55%, #000 20%);
+  border: 3px solid #C98F00;
+  box-shadow: 0 4px 0 #B37E00;
   transform-style: preserve-3d;
 }
 :root[data-theme="pixel"] .coin { border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
