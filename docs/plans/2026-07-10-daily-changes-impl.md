@@ -4,9 +4,9 @@
 
 **Goal:** 매일 아침 9시 노크 → 동전법으로 주역 64괘를 뽑아 하루 해설(한/영)을 보여주는 macOS Electron 메뉴바 앱.
 
-**Architecture:** peu-tutor의 검증된 패턴(트레이 상주 + 20초 tick 스케줄러 + frameless HTML 창)을 계승. 콘텐츠는 정적 JSON(ko/en × 64괘), 앱은 완전 오프라인. 순수 JS 코어(`lib/`)와 Electron 셸(`main.js`)을 분리해 코어는 node 단위 테스트로 검증.
+**Architecture:** 검증된 메뉴바 앱 패턴(트레이 상주 + 20초 tick 스케줄러 + frameless HTML 창)을 사용. 콘텐츠는 정적 JSON(ko/en × 64괘), 앱은 완전 오프라인. 순수 JS 코어(`lib/`)와 Electron 셸(`main.js`)을 분리해 코어는 node 단위 테스트로 검증.
 
-**Tech Stack:** Electron ^33, 순수 JS (프레임워크 없음), node:test 스타일 자체 테스트 러너, JSON Schema 자체 검증기.
+**Tech Stack:** Electron ^43 (계획 당시 ^33, 취약점 해소로 업그레이드), 순수 JS (프레임워크 없음), node:test 스타일 자체 테스트 러너, JSON Schema 자체 검증기.
 
 **Spec:** `docs/specs/2026-07-10-daily-changes-design.md` (D1~D5 결정 포함)
 
@@ -65,7 +65,7 @@ daily-changes/
 
 **동전법 규칙 (정통 3동전법):** 동전 3개, 앞(head)=3·뒤(tail)=2, 합계
 - 6 = 노음(老陰, 음 변효) / 7 = 소양(양) / 8 = 소음(음) / 9 = 노양(老陽, 양 변효)
-- lines 배열은 **아래(초효)→위(상효)**, coreink base64gua.json과 동일 규격
+- lines 배열은 **아래(초효)→위(상효)** 규격
 
 **API (전부 순수 함수, rng 주입식):**
 
@@ -122,7 +122,7 @@ function castReading(values, base) {         // 던지기 6회 결과 → 리딩
 module.exports = { toss, linesFromValues, movingLines, transformedLines, findHexagram, castReading };
 ```
 
-- [ ] `content/hexagrams.base.json` 생성: coreink `base64gua.json`(num/name_ko/name_hanja/lines) + 영문명(Wilhelm 표준, 리서치 결과 반영) + 각 괘 `gwasa`(hanmun/eumdok)·`lines_text[].hanmun/eumdok`을 coreink 데이터에서 추출해 병합 (스크립트로 1회 변환, 손코딩 금지)
+- [ ] `content/hexagrams.base.json` 생성: 원천 데이터(num/name_ko/name_hanja/lines) + 영문명(Wilhelm 표준, 리서치 결과 반영) + 각 괘 괘사·효사 한문/음독을 원천 데이터에서 추출해 병합 (스크립트로 1회 변환, 손코딩 금지)
 - [ ] 실패 테스트 먼저: toss 분포(고정 rng로 4결과 전부), 6/9만 변효, 수천수 `[1,1,1,0,1,0]`→num 5, 지괘 계산(예: 건괘 초효 9 → 천풍구 44), 변효 없음 → transformed null, 64괘 lines 유일성
 - [ ] `node scripts/test-unit.js` FAIL 확인 → 구현 → PASS 확인
 - [ ] Commit: `feat: 동전법·변효·지괘 코어 로직 + 단위 테스트`
@@ -149,7 +149,7 @@ module.exports = { toss, linesFromValues, movingLines, transformedLines, findHex
 
 **분량 규칙(스키마 강제):** core 180~500자, lens 각 100~300자, cautions 항목 ≤70자, lines.guidance 100~300자. en은 문자수 대신 동일 필드 min/max를 넉넉히(스키마 분리: `schema.ko.json`/`schema.en.json`이 아니라 schema.json 하나에 lang 파라미터로 min/max 분기 — validate.js에서 처리).
 
-- [ ] `tools/validate.js`: (외부 의존성 없이) ①스키마 필드·타입·길이 검사 ②base와 num/파일명 일치 ③ko/en 64개 파일 모두 존재 ④lines 6개 ⑤금지어 검사 — ko: "50대","전환점의 나","일곱 살","아내" 등 개인 맥락 단어 + 과한 직장인 단어("결재","팀장","연봉") 빈도 상한, en: "manager" 빈도 상한
+- [ ] `tools/validate.js`: (외부 의존성 없이) ①스키마 필드·타입·길이 검사 ②base와 num/파일명 일치 ③ko/en 64개 파일 모두 존재 ④lines 6개 ⑤금지어 검사 — ko: 특정 개인·가족 맥락을 가정하는 표현 + 과한 직장인 단어("결재","팀장","연봉") 빈도 상한, en: "manager" 빈도 상한
 - [ ] `npm run validate` 실행 시 미생성 파일 목록이 에러로 나오는지 확인 (콘텐츠 생성 전이므로 128개 누락이 정상 출력)
 - [ ] Commit: `feat: 콘텐츠 스키마 + 전수 검증 도구`
 
@@ -158,7 +158,7 @@ module.exports = { toss, linesFromValues, movingLines, transformedLines, findHex
 **Files:** Create `content/ko/hexagrams/01.json` … `64.json`, `content/strings.ko.json`
 
 - [ ] 생성 가이드 문서 `tools/CONTENT_GUIDE.ko.md` 작성: D2 톤 규칙(보편적 성인, 동료·상하관계 순화, 존댓말, 특정 직군·연령 금지), 필드별 분량, 좋은 예/나쁜 예 각 1건
-- [ ] 서브에이전트 8개 병렬 × 8괘씩 생성 (입력: coreink 원본 해설 + base 메타 + 가이드 / 출력: 새 JSON). coreink 해설은 "의미 참조용"이며 문장 재사용 금지 명시
+- [ ] 서브에이전트 8개 병렬 × 8괘씩 생성 (입력: 기존 참조 해설 + base 메타 + 가이드 / 출력: 새 JSON). 참조 해설은 "의미 참조용"이며 문장 재사용 금지 명시
 - [ ] `npm run validate` 0 오류까지 수정 반복
 - [ ] 검수: `tools/review_report.js`로 전문 덤프 → 별도 검수 서브에이전트가 톤·사실성(괘 의미 왜곡 여부)·중복 표현 검사 → 지적사항 수정
 - [ ] Commit: `feat: 한국어 64괘 해설 (검수 통과)`
@@ -179,7 +179,7 @@ module.exports = { toss, linesFromValues, movingLines, transformedLines, findHex
 function loadBase(rootDir)                    // hexagrams.base.json
 function loadHexagram(rootDir, lang, num)     // 병합: base[num] + lang별 콘텐츠
 function loadStrings(rootDir, lang)
-// lib/store.js — 경로 주입식 (peu-tutor progress.js 패턴)
+// lib/store.js — 경로 주입식 (테스트 격리)
 function loadSettings(file)  // { lang:'ko', knockHour:9, knockEnabled:true, onboarded:false }
 function saveSettings(file, s)
 function appendHistory(file, entry) // { ts, lang, question, values, primaryNum, movingLines, transformedNum }
@@ -191,7 +191,7 @@ function loadHistory(file)          // 최신순, 파손 시 [] (한 줄 JSONL �
 
 ### Task 6: Electron 셸 `main.js` + `preload.js`
 
-**peu-tutor main.js 패턴 계승:** single instance lock, `DC_USER_DATA` 테스트 격리, dock 숨김, 20초 tick(단 `knockHour`시 0분, 하루 1회 key 중복 방지), tray 메뉴, frameless 창, 스모크 테스트 훅(`DC_TEST=knock|throw|result|onboarding` → 스크린샷 저장 후 종료).
+**메뉴바 앱 표준 패턴:** single instance lock, `DC_USER_DATA` 테스트 격리, dock 숨김, 20초 tick(단 `knockHour`시 0분, 하루 1회 key 중복 방지), tray 메뉴, frameless 창, 스모크 테스트 훅(`DC_TEST=knock|throw|result|onboarding` → 스크린샷 저장 후 종료).
 
 **IPC 표면 (preload contextBridge 화이트리스트):**
 - `invoke: get-init` → { lang, strings, presets } (창 초기화 데이터)

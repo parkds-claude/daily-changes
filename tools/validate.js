@@ -34,7 +34,7 @@ const LIMITS = {
 
 // 톤 규칙 (설계 D2): 특정 개인·직군·연령 맥락 금지, 과한 회사 용어는 파일당 1회로 제한
 const FORBIDDEN = {
-  ko: ['50대', '일곱 살', '전환점의 나', '스무 해', '이십 년의'],
+  ko: ['특정 연령대는', '우리 아이', '제 아내', '제 남편'], // 특정 개인·가족 맥락을 가정하는 표현
   en: ['your boss', 'your manager', 'salaryman'],
 };
 const RATIONED = {

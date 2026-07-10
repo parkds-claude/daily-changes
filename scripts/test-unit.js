@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// lib/ 단위 테스트 — 외부 의존성 없는 자체 러너 (peu-tutor 방식)
+// lib/ 단위 테스트 — 외부 의존성 없는 자체 러너
 'use strict';
 const path = require('path');
 const fs = require('fs');

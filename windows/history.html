@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
 <link rel="stylesheet" href="shared.css">
 <style>
   h1 { padding: 2px 2px 12px; }
@@ -55,7 +56,8 @@
     $('title').textContent = '📜 ' + s.history.title;
     $('note').textContent = s.history.local_note;
 
-    const items = await window.dc.invoke('get-history');
+    let items = [];
+    try { items = await window.dc.invoke('get-history'); } catch { /* 손상 시 빈 목록 */ }
     if (!items.length) {
       $('empty').style.display = '';
       $('empty-msg').textContent = s.history.empty;

@@ -1,5 +1,5 @@
 // DailyChanges — 매일 아침 노크, 동전 여섯 번, 오늘의 괘
-// 구조는 peu-tutor(검증된 메뉴바 패턴)를 계승: 트레이 상주 + 폴링 스케줄러 + frameless 창
+// 구조: 트레이 상주 + 폴링 스케줄러 + frameless 창 (검증된 메뉴바 앱 패턴)
 'use strict';
 const { app, BrowserWindow, Tray, Menu, ipcMain, screen, nativeImage, powerMonitor } = require('electron');
 const path = require('path');
@@ -130,11 +130,15 @@ function openOnboarding() {
 
 // ---------- 노크 스케줄러 ----------
 // 교훈(리서치): 장기 타이머는 잠자기에서 밀리므로 20초 폴링 + "오늘 실행" 키 저장 +
-// powerMonitor resume 시 즉시 재확인. 노크 시각의 '그 시간대(hour)' 안에서만 발화.
+// powerMonitor resume 시 즉시 재확인.
+// D8: 잠자기·꺼짐으로 노크 시각을 지나쳤으면 +2시간까지는 보충 노크, 그 이후는 그날 스킵
+//     (오후 3시에 "아침 노크"가 오는 어색함 방지 — 놓쳐도 트레이에서 언제든 뽑기 가능)
+const KNOCK_GRACE_HOURS = 2;
 function tick() {
   if (!settings.knockEnabled || !settings.onboarded) return;
   const now = new Date();
-  if (now.getHours() !== settings.knockHour) return;
+  const h = now.getHours();
+  if (h < settings.knockHour || h >= settings.knockHour + 1 + KNOCK_GRACE_HOURS) return;
   const today = now.toDateString();
   if (settings.lastKnockDay === today) return;
   settings.lastKnockDay = today;
@@ -184,7 +188,7 @@ function refreshTray() {
     {
       label: s.tray.knock_time,
       submenu: [
-        ...[8, 9, 10].map((h) => ({
+        ...s.onboarding.knock_choices.map((h) => ({
           label: s.tray.knock_at.replace('{hour}', h),
           type: 'radio',
           checked: settings.knockEnabled && settings.knockHour === h,
@@ -247,12 +251,13 @@ ipcMain.handle('get-history', () => {
   const byNum = new Map(base.map((h) => [h.num, h]));
   return store.loadHistory(historyPath()).map((e) => {
     const h = byNum.get(e.primaryNum);
+    if (!h) return null; // 손상·구버전 항목은 건너뜀 (전체 목록이 죽지 않게)
     return {
       ...e,
       name_ko: h.name_ko, name_hanja: h.name_hanja, name_en: h.name_en,
       unicode: h.unicode, lines: h.lines,
     };
-  });
+  }).filter(Boolean);
 });
 
 ipcMain.handle('get-reading', (e, ts) => {
@@ -281,7 +286,8 @@ ipcMain.on('close-window', (e) => {
 ipcMain.on('onboarding-done', (e, prefs) => {
   settings.lang = prefs.lang === 'en' ? 'en' : 'ko';
   settings.knockEnabled = !!prefs.knockEnabled;
-  if ([8, 9, 10].includes(prefs.knockHour)) settings.knockHour = prefs.knockHour;
+  const choices = content.loadStrings(ROOT, settings.lang).onboarding.knock_choices;
+  if (choices.includes(prefs.knockHour)) settings.knockHour = prefs.knockHour;
   settings.onboarded = true;
   saveSettings();
   if (prefs.autostart) app.setLoginItemSettings({ openAtLogin: true });

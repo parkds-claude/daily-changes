@@ -95,8 +95,8 @@ npm start
 npm test              # 코어 로직 단위 테스트 (동전법 확률·변효·지괘)
 npm run validate      # 콘텐츠 전수 검증 (128 files × schema & tone rules)
 npm run smoke:knock   # 화면별 스모크 테스트 (스크린샷 저장 후 종료)
-npm run smoke:throw
-npm run smoke:result
+npm run smoke:throw   # (+ smoke:result / smoke:onboarding / smoke:cycle)
+npm run demo          # 자동 시연 → 프레임 캡처 (ffmpeg로 영상 조립용)
 ```
 
 | 폴더 | 역할 |

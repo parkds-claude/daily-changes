@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
 <link rel="stylesheet" href="shared.css">
 <style>
   .hexhead {
@@ -163,8 +164,10 @@
 
     if (p.question) {
       $('qwas').style.display = '';
-      $('qwas').innerHTML = `${s.result.question_was} — <b></b>`;
-      $('qwas').querySelector('b').textContent = p.question;
+      $('qwas').append(
+        document.createTextNode(`${s.result.question_was} — `),
+        Object.assign(document.createElement('b'), { textContent: p.question })
+      );
     }
 
     $('core-title').textContent = '☀️ ' + s.result.core_title;

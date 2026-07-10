@@ -2,18 +2,17 @@
 """content/hexagrams.base.json 생성 (1회성 프로비넌스 도구).
 
 소스:
-- ~/coreink-64changes/content/base64gua.json  : num, name_ko, name_hanja, lines(아래→위)
-- ~/coreink-64changes/content/hexagrams/*.json: 괘사·효사 한문 원문 + 음독, trigram_desc
+- $DC_SOURCE_DIR/base64gua.json  : num, name_ko, name_hanja, lines(아래→위)
+- $DC_SOURCE_DIR/hexagrams/*.json: 괘사·효사 한문 원문 + 음독, trigram_desc
 - Wilhelm-Baynes 데이터셋 CSV (adamblvck/iching-wilhelm-dataset, MIT):
   영문 괘명(symbolic 필드) + binary 교차 검증
 
-주의: 이 스크립트는 로컬 참조 저장소가 있어야 돌아간다. 결과물(hexagrams.base.json)은
-저장소에 커밋되므로 일반 사용자는 실행할 필요 없음.
+주의: 이 스크립트는 관리자의 로컬 원천 데이터(DC_SOURCE_DIR)가 있어야 돌아간다.
+결과물(hexagrams.base.json)은 저장소에 커밋되므로 일반 사용자는 실행할 필요 없음.
 """
 import csv, glob, json, os, re, sys
 
-HOME = os.path.expanduser("~")
-COREINK = os.path.join(HOME, "coreink-64changes", "content")
+SRC = os.environ.get("DC_SOURCE_DIR", "")
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "content", "hexagrams.base.json")
 WILHELM_CSV = sys.argv[1] if len(sys.argv) > 1 else None
@@ -61,9 +60,9 @@ def load_wilhelm(path):
     return out
 
 def main():
-    base = json.load(open(os.path.join(COREINK, "base64gua.json")))
+    base = json.load(open(os.path.join(SRC, "base64gua.json")))
     hexfiles = {}
-    for p in glob.glob(os.path.join(COREINK, "hexagrams", "*.json")):
+    for p in glob.glob(os.path.join(SRC, "hexagrams", "*.json")):
         d = json.load(open(p))
         hexfiles[d["num"]] = d
 
