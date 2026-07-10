@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .hexhead {
+    display: flex; gap: 18px; align-items: center;
+    padding: 6px 2px 16px;
+  }
+  .glyph {
+    font-size: 64px; line-height: 1;
+    color: var(--accent);
+    filter: drop-shadow(0 3px 0 var(--accent-soft));
+  }
+  .names .no { font-size: 11.5px; font-weight: 800; color: var(--ink-soft); letter-spacing: .06em; }
+  .names h1 { margin: 2px 0; }
+  .names .hanja { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+  .tagline {
+    background: var(--accent-soft);
+    border-radius: var(--radius-s);
+    padding: 12px 15px;
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .qwas { font-size: 12px; color: var(--ink-soft); margin: -6px 0 14px; }
+  .qwas b { color: var(--ink); }
+  .minihex { width: 74px; margin: 0 0 4px; }
+  .minihex .hexline { height: 8px; gap: 5px; }
+  .minihex .hexline .seg { border-radius: 4px; }
+  .minihex .hexlines { gap: 4px; }
+  .minihex .hexline.moving::after { font-size: 11px; right: -15px; top: -2px; }
+  section { margin-bottom: 16px; }
+  section > h2 { margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .gwasa { font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; margin-top: 6px; font-style: italic; }
+  ul.plain { list-style: none; }
+  ul.plain li {
+    font-size: 13.5px; line-height: 1.65;
+    padding: 8px 12px; margin-bottom: 6px;
+    background: var(--card); border-radius: var(--radius-s);
+    border: var(--border, none);
+  }
+  ul.plain li::before { content: "· "; color: var(--accent); font-weight: 900; }
+  .movecard {
+    background: var(--card);
+    border-radius: var(--radius-s);
+    border-left: 4px solid var(--moving);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+  }
+  :root[data-theme="pixel"] .movecard { border: var(--btn-border); border-left: 6px solid var(--moving); }
+  .movecard .lt { font-size: 12px; font-weight: 800; color: var(--ink-soft); margin-bottom: 4px; }
+  .movecard .tr { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .movecard .gd { font-size: 13px; line-height: 1.7; }
+  .transformed {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--accent-soft);
+    border-radius: var(--radius-s);
+    padding: 13px 15px;
+  }
+  .transformed .glyph { font-size: 36px; }
+  .transformed .tname { font-weight: 800; font-size: 14px; }
+  .transformed .ttag { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  .footer {
+    display: flex; gap: 10px; justify-content: center;
+    padding: 6px 0 4px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="titlebar"><button class="close" id="close">✕</button></div>
+  <div class="content" id="content" style="display:none">
+    <div class="hexhead">
+      <div class="glyph" id="glyph"></div>
+      <div class="names">
+        <div class="no" id="no"></div>
+        <h1 id="name"></h1>
+        <div class="hanja" id="hanja"></div>
+      </div>
+      <div style="flex:1"></div>
+      <div class="minihex"><div class="hexlines" id="minihex"></div></div>
+    </div>
+    <div class="tagline" id="tagline"></div>
+    <div class="qwas" id="qwas" style="display:none"></div>
+
+    <section>
+      <h2 id="core-title"></h2>
+      <p class="prose" id="core"></p>
+      <p class="gwasa" id="gwasa"></p>
+    </section>
+
+    <section id="lenses"></section>
+
+    <section>
+      <h2 id="cautions-title"></h2>
+      <ul class="plain" id="cautions"></ul>
+    </section>
+
+    <section>
+      <h2 id="reflections-title"></h2>
+      <ul class="plain" id="reflections"></ul>
+    </section>
+
+    <section id="moving-section" style="display:none">
+      <h2 id="moving-title"></h2>
+      <div id="moving-cards"></div>
+    </section>
+
+    <section id="transformed-section" style="display:none">
+      <h2 id="transformed-title"></h2>
+      <div class="transformed">
+        <div class="glyph" id="t-glyph"></div>
+        <div>
+          <div class="tname" id="t-name"></div>
+          <div class="ttag" id="t-tag"></div>
+        </div>
+      </div>
+      <p class="gwasa" id="t-sub"></p>
+    </section>
+
+    <div class="footer">
+      <button class="btn" id="again"></button>
+    </div>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get('theme') || 'candy';
+  const $ = (id) => document.getElementById(id);
+  const YANG = new Set([7, 9]);
+  const MOVING = new Set([6, 9]);
+
+  const LENS_META = [
+    ['work', '💼'], ['relations', '🤝'], ['money', '💰'], ['wellbeing', '🌱'],
+  ];
+
+  function miniHex(values) {
+    const box = $('minihex');
+    values.forEach((v) => {
+      const row = document.createElement('div');
+      const yin = !YANG.has(v);
+      row.className = 'hexline' + (yin ? ' yin' : '') + (MOVING.has(v) ? ' moving' : '');
+      row.innerHTML = yin ? '<div class="seg"></div><div class="seg"></div>' : '<div class="seg"></div>';
+      box.appendChild(row);
+    });
+  }
+
+  (async () => {
+    const init = await window.dc.invoke('get-init');
+    const p = init.lastReading;
+    if (!p) { window.dc.send('close-window'); return; }
+    const s = p.strings;
+    const h = p.primary;
+    const ko = p.lang === 'ko';
+
+    $('glyph').textContent = h.unicode;
+    $('no').textContent = s.result.hex_no.replace('{n}', h.num);
+    $('name').textContent = ko ? h.name_ko : h.name_en;
+    $('hanja').textContent = ko ? `${h.name_hanja} · ${h.name_en}` : `${h.name_hanja} (${h.name_ko})`;
+    $('tagline').textContent = h.tagline;
+    miniHex(p.values);
+
+    if (p.question) {
+      $('qwas').style.display = '';
+      $('qwas').innerHTML = `${s.result.question_was} — <b></b>`;
+      $('qwas').querySelector('b').textContent = p.question;
+    }
+
+    $('core-title').textContent = '☀️ ' + s.result.core_title;
+    $('core').textContent = h.core;
+    $('gwasa').textContent = `"${h.gwasa_translation}" — ${h.gwasa.hanmun}`;
+
+    const lensBox = $('lenses');
+    for (const [key, emoji] of LENS_META) {
+      const div = document.createElement('div');
+      div.className = 'lens';
+      const title = document.createElement('h2');
+      title.textContent = `${emoji} ${s.result['lens_' + key]}`;
+      const body = document.createElement('p');
+      body.textContent = h.lens[key];
+      div.append(title, body);
+      lensBox.appendChild(div);
+    }
+
+    $('cautions-title').textContent = '⚠️ ' + s.result.cautions_title;
+    h.cautions.forEach((c) => {
+      const li = document.createElement('li');
+      li.textContent = c;
+      $('cautions').appendChild(li);
+    });
+
+    $('reflections-title').textContent = '🔍 ' + s.result.reflections_title;
+    h.reflections.forEach((r) => {
+      const li = document.createElement('li');
+      li.textContent = r;
+      $('reflections').appendChild(li);
+    });
+
+    if (p.moving.length) {
+      $('moving-section').style.display = '';
+      $('moving-title').textContent = '✦ ' + s.result.moving_title;
+      p.moving.forEach((idx) => {
+        const line = h.lines[idx];
+        const div = document.createElement('div');
+        div.className = 'movecard';
+        const lt = document.createElement('div');
+        lt.className = 'lt';
+        lt.textContent = s.result.moving_line_label.replace('{name}', s.throw.line_names[idx]);
+        const tr = document.createElement('div');
+        tr.className = 'tr';
+        tr.textContent = line.translation;
+        const gd = document.createElement('div');
+        gd.className = 'gd';
+        gd.textContent = line.guidance;
+        div.append(lt, tr, gd);
+        $('moving-cards').appendChild(div);
+      });
+    }
+
+    if (p.transformed) {
+      $('transformed-section').style.display = '';
+      $('transformed-title').textContent = '🧭 ' + s.result.transformed_title;
+      $('t-glyph').textContent = p.transformed.unicode;
+      $('t-name').textContent = ko
+        ? `${p.transformed.name_ko} ${p.transformed.name_hanja}`
+        : `${p.transformed.name_en} · ${p.transformed.name_hanja}`;
+      $('t-tag').textContent = p.transformed.tagline;
+      $('t-sub').textContent = s.result.transformed_sub;
+    }
+
+    $('again').textContent = s.result.throw_again;
+    $('content').style.display = '';
+  })();
+
+  $('again').addEventListener('click', () => window.dc.send('throw-again'));
+  $('close').addEventListener('click', () => window.dc.send('close-window'));
+</script>
+</body>
+</html>

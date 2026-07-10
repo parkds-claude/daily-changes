@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .card { text-align: center; }
+  .hero { font-size: 46px; padding-top: 4px; }
+  h1 { margin: 8px 0 6px; }
+  .intro { font-size: 13.5px; line-height: 1.7; white-space: pre-line; }
+  .section { margin-top: 18px; text-align: left; padding: 0 6px; }
+  .section .label { font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+  .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .opt {
+    -webkit-app-region: no-drag;
+    flex: 1; min-width: 120px;
+    border: 2px solid var(--accent-soft);
+    border-radius: var(--radius-s);
+    background: var(--card);
+    font-family: var(--font);
+    font-size: 13px; font-weight: 700;
+    color: var(--ink);
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: transform .14s cubic-bezier(.34, 1.56, .64, 1);
+  }
+  :root[data-theme="pixel"] .opt { border: var(--btn-border); }
+  .opt:hover { transform: scale(1.03); }
+  .opt.on { border-color: var(--accent); background: var(--accent-soft); }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--card); border-radius: var(--radius-s);
+    border: var(--border, none);
+    padding: 12px 14px; font-size: 13px; font-weight: 700;
+  }
+  .footer { padding: 18px 0 8px; }
+  .privacy { font-size: 11px; color: var(--ink-soft); padding-bottom: 4px; }
+  input[type="checkbox"] {
+    -webkit-app-region: no-drag;
+    width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="titlebar"></div>
+  <div class="content">
+    <div class="hero">🪙</div>
+    <h1 id="welcome"></h1>
+    <div class="intro soft" id="intro"></div>
+
+    <div class="section">
+      <div class="label" id="lang-label"></div>
+      <div class="opts">
+        <button class="opt on" id="lang-ko"></button>
+        <button class="opt" id="lang-en"></button>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label" id="knock-label"></div>
+      <div class="opts" id="knock-opts"></div>
+    </div>
+
+    <div class="section">
+      <div class="toggle-row">
+        <span id="autostart-label"></span>
+        <input type="checkbox" id="autostart" checked>
+      </div>
+    </div>
+
+    <div class="footer"><button class="btn" id="start"></button></div>
+    <div class="privacy" id="privacy"></div>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get('theme') || 'candy';
+  const $ = (id) => document.getElementById(id);
+  const state = { lang: 'ko', knockHour: 9, knockEnabled: true };
+  let koStrings = null, enStrings = null;
+
+  function apply(s) {
+    $('welcome').textContent = s.onboarding.welcome;
+    $('intro').textContent = s.onboarding.intro;
+    $('lang-label').textContent = s.onboarding.lang_label;
+    $('lang-ko').textContent = s.onboarding.lang_ko;
+    $('lang-en').textContent = s.onboarding.lang_en;
+    $('knock-label').textContent = s.onboarding.knock_label;
+    $('autostart-label').textContent = s.onboarding.autostart_label;
+    $('start').textContent = s.onboarding.start;
+    $('privacy').textContent = s.onboarding.privacy;
+    const box = $('knock-opts');
+    box.innerHTML = '';
+    for (const h of s.onboarding.knock_choices) {
+      const b = document.createElement('button');
+      b.className = 'opt' + (state.knockEnabled && state.knockHour === h ? ' on' : '');
+      b.textContent = s.tray.knock_at.replace('{hour}', h);
+      b.addEventListener('click', () => { state.knockHour = h; state.knockEnabled = true; refreshKnock(); });
+      b.dataset.hour = h;
+      box.appendChild(b);
+    }
+    const off = document.createElement('button');
+    off.className = 'opt' + (!state.knockEnabled ? ' on' : '');
+    off.textContent = s.onboarding.knock_off;
+    off.dataset.hour = 'off';
+    off.addEventListener('click', () => { state.knockEnabled = false; refreshKnock(); });
+    box.appendChild(off);
+  }
+
+  function refreshKnock() {
+    document.querySelectorAll('#knock-opts .opt').forEach((b) => {
+      const on = b.dataset.hour === 'off'
+        ? !state.knockEnabled
+        : state.knockEnabled && +b.dataset.hour === state.knockHour;
+      b.classList.toggle('on', on);
+    });
+  }
+
+  function setLang(lang) {
+    state.lang = lang;
+    $('lang-ko').classList.toggle('on', lang === 'ko');
+    $('lang-en').classList.toggle('on', lang === 'en');
+    apply(lang === 'ko' ? koStrings : enStrings);
+  }
+
+  (async () => {
+    // 온보딩은 두 언어 문구가 모두 필요 — 언어를 고르면 화면 전체가 그 언어로 바뀐다
+    const init = await window.dc.invoke('get-init');
+    koStrings = init.lang === 'ko' ? init.strings : null;
+    enStrings = init.lang === 'en' ? init.strings : null;
+    // 반대쪽 언어 문구는 IPC로 (file:// fetch는 차단됨)
+    const other = init.lang === 'ko' ? 'en' : 'ko';
+    const otherStrings = await window.dc.invoke('get-strings', other);
+    if (other === 'en') enStrings = otherStrings; else koStrings = otherStrings;
+    apply(init.lang === 'ko' ? koStrings : enStrings);
+    state.lang = init.lang;
+  })();
+
+  $('lang-ko').addEventListener('click', () => setLang('ko'));
+  $('lang-en').addEventListener('click', () => setLang('en'));
+  $('start').addEventListener('click', () => {
+    window.dc.send('onboarding-done', {
+      lang: state.lang,
+      knockHour: state.knockHour,
+      knockEnabled: state.knockEnabled,
+      autostart: $('autostart').checked,
+    });
+  });
+</script>
+</body>
+</html>

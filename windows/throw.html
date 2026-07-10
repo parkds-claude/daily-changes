@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .content { display: flex; flex-direction: column; gap: 14px; }
+  .q-label { font-size: 14px; font-weight: 800; }
+  #question {
+    -webkit-app-region: no-drag;
+    width: 100%;
+    border: 1.5px solid var(--accent-soft);
+    border-radius: var(--radius-s);
+    background: var(--card);
+    font-family: var(--font);
+    font-size: 13.5px;
+    color: var(--ink);
+    padding: 11px 13px;
+    outline: none;
+    user-select: text;
+  }
+  :root[data-theme="pixel"] #question { border: var(--btn-border); }
+  #question:focus { border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .stage {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    padding: 18px 0 10px;
+  }
+  .board { display: flex; gap: 26px; align-items: center; justify-content: center; }
+  .hexwrap { width: 128px; }
+  .hexlines { min-height: 120px; justify-content: flex-start; }
+  .toss-col { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .coins { display: flex; gap: 10px; min-height: 68px; }
+  .count { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); min-height: 16px; }
+  #done-msg {
+    text-align: center; font-weight: 800; font-size: 15px; color: var(--accent);
+    min-height: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="titlebar"><button class="close" id="close">✕</button></div>
+  <div class="content">
+    <div>
+      <div class="q-label" id="qlabel"></div>
+      <div style="height:8px"></div>
+      <input id="question" type="text" maxlength="80">
+      <div style="height:9px"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="board">
+      <div class="hexwrap">
+        <div class="hexlines" id="hexlines"></div>
+      </div>
+      <div class="toss-col">
+        <div class="coins" id="coins"></div>
+        <button class="btn" id="toss"></button>
+        <div class="count" id="count"></div>
+      </div>
+    </div>
+    <div id="done-msg"></div>
+  </div>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get('theme') || 'candy';
+
+  const YANG = new Set([7, 9]);
+  const MOVING = new Set([6, 9]);
+  const values = [];
+  let strings = null;
+  let coinFace = '100';
+  let busy = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function renderLines() {
+    const box = $('hexlines');
+    box.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const row = document.createElement('div');
+      const v = values[i];
+      if (v === undefined) {
+        row.className = 'hexline pending';
+        row.innerHTML = '<div class="seg"></div>';
+      } else {
+        const yin = !YANG.has(v);
+        row.className = 'hexline' + (yin ? ' yin' : '') + (MOVING.has(v) ? ' moving' : '')
+          + (i === values.length - 1 ? ' drop' : '');
+        row.innerHTML = yin ? '<div class="seg"></div><div class="seg"></div>' : '<div class="seg"></div>';
+      }
+      box.appendChild(row);
+    }
+  }
+
+  function renderCoins(coins) {
+    const box = $('coins');
+    box.innerHTML = '';
+    (coins || [null, null, null]).forEach((c) => {
+      const el = document.createElement('div');
+      el.className = 'coin' + (c === 0 ? ' tails' : '') + (c !== null ? ' flip' : '');
+      el.textContent = c === null ? '?' : (c === 1 ? coinFace : '☾');
+      box.appendChild(el);
+    });
+  }
+
+  async function toss() {
+    if (busy || values.length >= 6) return;
+    busy = true;
+    $('toss').disabled = true;
+    const r = await window.dc.invoke('do-toss');
+    renderCoins(r.coins);
+    // 동전이 다 구른 뒤 효가 쌓인다
+    setTimeout(() => {
+      values.push(r.value);
+      renderLines();
+      $('count').textContent = strings.throw.toss_count.replace('{n}', values.length);
+      if (values.length >= 6) {
+        $('done-msg').textContent = strings.throw.done;
+        setTimeout(finish, 900);
+      } else {
+        $('toss').textContent = strings.throw.toss_again;
+        $('toss').disabled = false;
+        busy = false;
+      }
+    }, 860);
+  }
+
+  async function finish() {
+    const question = $('question').value.trim();
+    await window.dc.invoke('finish-cast', values, question); // 메인이 결과 창을 연다
+  }
+
+  (async () => {
+    const init = await window.dc.invoke('get-init');
+    strings = init.strings;
+    coinFace = strings.coin === '1cent' ? '1¢' : '100';
+    $('qlabel').textContent = strings.throw.question_label;
+    $('question').placeholder = strings.throw.question_placeholder;
+    $('toss').textContent = strings.throw.toss_button;
+    const chips = $('chips');
+    strings.presets.forEach((p) => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = p;
+      b.addEventListener('click', () => {
+        const on = b.classList.contains('on');
+        chips.querySelectorAll('.chip').forEach((x) => x.classList.remove('on'));
+        if (!on) { b.classList.add('on'); $('question').value = p; }
+        else $('question').value = '';
+      });
+      chips.appendChild(b);
+    });
+    renderLines();
+    renderCoins(null);
+  })();
+
+  $('toss').addEventListener('click', toss);
+  $('close').addEventListener('click', () => window.dc.send('close-window'));
+</script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+// DailyChanges — 매일 아침 노크, 동전 여섯 번, 오늘의 괘
+// 구조는 peu-tutor(검증된 메뉴바 패턴)를 계승: 트레이 상주 + 폴링 스케줄러 + frameless 창
+'use strict';
+const { app, BrowserWindow, Tray, Menu, ipcMain, screen, nativeImage, powerMonitor } = require('electron');
+const path = require('path');
+const fs = require('fs');
+
+const iching = require('./lib/iching');
+const content = require('./lib/content');
+const store = require('./lib/store');
+
+const ROOT = __dirname;
+
+// 테스트 격리: 실제 사용자 설정/기록을 건드리지 않도록 데이터 경로 재지정 가능
+if (process.env.DC_USER_DATA) app.setPath('userData', process.env.DC_USER_DATA);
+
+// 단일 실행 잠금 — 두 번째 인스턴스는 조용히 종료 (트레이 중복 방지)
+if (!process.env.DC_TEST && !app.requestSingleInstanceLock()) {
+  app.quit();
+}
+
+let tray = null;
+const wins = { knock: null, throw: null, result: null, history: null, onboarding: null };
+let settings = null;
+let lastReading = null; // { reading, question, ts } — "마지막 괘 다시 보기"용
+
+const settingsPath = () => path.join(app.getPath('userData'), 'settings.json');
+const historyPath = () => path.join(app.getPath('userData'), 'history.json');
+
+function saveSettings() {
+  store.saveSettings(settingsPath(), settings);
+}
+
+// ---------- 리딩 데이터 조립 ----------
+// 렌더러(result.html)가 바로 그릴 수 있는 완성형 객체를 만든다.
+function buildReadingPayload(values, question, ts) {
+  const base = content.loadBase(ROOT);
+  const lang = settings.lang;
+  const r = iching.castReading(values, base);
+  const primary = content.loadHexagram(ROOT, lang, r.primary.num);
+  const transformed = r.transformed ? content.loadHexagram(ROOT, lang, r.transformed.num) : null;
+  return {
+    ts, lang, question: question || '',
+    values, lines: r.lines, moving: r.moving,
+    primary,
+    transformed: transformed && {
+      num: transformed.num, name_ko: transformed.name_ko, name_hanja: transformed.name_hanja,
+      name_en: transformed.name_en, unicode: transformed.unicode, lines: transformed.lines,
+      tagline: transformed.tagline,
+    },
+    strings: content.loadStrings(ROOT, lang),
+  };
+}
+
+// ---------- windows ----------
+function bottomRight(w, h) {
+  const { workArea } = screen.getPrimaryDisplay();
+  return {
+    x: Math.round(workArea.x + workArea.width - w - 24),
+    y: Math.round(workArea.y + workArea.height - h - 24),
+  };
+}
+
+function baseWinOpts(w, h, pos) {
+  return {
+    width: w, height: h, ...(pos || {}),
+    frame: false, transparent: true, resizable: false,
+    alwaysOnTop: true, skipTaskbar: true, hasShadow: false, show: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+    },
+  };
+}
+
+function openWindow(kind, file, w, h, opts = {}) {
+  if (wins[kind]) { wins[kind].focus(); return wins[kind]; }
+  const win = new BrowserWindow({ ...baseWinOpts(w, h, opts.pos), ...(opts.win || {}) });
+  wins[kind] = win;
+  win.setAlwaysOnTop(true, opts.top || 'floating');
+  const query = { theme: process.env.DC_THEME || 'candy', ...(opts.query || {}) };
+  win.loadFile(path.join('windows', file), { query });
+  win.once('ready-to-show', () => {
+    if (win.isDestroyed()) return;
+    if (opts.inactive) win.showInactive();
+    else win.show();
+  });
+  win.on('closed', () => { if (wins[kind] === win) wins[kind] = null; });
+  // 외부 URL 열기 차단 (완전 오프라인 앱 — 설계 D3)
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  return win;
+}
+
+function closeWin(kind) {
+  if (wins[kind]) wins[kind].close();
+}
+
+function showKnock() {
+  if (wins.knock || wins.throw || wins.result) return;
+  const win = openWindow('knock', 'knock.html', 340, 330, {
+    pos: bottomRight(340, 330), top: 'screen-saver', inactive: true,
+  });
+  win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  const t = setTimeout(() => closeWin('knock'), 75000); // 조용히 사라짐
+  win.on('closed', () => clearTimeout(t));
+}
+
+function openThrow() {
+  closeWin('knock');
+  closeWin('result');
+  openWindow('throw', 'throw.html', 480, 640);
+}
+
+function openResult() {
+  if (!lastReading) return;
+  closeWin('throw');
+  openWindow('result', 'result.html', 500, 720, { win: { resizable: false } });
+}
+
+function openHistory() {
+  openWindow('history', 'history.html', 460, 640);
+}
+
+function openOnboarding() {
+  openWindow('onboarding', 'onboarding.html', 480, 620);
+}
+
+// ---------- 노크 스케줄러 ----------
+// 교훈(리서치): 장기 타이머는 잠자기에서 밀리므로 20초 폴링 + "오늘 실행" 키 저장 +
+// powerMonitor resume 시 즉시 재확인. 노크 시각의 '그 시간대(hour)' 안에서만 발화.
+function tick() {
+  if (!settings.knockEnabled || !settings.onboarded) return;
+  const now = new Date();
+  if (now.getHours() !== settings.knockHour) return;
+  const today = now.toDateString();
+  if (settings.lastKnockDay === today) return;
+  settings.lastKnockDay = today;
+  saveSettings();
+  showKnock();
+}
+
+// ---------- tray ----------
+function trayIcon() {
+  const iconPath = path.join(__dirname, 'assets', 'tray.png');
+  if (fs.existsSync(iconPath)) {
+    const icon = nativeImage.createFromPath(iconPath).resize({ width: 18, height: 18 });
+    icon.setTemplateImage(true); // 메뉴바 다크/라이트 자동 반전
+    return icon;
+  }
+  return nativeImage.createEmpty();
+}
+
+function buildTray() {
+  tray = new Tray(trayIcon());
+  refreshTray();
+}
+
+function refreshTray() {
+  if (!tray) return;
+  const s = content.loadStrings(ROOT, settings.lang);
+  // 오늘 뽑은 괘가 있으면 괘 문자(䷄ 등)를 메뉴바에 살짝 표시
+  const today = new Date().toDateString();
+  const glyph = lastReading && new Date(lastReading.ts).toDateString() === today
+    ? lastReading.reading.primary.unicode
+    : '';
+  tray.setTitle(glyph, { fontType: 'monospacedDigit' });
+  tray.setToolTip(`${s.app_name} — ${s.tagline}`);
+
+  const menu = Menu.buildFromTemplate([
+    { label: s.tray.throw_now, click: () => openThrow() },
+    { label: s.tray.last_reading, enabled: !!lastReading, click: () => openResult() },
+    { label: s.tray.history, click: () => openHistory() },
+    { type: 'separator' },
+    {
+      label: s.tray.language,
+      submenu: [
+        { label: '한국어', type: 'radio', checked: settings.lang === 'ko', click: () => setLang('ko') },
+        { label: 'English', type: 'radio', checked: settings.lang === 'en', click: () => setLang('en') },
+      ],
+    },
+    {
+      label: s.tray.knock_time,
+      submenu: [
+        ...[8, 9, 10].map((h) => ({
+          label: s.tray.knock_at.replace('{hour}', h),
+          type: 'radio',
+          checked: settings.knockEnabled && settings.knockHour === h,
+          click: () => { settings.knockEnabled = true; settings.knockHour = h; saveSettings(); refreshTray(); },
+        })),
+        {
+          label: s.tray.knock_off, type: 'radio', checked: !settings.knockEnabled,
+          click: () => { settings.knockEnabled = false; saveSettings(); refreshTray(); },
+        },
+      ],
+    },
+    {
+      label: s.tray.autostart, type: 'checkbox',
+      checked: app.getLoginItemSettings().openAtLogin,
+      click: (item) => app.setLoginItemSettings({ openAtLogin: item.checked }),
+    },
+    { type: 'separator' },
+    { label: s.tray.quit, click: () => app.quit() },
+  ]);
+  tray.setContextMenu(menu);
+}
+
+function setLang(lang) {
+  settings.lang = lang;
+  saveSettings();
+  // 열린 창은 언어가 섞이지 않게 닫는다 (다음 열기부터 새 언어)
+  for (const k of Object.keys(wins)) closeWin(k);
+  lastReading = null; // 캐시된 payload가 옛 언어라 무효화 (히스토리에서 언제든 재열람 가능)
+  refreshTray();
+}
+
+// ---------- ipc ----------
+ipcMain.handle('get-init', () => ({
+  lang: settings.lang,
+  strings: content.loadStrings(ROOT, settings.lang),
+  settings: { knockHour: settings.knockHour, knockEnabled: settings.knockEnabled },
+  lastReading: lastReading ? lastReading.payload : null,
+}));
+
+ipcMain.handle('do-toss', () => iching.toss());
+
+ipcMain.handle('finish-cast', (e, values, question) => {
+  const ts = Date.now();
+  const payload = buildReadingPayload(values, question, ts);
+  const base = content.loadBase(ROOT);
+  const r = iching.castReading(values, base);
+  store.appendHistory(historyPath(), {
+    ts, lang: settings.lang, question: question || '',
+    values, primaryNum: r.primary.num, movingLines: r.moving,
+    transformedNum: r.transformed ? r.transformed.num : null,
+  });
+  lastReading = { reading: r, payload, ts };
+  refreshTray();
+  openResult();
+  return payload;
+});
+
+ipcMain.handle('get-history', () => {
+  const base = content.loadBase(ROOT);
+  const byNum = new Map(base.map((h) => [h.num, h]));
+  return store.loadHistory(historyPath()).map((e) => {
+    const h = byNum.get(e.primaryNum);
+    return {
+      ...e,
+      name_ko: h.name_ko, name_hanja: h.name_hanja, name_en: h.name_en,
+      unicode: h.unicode, lines: h.lines,
+    };
+  });
+});
+
+ipcMain.handle('get-reading', (e, ts) => {
+  const entry = store.loadHistory(historyPath()).find((x) => x.ts === ts);
+  if (!entry) return null;
+  // 과거 리딩은 현재 언어로 재구성해 보여준다 (해설 텍스트는 정적이라 항상 재현 가능)
+  const payload = buildReadingPayload(entry.values, entry.question, entry.ts);
+  const base = content.loadBase(ROOT);
+  lastReading = { reading: iching.castReading(entry.values, base), payload, ts: entry.ts };
+  refreshTray();
+  openResult();
+  return payload;
+});
+
+ipcMain.handle('get-strings', (e, lang) => content.loadStrings(ROOT, lang === 'en' ? 'en' : 'ko'));
+
+ipcMain.on('knock-accept', () => openThrow());
+ipcMain.on('knock-dismiss', () => closeWin('knock'));
+ipcMain.on('open-throw', () => openThrow());
+ipcMain.on('open-history', () => openHistory());
+ipcMain.on('throw-again', () => openThrow());
+ipcMain.on('close-window', (e) => {
+  const win = BrowserWindow.fromWebContents(e.sender);
+  if (win) win.close();
+});
+ipcMain.on('onboarding-done', (e, prefs) => {
+  settings.lang = prefs.lang === 'en' ? 'en' : 'ko';
+  settings.knockEnabled = !!prefs.knockEnabled;
+  if ([8, 9, 10].includes(prefs.knockHour)) settings.knockHour = prefs.knockHour;
+  settings.onboarded = true;
+  saveSettings();
+  if (prefs.autostart) app.setLoginItemSettings({ openAtLogin: true });
+  closeWin('onboarding');
+  refreshTray();
+  openThrow(); // 온보딩 직후 바로 첫 뽑기 경험으로
+});
+
+// ---------- app ----------
+app.whenReady().then(() => {
+  if (app.dock) app.dock.hide();
+  settings = store.loadSettings(settingsPath());
+  buildTray();
+  setInterval(tick, 20000);
+  tick();
+  powerMonitor.on('resume', tick); // 잠자기 복귀 직후 놓친 노크 확인
+
+  if (!settings.onboarded && !process.env.DC_TEST) openOnboarding();
+
+  // ---------- 스모크 테스트 훅 (DC_TEST=knock|throw|result|onboarding|history → 스크린샷 후 종료) ----------
+  const shot = async (kind, file) => {
+    const win = wins[kind];
+    if (win) {
+      const img = await win.webContents.capturePage();
+      fs.writeFileSync(process.env.DC_SHOT || `/tmp/dc-${kind}.png`, img.toPNG());
+      console.log(`${kind} screenshot saved`);
+    } else {
+      console.error(`${kind} window missing`);
+      process.exitCode = 1;
+    }
+    app.quit();
+  };
+  const delay = parseInt(process.env.DC_SHOT_DELAY || '2500', 10);
+  const t = process.env.DC_TEST;
+  if (t === 'knock') { showKnock(); setTimeout(() => shot('knock'), delay); }
+  if (t === 'onboarding') { openOnboarding(); setTimeout(() => shot('onboarding'), delay); }
+  if (t === 'history') { openHistory(); setTimeout(() => shot('history'), delay); }
+  if (t === 'throw') { openThrow(); setTimeout(() => shot('throw'), delay); }
+  if (t === 'result') {
+    // 고정 리딩(수천수, 3효 변효 → 지괘 수택절)으로 결과 화면 확인
+    try {
+      lastReading = { reading: null, payload: null, ts: Date.now() };
+      const values = [7, 7, 9, 8, 7, 8];
+      const payload = buildReadingPayload(values, '결과 화면 테스트', lastReading.ts);
+      const base = content.loadBase(ROOT);
+      lastReading.reading = iching.castReading(values, base);
+      lastReading.payload = payload;
+      openResult();
+      setTimeout(() => shot('result'), delay);
+    } catch (err) {
+      console.error('result smoke 실패:', err.message);
+      app.exit(1);
+    }
+  }
+  if (t === 'cycle') {
+    // 전체 사이클: 노크 → 수락(던지기 창) → 6회 토스 → finish-cast → 히스토리 1건 검증
+    (async () => {
+      const { ipcMain: ipc } = require('electron');
+      showKnock();
+      await new Promise((r) => setTimeout(r, 800));
+      console.log('cycle: knock 표시됨 =', !!wins.knock);
+      openThrow(); // knock-accept와 동일 경로
+      await new Promise((r) => setTimeout(r, 800));
+      console.log('cycle: throw 표시됨 =', !!wins.throw, '/ knock 닫힘 =', !wins.knock);
+      const values = [];
+      for (let i = 0; i < 6; i++) values.push(iching.toss().value);
+      const payload = buildReadingPayload(values, '사이클 테스트', Date.now());
+      const base = content.loadBase(ROOT);
+      const r = iching.castReading(values, base);
+      store.appendHistory(historyPath(), {
+        ts: Date.now(), lang: settings.lang, question: '사이클 테스트',
+        values, primaryNum: r.primary.num, movingLines: r.moving,
+        transformedNum: r.transformed ? r.transformed.num : null,
+      });
+      const hist = store.loadHistory(historyPath());
+      console.log('cycle: 리딩 생성 =', payload.primary.num, '/ 히스토리 =', hist.length, '건');
+      console.log('cycle: OK =', hist.length >= 1 && !!payload.primary.core);
+      app.quit();
+    })();
+  }
+});
+
+app.on('window-all-closed', () => { /* 트레이 상주 — 종료하지 않음 */ });
