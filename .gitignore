@@ -3,3 +3,4 @@ node_modules/
 *.log
 npm-debug.log*
 docs/screenshots/raw/
+.env

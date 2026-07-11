@@ -106,6 +106,15 @@ test('castReading: 6개 아니면 throw', () => {
   ok(threw);
 });
 
+test('castReading: 6~9 밖의 값이면 throw (IPC 방어)', () => {
+  let threw = false;
+  try { iching.castReading([7, 7, 7, 7, 7, 'x'], base); } catch { threw = true; }
+  ok(threw, '문자열 거부');
+  threw = false;
+  try { iching.castReading([5, 7, 7, 7, 7, 7], base); } catch { threw = true; }
+  ok(threw, '범위 밖 숫자 거부');
+});
+
 // ---------- store ----------
 const store = require('../lib/store');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dc-test-'));

@@ -250,6 +250,7 @@ ipcMain.handle('get-init', () => ({
 ipcMain.handle('do-toss', () => iching.toss());
 
 ipcMain.handle('finish-cast', (e, values, question) => {
+  question = String(question || '').slice(0, 200); // UI maxlength의 메인 프로세스측 방어
   const ts = Date.now();
   const payload = buildReadingPayload(values, question, ts);
   const base = content.loadBase(ROOT);
