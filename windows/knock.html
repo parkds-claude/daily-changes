@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .card { align-items: center; text-align: center; }
+  #cat { width: 118px; margin-top: -6px; }
+  h1 { font-size: 18px; margin: 8px 0 4px; }
+  .sub { font-size: 13px; }
+  .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; width: 78%; }
+  .actions .btn { font-size: 14px; padding: 12px 18px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="titlebar"></div>
+  <div id="cat"></div>
+  <h1 id="title"></h1>
+  <div class="sub soft" id="sub"></div>
+  <div class="actions">
+    <button class="btn" id="accept"></button>
+    <button class="btn ghost" id="dismiss"></button>
+  </div>
+</div>
+<script src="mascot.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get('theme') || 'chrome';
+  (async () => {
+    const init = await window.dc.invoke('get-init');
+    const s = init.strings;
+    mountMascot(document.getElementById('cat'), init.mascots && init.mascots.knock);
+    document.getElementById('title').textContent = s.knock.title;
+    document.getElementById('sub').textContent = s.knock.sub;
+    document.getElementById('accept').textContent = s.knock.accept;
+    document.getElementById('dismiss').textContent = s.knock.dismiss;
+  })();
+  document.getElementById('accept').addEventListener('click', () => window.dc.send('knock-accept'));
+  document.getElementById('dismiss').addEventListener('click', () => window.dc.send('knock-dismiss'));
+</script>
+</body>
+</html>

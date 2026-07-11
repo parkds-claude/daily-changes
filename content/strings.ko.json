@@ -1,0 +1,87 @@
+{
+  "app_name": "DailyChanges",
+  "tagline": "비엔나소시지 비니가 뽑아 주는 주역 64괘",
+  "presets": [
+    "오늘 하루 전반",
+    "지금 하고 있는 일",
+    "사람과의 관계",
+    "앞으로의 진로",
+    "돈·재물",
+    "가족·개인사",
+    "몸과 마음"
+  ],
+  "tray": {
+    "throw_now": "🪙 지금 뽑기",
+    "last_reading": "🔮 마지막 괘 다시 보기",
+    "history": "📜 히스토리",
+    "language": "언어",
+    "knock_time": "노크 시간",
+    "knock_off": "노크 끄기",
+    "knock_at": "매일 {hour}시",
+    "autostart": "🚀 로그인 시 자동 시작",
+    "quit": "종료"
+  },
+  "knock": {
+    "title": "오늘의 괘를 뽑아볼까요?",
+    "sub": "비니가 오늘의 괘를 골라줄 거예요",
+    "accept": "뽑으러 가기",
+    "dismiss": "오늘은 넘어갈래요"
+  },
+  "throw": {
+    "question_label": "무엇을 생각하며 뽑을까요?",
+    "question_placeholder": "직접 적어도, 골라도, 비워둬도 좋아요",
+    "draw_button": "괘 뽑기",
+    "drawing": "뽑는 중",
+    "done": "괘가 완성됐어요",
+    "line_names": [
+      "초효",
+      "이효",
+      "삼효",
+      "사효",
+      "오효",
+      "상효"
+    ]
+  },
+  "result": {
+    "hex_no": "{n}번째 괘",
+    "core_title": "오늘의 흐름",
+    "lens_work": "일 · 과업",
+    "lens_relations": "관계",
+    "lens_money": "재물",
+    "lens_wellbeing": "마음 · 컨디션",
+    "cautions_title": "오늘 경계할 것",
+    "reflections_title": "돌아볼 질문",
+    "moving_title": "변효가 말하는 것",
+    "moving_line_label": "{name} · 변효",
+    "transformed_title": "흐름이 향하는 곳",
+    "transformed_sub": "변효가 모두 바뀌면 이 괘가 됩니다",
+    "question_was": "던질 때의 질문",
+    "throw_again": "다시 뽑기",
+    "close": "닫기"
+  },
+  "history": {
+    "title": "히스토리",
+    "empty": "아직 뽑은 괘가 없어요",
+    "empty_sub": "메뉴바에서 '지금 뽑기'를 눌러보세요",
+    "no_question": "(질문 없이)",
+    "view": "다시 보기",
+    "local_note": "기록은 이 컴퓨터에만 저장돼요"
+  },
+  "onboarding": {
+    "welcome": "안녕하세요, 비니예요!",
+    "intro": "여덟 다리에 팔괘를 새긴 비엔나소시지가\n매일 아침 오늘의 괘를 뽑아 드려요",
+    "lang_label": "어떤 언어로 볼까요?",
+    "lang_ko": "한국어",
+    "lang_en": "English",
+    "knock_label": "매일 아침 몇 시에 노크할까요?",
+    "knock_choices": [
+      8,
+      9,
+      10
+    ],
+    "knock_off": "노크 없이 쓸래요",
+    "autostart_label": "로그인하면 자동으로 시작할까요?",
+    "start": "시작하기",
+    "privacy": "완전 오프라인 · 기록은 내 컴퓨터에만"
+  }
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .content { display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
+  .q-label { font-size: 14px; font-weight: 700; letter-spacing: -0.2px; }
+  #question {
+    -webkit-app-region: no-drag;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    background: var(--card);
+    font-family: var(--font);
+    font-size: 13.5px;
+    color: var(--ink);
+    padding: 12px 14px;
+    outline: none;
+    user-select: text;
+  }
+  #question::placeholder { color: var(--ink-soft); }
+  #question:focus { border-color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+
+  .board-wrap { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .board { display: flex; gap: 30px; align-items: center; justify-content: center; }
+  #cat { width: 180px; flex-shrink: 0; }
+  .draw-col { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .hexwrap { width: 120px; }
+  .hexlines { min-height: 104px; justify-content: flex-start; }
+  .dots { display: flex; gap: 6px; }
+  .dots i {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-soft);
+    border: 1px solid var(--line);
+  }
+  .dots i.on { background: var(--accent); border-color: var(--accent); }
+  #status {
+    text-align: center;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-soft);
+    min-height: 16px;
+  }
+  #status.done { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="titlebar"><button class="close" id="close">✕</button></div>
+  <div class="content">
+    <div>
+      <div class="q-label" id="qlabel"></div>
+      <div style="height:8px"></div>
+      <input id="question" type="text" maxlength="80">
+      <div style="height:9px"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board">
+        <div id="cat"></div>
+        <div class="draw-col">
+          <div class="hexwrap"><div class="hexlines" id="hexlines"></div></div>
+          <div class="dots" id="dots"></div>
+          <button class="btn" id="draw"></button>
+        </div>
+      </div>
+      <div style="height:12px"></div>
+      <div id="status"></div>
+    </div>
+  </div>
+</div>
+<script src="mascot.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get('theme') || 'chrome';
+
+  const YANG = new Set([7, 9]);
+  const MOVING = new Set([6, 9]);
+  const values = [];
+  let strings = null;
+  let busy = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function renderLines() {
+    const box = $('hexlines');
+    box.innerHTML = '';
+    for (let i = 0; i < 6; i++) {
+      const row = document.createElement('div');
+      const v = values[i];
+      if (v === undefined) {
+        row.className = 'hexline pending';
+        row.innerHTML = '<div class="seg"></div>';
+      } else {
+        const yin = !YANG.has(v);
+        row.className = 'hexline' + (yin ? ' yin' : '') + (MOVING.has(v) ? ' moving' : '')
+          + (i === values.length - 1 ? ' drop' : '');
+        row.innerHTML = yin ? '<div class="seg"></div><div class="seg"></div>' : '<div class="seg"></div>';
+      }
+      box.appendChild(row);
+    }
+    document.querySelectorAll('#dots i').forEach((d, i) => d.classList.toggle('on', i < values.length));
+  }
+
+  // 고양이가 여섯 효를 차례로 뽑는다 — 내부는 정통 3동전법 (do-toss가 메인에서 계산)
+  async function draw() {
+    if (busy) return;
+    busy = true;
+    $('draw').disabled = true;
+    $('cat').classList.add('drawing');
+    $('status').textContent = strings.throw.drawing + '···';
+    for (let i = 0; i < 6; i++) {
+      const r = await window.dc.invoke('do-toss');
+      values.push(r.value);
+      renderLines();
+      await new Promise((res) => setTimeout(res, 620));
+    }
+    $('cat').classList.remove('drawing');
+    $('status').textContent = strings.throw.done;
+    $('status').classList.add('done');
+    setTimeout(finish, 900);
+  }
+
+  async function finish() {
+    const question = $('question').value.trim();
+    await window.dc.invoke('finish-cast', values, question); // 메인이 결과 창을 연다
+  }
+
+  (async () => {
+    const init = await window.dc.invoke('get-init');
+    strings = init.strings;
+    mountMascot($('cat'), init.mascots && init.mascots.idle);
+    $('qlabel').textContent = strings.throw.question_label;
+    $('question').placeholder = strings.throw.question_placeholder;
+    $('draw').textContent = strings.throw.draw_button;
+    const dots = $('dots');
+    for (let i = 0; i < 6; i++) dots.appendChild(document.createElement('i'));
+    const chips = $('chips');
+    strings.presets.forEach((p) => {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = p;
+      b.addEventListener('click', () => {
+        const on = b.classList.contains('on');
+        chips.querySelectorAll('.chip').forEach((x) => x.classList.remove('on'));
+        if (!on) { b.classList.add('on'); $('question').value = p; }
+        else $('question').value = '';
+      });
+      chips.appendChild(b);
+    });
+    renderLines();
+  })();
+
+  $('draw').addEventListener('click', draw);
+  $('close').addEventListener('click', () => window.dc.send('close-window'));
+</script>
+</body>
+</html>

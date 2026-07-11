@@ -1,0 +1,87 @@
+{
+  "app_name": "DailyChanges",
+  "tagline": "Vienni the wiener draws your daily hexagram",
+  "presets": [
+    "The day ahead",
+    "The work in front of me",
+    "People in my life",
+    "Where I'm headed",
+    "Money matters",
+    "Family & personal life",
+    "Body & mind"
+  ],
+  "tray": {
+    "throw_now": "🪙 Cast now",
+    "last_reading": "🔮 Last reading",
+    "history": "📜 History",
+    "language": "Language",
+    "knock_time": "Morning knock",
+    "knock_off": "Turn off knock",
+    "knock_at": "Daily at {hour}:00",
+    "autostart": "🚀 Start at login",
+    "quit": "Quit"
+  },
+  "knock": {
+    "title": "Ready for today's hexagram?",
+    "sub": "Vienni will pick today's hexagram for you",
+    "accept": "Let's cast",
+    "dismiss": "Not today"
+  },
+  "throw": {
+    "question_label": "What's on your mind?",
+    "question_placeholder": "Type it, pick one, or leave it blank",
+    "draw_button": "Draw my hexagram",
+    "drawing": "Drawing",
+    "done": "Your hexagram is complete",
+    "line_names": [
+      "Line 1",
+      "Line 2",
+      "Line 3",
+      "Line 4",
+      "Line 5",
+      "Line 6"
+    ]
+  },
+  "result": {
+    "hex_no": "Hexagram {n}",
+    "core_title": "Today's current",
+    "lens_work": "Work & tasks",
+    "lens_relations": "Relationships",
+    "lens_money": "Money",
+    "lens_wellbeing": "Body & mind",
+    "cautions_title": "Watch out for",
+    "reflections_title": "Worth asking yourself",
+    "moving_title": "What the moving lines say",
+    "moving_line_label": "{name} · moving",
+    "transformed_title": "Where this is heading",
+    "transformed_sub": "When the moving lines settle, it becomes this hexagram",
+    "question_was": "You asked",
+    "throw_again": "Cast again",
+    "close": "Close"
+  },
+  "history": {
+    "title": "History",
+    "empty": "No readings yet",
+    "empty_sub": "Try \"Cast now\" from the menu bar",
+    "no_question": "(no question)",
+    "view": "View",
+    "local_note": "Readings are stored only on this computer"
+  },
+  "onboarding": {
+    "welcome": "Hi, I'm Vienni!",
+    "intro": "A little octopus wiener with the eight trigrams\non its legs draws your hexagram each morning",
+    "lang_label": "Which language?",
+    "lang_ko": "한국어 (Korean)",
+    "lang_en": "English",
+    "knock_label": "When should I knock each morning?",
+    "knock_choices": [
+      8,
+      9,
+      10
+    ],
+    "knock_off": "No knock, I'll come by myself",
+    "autostart_label": "Start automatically at login?",
+    "start": "Get started",
+    "privacy": "Fully offline · readings never leave your computer"
+  }
+}
