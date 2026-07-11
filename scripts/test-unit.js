@@ -199,6 +199,24 @@ test('store: 파손 파일은 .bak으로 백업 후 기본값 복구', () => {
   eq(fs.readFileSync(f + '.bak', 'utf8'), '{broken!!', '백업 내용 = 원본 파손 파일');
 });
 
+// ---------- autostart ----------
+const autostart = require('../lib/autostart');
+
+console.log('lib/autostart.js');
+
+test('autostart: plist 생성·확인·삭제 왕복', () => {
+  const f = path.join(tmp, 'com.dailychanges.app.plist');
+  eq(autostart.isEnabled(f), false);
+  autostart.enable('/usr/local/bin/electron', '/Users/x/daily changes & more', f);
+  ok(autostart.isEnabled(f));
+  const xml = fs.readFileSync(f, 'utf8');
+  ok(xml.includes('<string>/usr/local/bin/electron</string>'), '실행 파일 경로');
+  ok(xml.includes('daily changes &amp; more'), 'XML 이스케이프');
+  ok(xml.includes('<key>RunAtLoad</key><true/>'), 'RunAtLoad');
+  autostart.disable(f);
+  eq(autostart.isEnabled(f), false);
+});
+
 // ---------- content ----------
 const content = require('../lib/content');
 const root = path.join(__dirname, '..');

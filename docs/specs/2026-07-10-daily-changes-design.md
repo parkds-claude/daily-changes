@@ -137,3 +137,15 @@ daily-changes/
 - 결과 카드 헤더에 둥근 타일로 표시, 파일 없으면 유니코드 괘 문자 폴백.
 - 뽑기·노크·온보딩은 공용 마스코트(default/knock.png), 없으면 SVG 고양이 폴백.
 - 생성물은 정적 커밋 (런타임 API 호출 없음 = D3 유지). 재생성: GEMINI_API_KEY 필요(관리자 전용).
+
+### D12. 저장소 분리 — 앱 / 데이터셋 (2026-07-11)
+- **구조**: `daily-changes`(앱, MIT) + `iching-daily-dataset`(해설, CC BY-SA 4.0).
+- **이유**: 해설 의견·수정은 비개발자 기여가 많을 것 → 데이터셋 전용 저장소로 참여 문턱을 낮춤.
+  데이터셋 자체가 독립 자산(다른 앱·연구 재사용 가능).
+- **연결**: 앱은 사본 내장(vendored). 릴리즈 전 `tools/sync_content.sh`로 동기화 — 사용자는 clone 한 번으로 실행.
+- **탈출구**: 데이터셋 저장소를 앱의 서브트리로 되합치면 단일 저장소로 복귀 가능.
+
+### D13. 자동 시작 = LaunchAgent (dev 실행 허점 해소, 2026-07-11)
+- dev 실행(npm start)에서 `setLoginItemSettings`는 Electron 껍데기만 등록되는 허점 →
+  `~/Library/LaunchAgents/com.dailychanges.app.plist`에 실행 파일+앱 경로를 명시.
+- 패키징된 .app에서는 표준 API로 폴백 (`app.isPackaged` 분기).

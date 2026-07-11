@@ -108,7 +108,22 @@ npm run demo          # 자동 시연 → 프레임 캡처 (ffmpeg로 영상 조
 
 숨은 테마: `DC_THEME=noir npm start` 또는 `DC_THEME=ivory npm start` 🎨
 
+## 해설에 의견이 있다면 / Improving the interpretations
+
+64괘 해설은 별도 데이터셋 저장소
+**[iching-daily-dataset](https://github.com/parkds-claude/iching-daily-dataset)**에서 관리해요.
+"이 괘 해설이 어색해요" 같은 의견, 문장을 다듬는 PR은 그쪽에 남겨 주세요 —
+이슈 템플릿이 준비되어 있고, 모든 PR은 자동 검증을 거칩니다.
+이 저장소의 `content/`는 데이터셋의 사본이며 릴리즈 전 `tools/sync_content.sh`로 갱신됩니다.
+
+The interpretations live in a separate dataset repository,
+**[iching-daily-dataset](https://github.com/parkds-claude/iching-daily-dataset)** —
+please send content feedback and wording PRs there. This repo's `content/` is a
+vendored copy, refreshed via `tools/sync_content.sh` before each release.
+
 ## License
 
-[MIT](LICENSE) — interpretations, code, everything.
-Hexagram names follow Wilhelm-Baynes (conventional usage).
+- Code: [MIT](LICENSE)
+- Interpretations (`content/`): [CC BY-SA 4.0](content/NOTICE.md) — from
+  [iching-daily-dataset](https://github.com/parkds-claude/iching-daily-dataset)
+- Hexagram names follow Wilhelm-Baynes (conventional usage).

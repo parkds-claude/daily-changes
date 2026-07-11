@@ -9,6 +9,7 @@ const iching = require('./lib/iching');
 const content = require('./lib/content');
 const store = require('./lib/store');
 const schedule = require('./lib/schedule');
+const autostart = require('./lib/autostart');
 
 const ROOT = __dirname;
 
@@ -30,6 +31,19 @@ const historyPath = () => path.join(app.getPath('userData'), 'history.json');
 
 function saveSettings() {
   store.saveSettings(settingsPath(), settings);
+}
+
+// 자동 시작 (D13): dev 실행은 LaunchAgent, 패키징된 .app은 표준 API
+function setAutostart(on) {
+  if (app.isPackaged) {
+    app.setLoginItemSettings({ openAtLogin: on });
+    return;
+  }
+  if (on) autostart.enable(process.execPath, ROOT);
+  else autostart.disable();
+}
+function autostartEnabled() {
+  return app.isPackaged ? app.getLoginItemSettings().openAtLogin : autostart.isEnabled();
 }
 
 // ---------- 리딩 데이터 조립 ----------
@@ -201,8 +215,8 @@ function refreshTray() {
     },
     {
       label: s.tray.autostart, type: 'checkbox',
-      checked: app.getLoginItemSettings().openAtLogin,
-      click: (item) => app.setLoginItemSettings({ openAtLogin: item.checked }),
+      checked: autostartEnabled(),
+      click: (item) => setAutostart(item.checked),
     },
     { type: 'separator' },
     { label: s.tray.quit, click: () => app.quit() },
@@ -295,7 +309,7 @@ ipcMain.on('onboarding-done', (e, prefs) => {
   if (choices.includes(prefs.knockHour)) settings.knockHour = prefs.knockHour;
   settings.onboarded = true;
   saveSettings();
-  if (prefs.autostart) app.setLoginItemSettings({ openAtLogin: true });
+  if (prefs.autostart) setAutostart(true);
   closeWin('onboarding');
   refreshTray();
   openThrow(); // 온보딩 직후 바로 첫 뽑기 경험으로
