@@ -28,10 +28,10 @@
 <script>
   const q = new URLSearchParams(location.search);
   document.documentElement.dataset.theme = q.get('theme') || 'chrome';
-  mountCat(document.getElementById('cat'));
   (async () => {
     const init = await window.dc.invoke('get-init');
     const s = init.strings;
+    mountCat(document.getElementById('cat'), init.mascots && init.mascots.knock);
     document.getElementById('title').textContent = s.knock.title;
     document.getElementById('sub').textContent = s.knock.sub;
     document.getElementById('accept').textContent = s.knock.accept;

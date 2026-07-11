@@ -13,6 +13,14 @@
     font-size: 60px; line-height: 1;
     color: var(--accent);
   }
+  .cat-tile {
+    width: 76px; height: 76px;
+    border-radius: 18px;
+    background: #FFFFFF;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    display: block;
+  }
   .names .no { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); letter-spacing: .14em; text-transform: uppercase; }
   .names h1 { margin: 2px 0; }
   .names .hanja { font-size: 13px; color: var(--ink-soft); font-weight: 600; }
@@ -152,7 +160,15 @@
     const h = p.primary;
     const ko = p.lang === 'ko';
 
-    $('glyph').textContent = h.unicode;
+    if (p.catImage) {
+      const img = document.createElement('img');
+      img.className = 'cat-tile';
+      img.src = p.catImage;
+      img.alt = '';
+      $('glyph').replaceChildren(img);
+    } else {
+      $('glyph').textContent = h.unicode;
+    }
     $('no').textContent = s.result.hex_no.replace('{n}', h.num);
     $('name').textContent = ko ? h.name_ko : h.name_en;
     $('hanja').textContent = ko ? `${h.name_hanja} · ${h.name_en}` : `${h.name_hanja} (${h.name_ko})`;

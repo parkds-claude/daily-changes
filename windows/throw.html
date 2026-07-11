@@ -85,7 +85,6 @@
   let busy = false;
 
   const $ = (id) => document.getElementById(id);
-  mountCat($('cat'));
 
   function renderLines() {
     const box = $('hexlines');
@@ -134,6 +133,7 @@
   (async () => {
     const init = await window.dc.invoke('get-init');
     strings = init.strings;
+    mountCat($('cat'), init.mascots && init.mascots.idle);
     $('qlabel').textContent = strings.throw.question_label;
     $('question').placeholder = strings.throw.question_placeholder;
     $('draw').textContent = strings.throw.draw_button;

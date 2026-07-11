@@ -40,7 +40,12 @@ function buildReadingPayload(values, question, ts) {
   const r = iching.castReading(values, base);
   const primary = content.loadHexagram(ROOT, lang, r.primary.num);
   const transformed = r.transformed ? content.loadHexagram(ROOT, lang, r.transformed.num) : null;
+  // 괘별 고양이 일러스트 (D11) — 파일이 있으면 결과 카드가 사용, 없으면 괘 문자 폴백
+  const catFile = `${String(r.primary.num).padStart(2, '0')}.png`;
+  const catImage = fs.existsSync(path.join(ROOT, 'assets', 'cats', catFile))
+    ? `../assets/cats/${catFile}` : null;
   return {
+    catImage,
     ts, lang, question: question || '',
     values, lines: r.lines, moving: r.moving,
     primary,
@@ -215,11 +220,17 @@ function setLang(lang) {
 }
 
 // ---------- ipc ----------
+const mascotPath = (name) => {
+  const p = path.join(ROOT, 'assets', 'cats', `${name}.png`);
+  return fs.existsSync(p) ? `../assets/cats/${name}.png` : null;
+};
+
 ipcMain.handle('get-init', () => ({
   lang: settings.lang,
   strings: content.loadStrings(ROOT, settings.lang),
   settings: { knockHour: settings.knockHour, knockEnabled: settings.knockEnabled },
   lastReading: lastReading ? lastReading.payload : null,
+  mascots: { idle: mascotPath('default'), knock: mascotPath('knock') },
 }));
 
 ipcMain.handle('do-toss', () => iching.toss());

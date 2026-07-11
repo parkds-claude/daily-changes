@@ -83,7 +83,27 @@ function catSVG() {
 }
 
 const catCSS = `
-  .cat-stage { display: grid; place-items: center; }
+  .cat-stage { display: grid; place-items: center; position: relative; }
+  .cat-img {
+    width: 100%; display: block;
+    border-radius: 22%;
+    border: 1px solid var(--line, rgba(255,255,255,.1));
+  }
+  .cat-stage .cat-img { animation: catBob 3.4s ease-in-out infinite; }
+  .cat-stage.drawing .cat-img { animation: catWiggle .6s ease-in-out infinite; }
+  @keyframes catWiggle {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    25% { transform: rotate(-2.5deg) translateY(-3px); }
+    75% { transform: rotate(2.5deg) translateY(-3px); }
+  }
+  .cat-stage.img-mode::before, .cat-stage.img-mode::after {
+    content: "✦"; position: absolute; color: #7DF9FF;
+    opacity: 0; pointer-events: none; font-size: 18px;
+  }
+  .cat-stage.img-mode::before { top: 2%; right: -4%; }
+  .cat-stage.img-mode::after { bottom: 8%; left: -6%; font-size: 13px; }
+  .cat-stage.img-mode.drawing::before { opacity: 1; animation: spark .9s ease-in-out infinite; }
+  .cat-stage.img-mode.drawing::after { opacity: 1; animation: spark .9s ease-in-out .35s infinite; }
   .cat { width: 100%; height: auto; display: block; }
   .cat-stage .cat { animation: catBob 3.4s ease-in-out infinite; }
   @keyframes catBob {
@@ -116,10 +136,19 @@ const catCSS = `
   }
 `;
 
-function mountCat(container) {
+function mountCat(container, imgSrc) {
   const style = document.createElement('style');
   style.textContent = catCSS;
   document.head.appendChild(style);
   container.classList.add('cat-stage');
-  container.innerHTML = catSVG();
+  if (imgSrc) {
+    container.classList.add('img-mode');
+    const img = new Image();
+    img.src = imgSrc;
+    img.className = 'cat-img';
+    img.alt = '';
+    container.appendChild(img);
+  } else {
+    container.innerHTML = catSVG(); // 생성 이미지가 없을 때의 벡터 폴백
+  }
 }
