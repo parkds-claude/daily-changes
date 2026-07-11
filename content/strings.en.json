@@ -1,6 +1,6 @@
 {
   "app_name": "DailyChanges",
-  "tagline": "One hexagram, every morning",
+  "tagline": "Vienni the wiener draws your daily hexagram",
   "presets": [
     "The day ahead",
     "The work in front of me",
@@ -23,7 +23,7 @@
   },
   "knock": {
     "title": "Ready for today's hexagram?",
-    "sub": "The cat will pick today's hexagram for you",
+    "sub": "Vienni will pick today's hexagram for you",
     "accept": "Let's cast",
     "dismiss": "Not today"
   },
@@ -68,8 +68,8 @@
     "local_note": "Readings are stored only on this computer"
   },
   "onboarding": {
-    "welcome": "Hello!",
-    "intro": "A little cat draws your hexagram\nto feel out the day ahead",
+    "welcome": "Hi, I'm Vienni!",
+    "intro": "A little octopus wiener with the eight trigrams\non its legs draws your hexagram each morning",
     "lang_label": "Which language?",
     "lang_ko": "한국어 (Korean)",
     "lang_en": "English",

@@ -73,7 +73,7 @@
     <div class="privacy" id="privacy"></div>
   </div>
 </div>
-<script src="cat.js"></script>
+<script src="mascot.js"></script>
 <script>
   const q = new URLSearchParams(location.search);
   document.documentElement.dataset.theme = q.get('theme') || 'chrome';
@@ -128,7 +128,7 @@
   (async () => {
     // 온보딩은 두 언어 문구가 모두 필요 — 언어를 고르면 화면 전체가 그 언어로 바뀐다
     const init = await window.dc.invoke('get-init');
-    mountCat(document.getElementById('cat'), init.mascots && init.mascots.idle);
+    mountMascot(document.getElementById('cat'), init.mascots && init.mascots.idle);
     koStrings = init.lang === 'ko' ? init.strings : null;
     enStrings = init.lang === 'en' ? init.strings : null;
     // 반대쪽 언어 문구는 IPC로 (file:// fetch는 차단됨)

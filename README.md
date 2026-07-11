@@ -1,7 +1,7 @@
 # 🪙 DailyChanges
 
-**매일 아침, 고양이가 뽑아 주는 주역 한 괘 — macOS 메뉴바 앱**
-**A little cat draws your daily I Ching hexagram — a sleek macOS menubar app**
+**비엔나소시지 비니가 뽑아 주는 주역 64괘 — macOS 메뉴바 앱**
+**Vienni the octopus wiener draws your daily I Ching hexagram — a sleek macOS menubar app**
 
 <p align="center">
   <img src="docs/screenshots/throw.png" width="380" alt="동전 던지기 화면">
@@ -14,17 +14,19 @@
 ### 무엇인가요?
 
 매일 아침 정해진 시간(기본 9시)에 메뉴바에서 살짝 노크해요.
-"괘 뽑기"를 누르면 고양이가 여섯 효를 차례로 뽑아 주역 64괘 중
-하나를 완성하고, 오늘 하루를 살피는 해설을 보여줍니다.
+"괘 뽑기"를 누르면 **여덟 다리에 팔괘를 새긴 문어 소시지, 비니**가
+여섯 효를 차례로 뽑아 64괘 중 하나를 완성하고,
+오늘 하루를 살피는 해설을 보여줍니다.
+(비니가 누구냐고요? → [비니 이야기](docs/VIENNI.md))
 
 - ☀️ **오늘의 흐름** — 괘 전체의 의미
 - 💼🤝💰🌱 **네 가지 렌즈** — 일·과업 / 관계 / 재물 / 마음·컨디션
 - ⚠️ **오늘 경계할 것** / 🔍 **돌아볼 질문**
 - ✦ **변효** — 움직이는 효가 나오면 그 효의 풀이와 흐름이 향하는 괘(지괘)까지
 
-### 고양이가 뽑지만, 속은 정통이에요
+### 비니가 뽑지만, 속은 정통이에요
 
-화면에서는 고양이가 뽑아 주지만, 내부는 **정통 3동전법**을 그대로 구현했어요.
+화면에서는 비니가 뽑아 주지만, 내부는 **정통 3동전법**을 그대로 구현했어요.
 효마다 동전 3개를 던져 노음(6)·소양(7)·소음(8)·노양(9)이 **1:3:3:1** 확률로
 나옵니다 — 실제 동전점과 동일한 확률 구조이고, 단위 테스트(10만 회 몬테카를로)로
 검증합니다. 같은 날에도 질문이 바뀌면 얼마든지 다시 뽑을 수 있어요.
@@ -53,17 +55,19 @@ npm start
 ### What is this?
 
 A tiny macOS menubar app. Every morning (9 AM by default) it knocks gently.
-Press "Draw my hexagram" and a little cat picks the six lines, one by one,
-landing on one of the 64 I Ching hexagrams — with a short take on the day ahead:
+Press "Draw my hexagram" and **Vienni — an octopus-cut wiener with one of the
+eight trigrams on each leg** — picks the six lines one by one, landing on one
+of the 64 hexagrams with a short take on the day ahead
+(who is Vienni? → [the story](docs/VIENNI.md)):
 
 - ☀️ **Today's current** — what the hexagram means
 - 💼🤝💰🌱 **Four lenses** — work / relationships / money / body & mind
 - ⚠️ **Watch out for** / 🔍 **Worth asking yourself**
 - ✦ **Moving lines** — with the transformed hexagram when lines move
 
-### A cat draws it — but the engine is authentic
+### Vienni draws it — but the engine is authentic
 
-On screen a cat does the drawing; underneath, each line is cast with the
+On screen Vienni does the drawing; underneath, each line is cast with the
 traditional three-coin method: old yin (6), young yang (7), young yin (8),
 old yang (9) at the authentic **1:3:3:1** probabilities, verified by a
 100k-toss Monte Carlo unit test. Cast as often as you like — in the I Ching,

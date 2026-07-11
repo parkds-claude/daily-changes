@@ -73,7 +73,7 @@
     </div>
   </div>
 </div>
-<script src="cat.js"></script>
+<script src="mascot.js"></script>
 <script>
   const q = new URLSearchParams(location.search);
   document.documentElement.dataset.theme = q.get('theme') || 'chrome';
@@ -133,7 +133,7 @@
   (async () => {
     const init = await window.dc.invoke('get-init');
     strings = init.strings;
-    mountCat($('cat'), init.mascots && init.mascots.idle);
+    mountMascot($('cat'), init.mascots && init.mascots.idle);
     $('qlabel').textContent = strings.throw.question_label;
     $('question').placeholder = strings.throw.question_placeholder;
     $('draw').textContent = strings.throw.draw_button;

@@ -13,7 +13,7 @@
     font-size: 60px; line-height: 1;
     color: var(--accent);
   }
-  .cat-tile {
+  .mascot-tile {
     width: 76px; height: 76px;
     border-radius: 18px;
     background: #FFFFFF;
@@ -160,10 +160,10 @@
     const h = p.primary;
     const ko = p.lang === 'ko';
 
-    if (p.catImage) {
+    if (p.mascotImage) {
       const img = document.createElement('img');
-      img.className = 'cat-tile';
-      img.src = p.catImage;
+      img.className = 'mascot-tile';
+      img.src = p.mascotImage;
       img.alt = '';
       $('glyph').replaceChildren(img);
     } else {

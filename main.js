@@ -54,12 +54,12 @@ function buildReadingPayload(values, question, ts) {
   const r = iching.castReading(values, base);
   const primary = content.loadHexagram(ROOT, lang, r.primary.num);
   const transformed = r.transformed ? content.loadHexagram(ROOT, lang, r.transformed.num) : null;
-  // 괘별 고양이 일러스트 (D11) — 파일이 있으면 결과 카드가 사용, 없으면 괘 문자 폴백
-  const catFile = `${String(r.primary.num).padStart(2, '0')}.png`;
-  const catImage = fs.existsSync(path.join(ROOT, 'assets', 'cats', catFile))
-    ? `../assets/cats/${catFile}` : null;
+  // 괘별 비니 일러스트 (D11/D14) — 파일이 있으면 결과 카드가 사용, 없으면 괘 문자 폴백
+  const mascotFile = `${String(r.primary.num).padStart(2, '0')}.png`;
+  const mascotImage = fs.existsSync(path.join(ROOT, 'assets', 'mascot', mascotFile))
+    ? `../assets/mascot/${mascotFile}` : null;
   return {
-    catImage,
+    mascotImage,
     ts, lang, question: question || '',
     values, lines: r.lines, moving: r.moving,
     primary,
@@ -235,8 +235,8 @@ function setLang(lang) {
 
 // ---------- ipc ----------
 const mascotPath = (name) => {
-  const p = path.join(ROOT, 'assets', 'cats', `${name}.png`);
-  return fs.existsSync(p) ? `../assets/cats/${name}.png` : null;
+  const p = path.join(ROOT, 'assets', 'mascot', `${name}.png`);
+  return fs.existsSync(p) ? `../assets/mascot/${name}.png` : null;
 };
 
 ipcMain.handle('get-init', () => ({

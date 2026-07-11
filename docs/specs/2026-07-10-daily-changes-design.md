@@ -149,3 +149,10 @@ daily-changes/
 - dev 실행(npm start)에서 `setLoginItemSettings`는 Electron 껍데기만 등록되는 허점 →
   `~/Library/LaunchAgents/com.dailychanges.app.plist`에 실행 파일+앱 경로를 명시.
 - 패키징된 .app에서는 표준 API로 폴백 (`app.isPackaged` 분기).
+
+### D14. 마스코트 = 비니(Vienni, 문어 소시지) — 고양이 폐기 (2026-07-11)
+- **이유**: 사용자 판정 — 회색 고양이 기각. 문어 소시지(도시락 타코 비엔나)로 교체.
+- **구조적 정합**: 다리 8개 = 팔괘, 상·하괘 포개기 = 64괘 — 캐릭터가 주역 구조 그 자체.
+- 이름: 비니(Vienni, 비엔나에서). 스토리: docs/VIENNI.md ("같은 소시지도 칼집과 불에 따라 다르게 핀다").
+- 앱 이름: 영문 DailyChanges 유지, 국문 태그라인 "비엔나소시지 비니가 뽑아 주는 주역 64괘".
+- 트레이 아이콘: 비니 실루엣(돔+눈+다리 4갈래). SVG 폴백도 비니로 교체(windows/mascot.js).
