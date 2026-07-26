@@ -204,8 +204,8 @@ function refreshTray() {
         ...s.onboarding.knock_choices.map((h) => ({
           label: s.tray.knock_at.replace('{hour}', h),
           type: 'radio',
-          checked: settings.knockEnabled && settings.knockHour === h,
-          click: () => { settings.knockEnabled = true; settings.knockHour = h; saveSettings(); refreshTray(); },
+          checked: settings.knockEnabled && settings.knockHour === h && !settings.knockMinute,
+          click: () => { settings.knockEnabled = true; settings.knockHour = h; settings.knockMinute = 0; saveSettings(); refreshTray(); },
         })),
         {
           label: s.tray.knock_off, type: 'radio', checked: !settings.knockEnabled,
@@ -307,7 +307,7 @@ ipcMain.on('onboarding-done', (e, prefs) => {
   settings.lang = prefs.lang === 'en' ? 'en' : 'ko';
   settings.knockEnabled = !!prefs.knockEnabled;
   const choices = content.loadStrings(ROOT, settings.lang).onboarding.knock_choices;
-  if (choices.includes(prefs.knockHour)) settings.knockHour = prefs.knockHour;
+  if (choices.includes(prefs.knockHour)) { settings.knockHour = prefs.knockHour; settings.knockMinute = 0; }
   settings.onboarded = true;
   saveSettings();
   if (prefs.autostart) setAutostart(true);

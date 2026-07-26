@@ -185,6 +185,14 @@ test('shouldKnock: grace 구간(+2h) 내 보충 발화, 그 이후는 스킵', (
   eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 8, 59)).knock, false, '노크 시각 전');
 });
 
+test('shouldKnock: knockMinute 분 단위 시각 지원 (07:10)', () => {
+  const s = { knockEnabled: true, onboarded: true, knockHour: 7, knockMinute: 10, lastKnockDay: '' };
+  eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 7, 9)).knock, false, '07:09 = 노크 전');
+  eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 7, 10)).knock, true, '07:10 = 발화');
+  eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 10, 9)).knock, true, '10:09 = grace 안');
+  eq(schedule.shouldKnock(s, new Date(2026, 6, 10, 10, 10)).knock, false, '10:10 = grace 밖');
+});
+
 test('shouldKnock: 같은 날 중복 발화 방지', () => {
   const now = new Date(2026, 6, 10, 9, 5);
   const s = { knockEnabled: true, onboarded: true, knockHour: 9, lastKnockDay: now.toDateString() };
