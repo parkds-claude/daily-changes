@@ -43,6 +43,10 @@ npm start
 
 첫 실행에서 언어(한국어/English)와 노크 시간을 고르면 끝이에요.
 
+트레이 메뉴의 노크 시간은 정시(예: 7시, 8시…)만 제공해요. 07:10처럼 분 단위로 맞추고 싶다면
+`~/Library/Application Support/DailyChanges/settings.json`의 `knockMinute`(0~59)를 직접 편집하면 됩니다.
+(트레이에서 정시 프리셋을 다시 고르면 `knockMinute`은 0으로 돌아가요.)
+
 ### 프라이버시
 
 - **완전 오프라인** — 네트워크 요청이 한 건도 없어요 (API 키·계정·텔레메트리 없음)
