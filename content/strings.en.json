@@ -44,6 +44,7 @@
   },
   "result": {
     "hex_no": "Hexagram {n}",
+    "gwasa_title": "The Judgment · original text",
     "core_title": "Today's current",
     "lens_work": "Work & tasks",
     "lens_relations": "Relationships",
@@ -57,6 +58,8 @@
     "transformed_sub": "When the moving lines settle, it becomes this hexagram",
     "question_was": "You asked",
     "throw_again": "Cast again",
+    "copy": "Copy",
+    "select_all": "Select all",
     "close": "Close"
   },
   "history": {

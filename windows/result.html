@@ -39,6 +39,29 @@
   .minihex .hexlines { gap: 4px; }
   .minihex .hexline.moving::after { font-size: 11px; right: -15px; top: -2px; }
   section { margin-bottom: 18px; }
+  /* 본문은 선택·복사할 수 있다 (단추는 제외) */
+  .content { user-select: text; -webkit-user-select: text; }
+  .content .btn, .content .mascot-tile { user-select: none; -webkit-user-select: none; }
+  .content ::selection { background: var(--accent); color: var(--accent-ink); }
+  /* 원문 상자: 괘사 한문 + 음독 + 번역 */
+  .origin {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-s);
+    padding: 15px 17px 14px;
+    text-align: center;
+  }
+  .hanmun {
+    font-family: "Songti SC", "AppleMyungjo", "Noto Serif CJK KR", serif;
+    font-size: 23px; font-weight: 700; line-height: 1.55;
+    letter-spacing: .12em; color: var(--ink);
+    margin-top: 9px; word-break: keep-all;
+  }
+  .hanmun.long { font-size: 17px; letter-spacing: .06em; }
+  .eumdok { font-size: 12px; color: var(--ink-soft); letter-spacing: .04em; margin-top: 4px; word-break: keep-all; }
+  .origin .trans { font-size: 13px; line-height: 1.7; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .movecard .hanmun { font-size: 18px; margin: 2px 0 0; }
+  .movecard .eumdok { margin: 2px 0 8px; }
   .gwasa { font-size: 12.5px; color: var(--ink-soft); line-height: 1.7; margin-top: 6px; font-style: italic; }
   ul.plain { list-style: none; }
   ul.plain li {
@@ -92,10 +115,16 @@
     <div class="tagline" id="tagline"></div>
     <div class="qwas" id="qwas" style="display:none"></div>
 
+    <section class="origin">
+      <div class="overline" id="origin-title"></div>
+      <div class="hanmun" id="g-hanmun" lang="zh-Hant"></div>
+      <div class="eumdok" id="g-eumdok"></div>
+      <div class="trans" id="g-trans"></div>
+    </section>
+
     <section>
       <h2 class="sec-title" id="core-title"></h2>
       <p class="prose" id="core"></p>
-      <p class="gwasa" id="gwasa"></p>
     </section>
 
     <section id="lenses"></section>
@@ -185,7 +214,14 @@
 
     $('core-title').textContent = s.result.core_title;
     $('core').textContent = h.core;
-    $('gwasa').textContent = `"${h.gwasa_translation}" — ${h.gwasa.hanmun}`;
+
+    // 괘사 원문: 한문 → 음독(한국어일 때만) → 번역
+    $('origin-title').textContent = s.result.gwasa_title;
+    $('g-hanmun').textContent = h.gwasa.hanmun;
+    if (h.gwasa.hanmun.length > 16) $('g-hanmun').classList.add('long');
+    if (ko) $('g-eumdok').textContent = h.gwasa.eumdok;
+    else $('g-eumdok').style.display = 'none';
+    $('g-trans').textContent = h.gwasa_translation;
 
     const lensBox = $('lenses');
     for (const key of LENS_KEYS) {
@@ -229,7 +265,16 @@
         const gd = document.createElement('div');
         gd.className = 'gd';
         gd.textContent = line.guidance;
-        div.append(lt, tr, gd);
+        // 효사 원문
+        const src = h.lines_hanmun && h.lines_hanmun[idx];
+        const hm = document.createElement('div');
+        hm.className = 'hanmun';
+        hm.lang = 'zh-Hant';
+        hm.textContent = src ? src.hanmun : '';
+        const ed = document.createElement('div');
+        ed.className = 'eumdok';
+        ed.textContent = src && ko ? src.eumdok : '';
+        div.append(lt, hm, ed, tr, gd);
         $('moving-cards').appendChild(div);
       });
     }

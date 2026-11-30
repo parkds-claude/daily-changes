@@ -44,6 +44,7 @@
   },
   "result": {
     "hex_no": "{n}번째 괘",
+    "gwasa_title": "괘사 원문",
     "core_title": "오늘의 흐름",
     "lens_work": "일 · 과업",
     "lens_relations": "관계",
@@ -57,6 +58,8 @@
     "transformed_sub": "변효가 모두 바뀌면 이 괘가 됩니다",
     "question_was": "던질 때의 질문",
     "throw_again": "다시 뽑기",
+    "copy": "복사",
+    "select_all": "전체 선택",
     "close": "닫기"
   },
   "history": {

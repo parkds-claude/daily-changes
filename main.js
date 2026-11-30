@@ -111,6 +111,15 @@ function openWindow(kind, file, w, h, opts = {}) {
   // 외부 URL 열기 차단 (완전 오프라인 앱 — 설계 D3)
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
+  // 오른쪽 단추 메뉴: 고른 글 복사 · 전체 선택 (입력 칸에서는 붙여넣기도)
+  win.webContents.on('context-menu', (_e, params) => {
+    const s = content.loadStrings(ROOT, settings.lang).result;
+    const items = [];
+    if (params.selectionText) items.push({ role: 'copy', label: s.copy });
+    if (params.isEditable) items.push({ role: 'paste' });
+    if (kind === 'result' || params.isEditable) items.push({ role: 'selectAll', label: s.select_all });
+    if (items.length) Menu.buildFromTemplate(items).popup({ window: win });
+  });
   return win;
 }
 
