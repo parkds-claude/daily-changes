@@ -59,6 +59,8 @@
     "question_was": "You asked",
     "throw_again": "Cast again",
     "copy": "Copy",
+    "save_image": "Save image…",
+    "copy_image": "Copy image",
     "select_all": "Select all",
     "close": "Close"
   },

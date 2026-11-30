@@ -1,7 +1,8 @@
 // DailyChanges — 매일 아침 노크, 동전 여섯 번, 오늘의 괘
 // 구조: 트레이 상주 + 폴링 스케줄러 + frameless 창 (검증된 메뉴바 앱 패턴)
 'use strict';
-const { app, BrowserWindow, Tray, Menu, ipcMain, screen, nativeImage, powerMonitor } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, screen, nativeImage, powerMonitor, dialog, clipboard } = require('electron');
+const { fileURLToPath } = require('url');
 const path = require('path');
 const fs = require('fs');
 
@@ -111,16 +112,77 @@ function openWindow(kind, file, w, h, opts = {}) {
   // 외부 URL 열기 차단 (완전 오프라인 앱 — 설계 D3)
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.webContents.on('will-navigate', (e) => e.preventDefault());
-  // 오른쪽 단추 메뉴: 고른 글 복사 · 전체 선택 (입력 칸에서는 붙여넣기도)
-  win.webContents.on('context-menu', (_e, params) => {
+  // 오른쪽 단추 메뉴: 글 복사 · 전체 선택 · 그림 저장 (입력 칸에서는 붙여넣기도)
+  win.webContents.on('context-menu', async (_e, params) => {
     const s = content.loadStrings(ROOT, settings.lang).result;
     const items = [];
     if (params.selectionText) items.push({ role: 'copy', label: s.copy });
     if (params.isEditable) items.push({ role: 'paste' });
     if (kind === 'result' || params.isEditable) items.push({ role: 'selectAll', label: s.select_all });
+    const pic = await pictureAt(win, params);
+    if (win.isDestroyed()) return;
+    if (pic) {
+      if (items.length) items.push({ type: 'separator' });
+      items.push(
+        { label: s.save_image, click: () => savePicture(win, pic) },
+        { label: s.copy_image, click: async () => clipboard.writeImage(await pic.image()) },
+      );
+    }
     if (items.length) Menu.buildFromTemplate(items).popup({ window: win });
   });
   return win;
+}
+
+// ---------- 그림 저장 (오른쪽 단추 메뉴) ----------
+// 누른 자리의 그림을 찾는다. 비니 그림은 원본 파일, 괘 그림(효 6줄 · 괘 글자)은 화면의 그 자리를 찍는다.
+// 돌려주는 값: { name: 저장할 때의 기본 이름, image: () => NativeImage } 또는 null
+async function pictureAt(win, params) {
+  const assetsDir = path.join(ROOT, 'assets') + path.sep;
+  if (params.mediaType === 'image' && params.srcURL.startsWith('file:')) {
+    let file = null;
+    try { file = fileURLToPath(params.srcURL); } catch (_) { /* 잘못된 주소는 무시 */ }
+    if (file && file.startsWith(assetsDir)) {
+      return { name: `vienni-${path.basename(file, path.extname(file))}.png`, image: () => nativeImage.createFromPath(file) };
+    }
+  }
+  const x = Math.round(params.x), y = Math.round(params.y);
+  const hit = await win.webContents.executeJavaScript(`(() => {
+    const el = document.elementFromPoint(${x}, ${y});
+    const box = el && el.closest('.minihex, .hexlines, .glyph');
+    if (!box) return null;
+    const r = box.getBoundingClientRect();
+    const title = document.getElementById('name');
+    return { x: r.x, y: r.y, width: r.width, height: r.height, title: title ? title.textContent : '' };
+  })()`).catch(() => null);
+  if (!hit || win.isDestroyed()) return null;
+  const pad = 20, padY = 8; // 옆: 변효 표시(●)가 상자 밖으로 나온다. 위아래: 닫기 단추가 걸리지 않게 좁힌다
+  const [winW, winH] = win.getContentSize();
+  const left = Math.max(0, Math.floor(hit.x - pad)), top = Math.max(0, Math.floor(hit.y - padY));
+  const rect = {
+    x: left, y: top,
+    width: Math.min(winW, Math.ceil(hit.x + hit.width + pad)) - left,
+    height: Math.min(winH, Math.ceil(hit.y + hit.height + padY)) - top,
+  };
+  if (rect.width <= 0 || rect.height <= 0) return null;
+  // 메뉴가 뜨기 전에 찍어 둔다 (저장 창이 그 자리를 가리기 전에)
+  const shot = await win.webContents.capturePage(rect);
+  const safe = (hit.title || '').replace(/[\\/:*?"<>|]/g, '').trim();
+  return { name: `hexagram${safe ? '-' + safe : ''}.png`, image: () => shot };
+}
+
+async function savePicture(win, pic) {
+  const owner = win.isDestroyed() ? undefined : win;
+  const opts = {
+    defaultPath: path.join(app.getPath('downloads'), pic.name),
+    filters: [{ name: 'PNG', extensions: ['png'] }],
+  };
+  const r = owner ? await dialog.showSaveDialog(owner, opts) : await dialog.showSaveDialog(opts);
+  if (r.canceled || !r.filePath) return;
+  try {
+    fs.writeFileSync(r.filePath, (await pic.image()).toPNG());
+  } catch (err) {
+    dialog.showErrorBox('DailyChanges', String(err.message || err));
+  }
 }
 
 function closeWin(kind) {
