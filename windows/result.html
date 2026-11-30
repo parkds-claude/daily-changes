@@ -274,6 +274,7 @@
         const ed = document.createElement('div');
         ed.className = 'eumdok';
         ed.textContent = src && ko ? src.eumdok : '';
+        if (!ed.textContent) ed.style.display = 'none'; // 영어 화면: 음독 없음
         div.append(lt, hm, ed, tr, gd);
         $('moving-cards').appendChild(div);
       });
