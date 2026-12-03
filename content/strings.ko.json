@@ -62,7 +62,14 @@
     "save_image": "그림 저장…",
     "copy_image": "그림 복사",
     "select_all": "전체 선택",
-    "close": "닫기"
+    "close": "닫기",
+    "lines_title": "여섯 효",
+    "lines_show_rest": "나머지 효 보기 · {n}",
+    "lines_hide_rest": "나머지 효 접기",
+    "lines_show_all": "여섯 효 보기",
+    "lines_hide_all": "여섯 효 접기",
+    "view_en": "영어로 보기",
+    "view_ko": "한국어로 보기"
   },
   "history": {
     "title": "히스토리",

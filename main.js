@@ -49,9 +49,9 @@ function autostartEnabled() {
 
 // ---------- 리딩 데이터 조립 ----------
 // 렌더러(result.html)가 바로 그릴 수 있는 완성형 객체를 만든다.
-function buildReadingPayload(values, question, ts) {
+// lang 을 주면 그 언어로 만든다 (결과 화면의 "영어로 보기"). 기본은 설정 언어.
+function buildReadingPayload(values, question, ts, lang = settings.lang) {
   const base = content.loadBase(ROOT);
-  const lang = settings.lang;
   const r = iching.castReading(values, base);
   const primary = content.loadHexagram(ROOT, lang, r.primary.num);
   const transformed = r.transformed ? content.loadHexagram(ROOT, lang, r.transformed.num) : null;
@@ -363,6 +363,14 @@ ipcMain.handle('get-reading', (e, ts) => {
   return payload;
 });
 
+// 결과 화면의 "영어로 보기 / 한국어로 보기": 지금 보는 괘를 다른 언어로 다시 만든다.
+// 설정 언어 · 기록은 바꾸지 않는다 (보기만 바꾼다).
+ipcMain.handle('get-reading-lang', (e, lang) => {
+  if (!lastReading || !lastReading.payload) return null;
+  const p = lastReading.payload;
+  return buildReadingPayload(p.values, p.question, p.ts, lang === 'en' ? 'en' : 'ko');
+});
+
 ipcMain.handle('get-strings', (e, lang) => content.loadStrings(ROOT, lang === 'en' ? 'en' : 'ko'));
 
 ipcMain.on('knock-accept', () => openThrow());
@@ -421,7 +429,8 @@ app.whenReady().then(() => {
     // 고정 리딩(수천수, 3효 변효 → 지괘 수택절)으로 결과 화면 확인
     try {
       lastReading = { reading: null, payload: null, ts: Date.now() };
-      const values = [7, 7, 9, 8, 7, 8];
+      // DC_TEST_VALUES=7,8,9,7,9,8 처럼 주면 그 괘로 본다 (아래 → 위)
+      const values = (process.env.DC_TEST_VALUES || '7,7,9,8,7,8').split(',').map(Number);
       const payload = buildReadingPayload(values, '결과 화면 테스트', lastReading.ts);
       const base = content.loadBase(ROOT);
       lastReading.reading = iching.castReading(values, base);

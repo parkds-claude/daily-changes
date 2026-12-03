@@ -62,7 +62,14 @@
     "save_image": "Save image…",
     "copy_image": "Copy image",
     "select_all": "Select all",
-    "close": "Close"
+    "close": "Close",
+    "lines_title": "The six lines",
+    "lines_show_rest": "Show the other lines · {n}",
+    "lines_hide_rest": "Hide the other lines",
+    "lines_show_all": "Show the six lines",
+    "lines_hide_all": "Hide the six lines",
+    "view_en": "View in English",
+    "view_ko": "View in Korean"
   },
   "history": {
     "title": "History",
