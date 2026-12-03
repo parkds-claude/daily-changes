@@ -22,7 +22,8 @@
 - ☀️ **오늘의 흐름** — 괘 전체의 의미
 - 💼🤝💰🌱 **네 가지 렌즈** — 일·과업 / 관계 / 재물 / 마음·컨디션
 - ⚠️ **오늘 경계할 것** / 🔍 **돌아볼 질문**
-- ✦ **변효** — 움직이는 효가 나오면 그 효의 풀이와 흐름이 향하는 괘(지괘)까지
+- ✦ **변효** — 움직이는 효가 나오면 그 효의 풀이와 흐름이 향하는 괘(지괘)까지. 나머지 효는 눌러서 펼쳐 볼 수 있어요
+- 🌐 **영어로 보기**: 결과 화면 맨 아래 단추로 같은 괘를 영어로 바꿔 볼 수 있어요
 
 ### 비니가 뽑지만, 속은 정통이에요
 
@@ -67,7 +68,8 @@ of the 64 hexagrams with a short take on the day ahead
 - ☀️ **Today's current** — what the hexagram means
 - 💼🤝💰🌱 **Four lenses** — work / relationships / money / body & mind
 - ⚠️ **Watch out for** / 🔍 **Worth asking yourself**
-- ✦ **Moving lines** — with the transformed hexagram when lines move
+- ✦ **Moving lines** — with the transformed hexagram when lines move. The other lines unfold on a click
+- 🌐 **View in Korean / English**: one button at the bottom of the result switches the same reading to the other language
 
 ### Vienni draws it — but the engine is authentic
 

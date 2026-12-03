@@ -155,12 +155,14 @@ async function pictureAt(win, params) {
     return { x: r.x, y: r.y, width: r.width, height: r.height, title: title ? title.textContent : '' };
   })()`).catch(() => null);
   if (!hit || win.isDestroyed()) return null;
-  const pad = 20, padY = 8; // 옆: 변효 표시(●)가 상자 밖으로 나온다. 위아래: 닫기 단추가 걸리지 않게 좁힌다
+  // 오른쪽: 변효 표시(●)가 상자 밖으로 18px 나온다. 왼쪽: 결과 머리의 이름 칸(간격 16px)이 걸리지 않게 좁힌다.
+  // 위아래: 닫기 단추가 걸리지 않게 좁힌다.
+  const padL = 10, padR = 20, padY = 8;
   const [winW, winH] = win.getContentSize();
-  const left = Math.max(0, Math.floor(hit.x - pad)), top = Math.max(0, Math.floor(hit.y - padY));
+  const left = Math.max(0, Math.floor(hit.x - padL)), top = Math.max(0, Math.floor(hit.y - padY));
   const rect = {
     x: left, y: top,
-    width: Math.min(winW, Math.ceil(hit.x + hit.width + pad)) - left,
+    width: Math.min(winW, Math.ceil(hit.x + hit.width + padR)) - left,
     height: Math.min(winH, Math.ceil(hit.y + hit.height + padY)) - top,
   };
   if (rect.width <= 0 || rect.height <= 0) return null;
@@ -208,7 +210,11 @@ function openThrow() {
 function openResult() {
   if (!lastReading) return;
   closeWin('throw');
-  openWindow('result', 'result.html', 500, 720, { win: { resizable: false } });
+  // 결과 창이 이미 열려 있으면(예: 기록에서 다른 괘를 누름) 새 괘로 다시 그린다.
+  // 그대로 두면 화면은 옛 괘인데 lastReading 은 새 괘라서 "영어로 보기"가 다른 괘를 그린다.
+  const open = wins.result && !wins.result.isDestroyed();
+  const win = openWindow('result', 'result.html', 500, 720, { win: { resizable: false } });
+  if (open) win.webContents.reload();
 }
 
 function openHistory() {
@@ -426,7 +432,7 @@ app.whenReady().then(() => {
   if (t === 'history') { openHistory(); setTimeout(() => shot('history'), delay); }
   if (t === 'throw') { openThrow(); setTimeout(() => shot('throw'), delay); }
   if (t === 'result') {
-    // 고정 리딩(수천수, 3효 변효 → 지괘 수택절)으로 결과 화면 확인
+    // 고정 리딩(기본: 수천수, 3효 변효 → 지괘 수택절)으로 결과 화면 확인
     try {
       lastReading = { reading: null, payload: null, ts: Date.now() };
       // DC_TEST_VALUES=7,8,9,7,9,8 처럼 주면 그 괘로 본다 (아래 → 위)
