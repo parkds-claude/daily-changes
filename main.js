@@ -224,9 +224,18 @@ function frameOfSize(wc, width, height, timeoutMs) {
     const timer = setTimeout(() => { done(); reject(new Error('카드 장면 시간 초과')); }, timeoutMs);
     const again = setInterval(() => { if (!wc.isDestroyed()) wc.invalidate(); }, 100);
     function done() { clearTimeout(timer); clearInterval(again); if (!wc.isDestroyed()) wc.removeListener('paint', onPaint); }
+    if (wc.isDestroyed()) { done(); reject(new Error('카드 창이 닫힘')); return; }
     wc.on('paint', onPaint);
     wc.invalidate();
   });
+}
+
+// 카드 전체(열기 · 그리기 · 받기)에 거는 시간 제한. 넘으면 비니 그림으로 대신한다.
+const CARD_TOTAL_TIMEOUT_MS = 6000;
+function withTimeout(promise, ms, what) {
+  let timer;
+  const limit = new Promise((_r, reject) => { timer = setTimeout(() => reject(new Error(`${what} 시간 초과`)), ms); });
+  return Promise.race([promise, limit]).finally(() => clearTimeout(timer));
 }
 
 async function renderShareCard(payload) {
@@ -238,18 +247,23 @@ async function renderShareCard(payload) {
     },
   });
   try {
-    win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-    win.webContents.on('will-navigate', (e) => e.preventDefault());
-    await win.loadFile(path.join('windows', 'share-card.html'), { query: { theme: process.env.DC_THEME || 'chrome' } });
-    const card = { payload: { ...payload, question: '' }, link: INSTALL_URL }; // 질문은 카드에 넘기지 않는다
-    const height = await win.webContents.executeJavaScript(`renderCard(${JSON.stringify(card)})`);
-    const h = Math.min(Math.max(Number(height) || 0, 200), CARD_MAX_HEIGHT);
-    win.setContentSize(CARD_WIDTH, h);
-    // 숨은 창은 capturePage 가 실패할 때가 있다(UnknownVizError, 2026-12-11). 장면(paint)을 받는다.
-    return await frameOfSize(win.webContents, CARD_WIDTH * 2, h * 2, CARD_PAINT_TIMEOUT_MS);
+    return await withTimeout(drawCard(win, payload), CARD_TOTAL_TIMEOUT_MS, '공유 카드');
   } finally {
-    if (!win.isDestroyed()) win.destroy();
+    if (!win.isDestroyed()) win.destroy(); // 시간 초과여도 숨은 창을 남기지 않는다
   }
+}
+
+async function drawCard(win, payload) {
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  await win.loadFile(path.join('windows', 'share-card.html'), { query: { theme: process.env.DC_THEME || 'chrome' } });
+  const card = { payload: { ...payload, question: '' }, link: INSTALL_URL }; // 질문은 카드에 넘기지 않는다
+  const height = await win.webContents.executeJavaScript(`renderCard(${JSON.stringify(card)})`);
+  const h = Math.min(Math.max(Number(height) || 0, 200), CARD_MAX_HEIGHT);
+  if (height > CARD_MAX_HEIGHT) console.warn(`공유 카드가 길어 아래를 자름: ${height}px`);
+  win.setContentSize(CARD_WIDTH, h);
+  // 숨은 창은 capturePage 가 실패할 때가 있다(UnknownVizError, 2026-12-11). 장면(paint)을 받는다.
+  return await frameOfSize(win.webContents, CARD_WIDTH * 2, h * 2, CARD_PAINT_TIMEOUT_MS);
 }
 
 // 보낼 그림 파일: 공유마다 새 하위 폴더에 둔다. 카드를 못 그리면 비니 그림 사본으로 대신한다.
