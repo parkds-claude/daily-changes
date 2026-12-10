@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<link rel="stylesheet" href="shared.css">
+<!-- 공유 카드 (설계 D17): 숨은 창에서 그려 PNG 로 찍는다. 화면에 띄우지 않는다. -->
+<style>
+  html, body { background: #10121A; }
+  body { overflow: visible; }
+  .sc { width: 540px; padding: 30px 30px 26px; background: var(--bg); }
+  .top {
+    display: flex; justify-content: space-between;
+    font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .head { display: flex; gap: 16px; align-items: center; margin: 18px 0 20px; }
+  .tile {
+    width: 136px; height: 136px; flex-shrink: 0;
+    border-radius: 24px; background: #FFFFFF; object-fit: cover;
+    border: 1px solid var(--line); display: block;
+  }
+  .glyph { width: 136px; flex-shrink: 0; font-size: 100px; line-height: 1; text-align: center; color: var(--accent); }
+  .names { flex: 1; min-width: 0; }
+  .names .no { font-size: 11px; font-weight: 700; color: var(--ink-soft); letter-spacing: .16em; text-transform: uppercase; }
+  .names h1 { font-size: 30px; letter-spacing: -1px; line-height: 1.15; margin: 6px 0 7px; word-break: keep-all; }
+  .names .hanja {
+    font-family: "Songti SC", "AppleMyungjo", "Noto Serif CJK KR", serif;
+    font-size: 16px; font-weight: 700; letter-spacing: .08em;
+  }
+  .names .alt { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.35; margin-top: 4px; }
+  .minihex { width: 76px; flex-shrink: 0; margin-right: 18px; }
+  .minihex .hexlines { gap: 11px; }
+  .minihex .hexline { height: 13px; gap: 12px; }
+  .minihex .hexline .seg { border-radius: 5px; }
+  .minihex .hexline.moving .seg { box-shadow: 0 0 0 2px var(--moving), 0 0 12px color-mix(in srgb, var(--moving) 35%, transparent); }
+  .minihex .hexline.moving::after { animation: none; width: 7px; height: 7px; margin-top: -3.5px; right: -16px; }
+  .tagline {
+    border-left: 3px solid var(--accent);
+    padding: 3px 0 3px 13px;
+    font-size: 16px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  section { margin-bottom: 16px; }
+  .origin {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-s);
+    padding: 14px 16px 13px; text-align: center;
+  }
+  .hanmun {
+    font-family: "Songti SC", "AppleMyungjo", "Noto Serif CJK KR", serif;
+    font-size: 21px; font-weight: 700; line-height: 1.5; letter-spacing: .1em;
+    margin-top: 8px; word-break: keep-all;
+  }
+  .hanmun.long { font-size: 16px; letter-spacing: .05em; }
+  .eumdok { font-size: 12px; color: var(--ink-soft); margin-top: 3px; word-break: keep-all; }
+  .trans { font-size: 13px; line-height: 1.7; margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); }
+  .prose { font-size: 13.5px; line-height: 1.8; }
+  .line {
+    background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--moving);
+    border-radius: var(--radius-s); padding: 11px 14px; margin-bottom: 8px;
+  }
+  .line .lt { font-size: 11.5px; font-weight: 800; color: var(--ink-soft); margin-bottom: 3px; }
+  .line .hanmun { font-size: 16px; margin: 0 0 4px; letter-spacing: .08em; }
+  .line .tr { font-size: 13px; font-weight: 700; line-height: 1.6; }
+  .to { display: flex; align-items: center; gap: 12px; background: var(--accent-soft); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 11px 14px; }
+  .to .g { font-size: 30px; line-height: 1; color: var(--accent); }
+  .to .n { font-weight: 800; font-size: 13.5px; }
+  .to .t { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+  /* 한국어는 낱말 중간에서 줄을 바꾸지 않는다 ("사 / 라져요" 방지) */
+  html[lang="ko"] .tagline, html[lang="ko"] .trans, html[lang="ko"] .prose, html[lang="ko"] .line .tr, html[lang="ko"] .to .t { word-break: keep-all; }
+  .foot { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; line-height: 1.7; color: var(--ink-soft); }
+  .foot b { color: var(--ink); font-weight: 700; }
+  .foot .url { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="sc" id="sc"></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = q.get('theme') || 'chrome';
+  const YANG = new Set([7, 9]);
+  const MOVING = new Set([6, 9]);
+  const el = (tag, cls, text) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const sec = (title, ...kids) => {
+    const s = el('section');
+    s.append(el('h2', 'sec-title', title), ...kids);
+    return s;
+  };
+
+  // 메인이 부른다: card = { payload, link } → 다 그린 뒤 카드 높이(px)를 돌려준다
+  window.renderCard = async ({ payload: p, link }) => {
+    const s = p.strings, r = s.result, h = p.primary, ko = p.lang === 'ko';
+    document.documentElement.lang = p.lang;
+    const root = document.getElementById('sc');
+    root.replaceChildren();
+
+    // 날짜 · 앱 이름
+    const date = new Date(p.ts).toLocaleDateString(ko ? 'ko-KR' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const top = el('div', 'top');
+    top.append(el('span', null, date), el('span', null, s.app_name));
+
+    // 머리: 비니 그림 | 괘 이름 | 괘 그림
+    const head = el('div', 'head');
+    let tile;
+    if (p.mascotImage) {
+      tile = el('img', 'tile');
+      tile.src = p.mascotImage;
+      tile.alt = '';
+    } else {
+      tile = el('div', 'glyph', h.unicode);
+    }
+    const names = el('div', 'names');
+    const hanja = el('div', 'hanja', h.name_hanja);
+    hanja.lang = 'zh-Hant';
+    names.append(
+      el('div', 'no', r.hex_no.replace('{n}', h.num)),
+      el('h1', null, ko ? h.name_ko : h.name_en),
+      hanja,
+      el('div', 'alt', ko ? h.name_en : h.name_ko),
+    );
+    const mini = el('div', 'minihex');
+    const lines = el('div', 'hexlines');
+    p.values.forEach((v) => {
+      const yin = !YANG.has(v);
+      const row = el('div', 'hexline' + (yin ? ' yin' : '') + (MOVING.has(v) ? ' moving' : ''));
+      row.append(el('div', 'seg'));
+      if (yin) row.append(el('div', 'seg'));
+      lines.append(row);
+    });
+    mini.append(lines);
+    head.append(tile, names, mini);
+
+    // 괘사 원문
+    const origin = el('section', 'origin');
+    const hm = el('div', 'hanmun' + (h.gwasa.hanmun.length > 16 ? ' long' : ''), h.gwasa.hanmun);
+    hm.lang = 'zh-Hant';
+    origin.append(el('div', 'overline', r.gwasa_title), hm);
+    if (ko && h.gwasa.eumdok) origin.append(el('div', 'eumdok', h.gwasa.eumdok));
+    origin.append(el('div', 'trans', h.gwasa_translation));
+
+    root.append(top, head, el('div', 'tagline', h.tagline), origin, sec(r.core_title, el('p', 'prose', h.core)));
+
+    // 변효: 효사 한문 + 번역
+    if (p.moving.length) {
+      root.append(sec(r.moving_title, ...p.moving.map((i) => {
+        const card = el('div', 'line');
+        const src = h.lines_hanmun && h.lines_hanmun[i];
+        const lm = el('div', 'hanmun', src ? src.hanmun : '');
+        lm.lang = 'zh-Hant';
+        card.append(
+          el('div', 'lt', r.moving_line_label.replace('{name}', s.throw.line_names[i])),
+          lm,
+          el('div', 'tr', h.lines[i].translation),
+        );
+        return card;
+      })));
+    }
+
+    // 지괘
+    if (p.transformed) {
+      const t = p.transformed;
+      const box = el('div', 'to');
+      const txt = el('div');
+      txt.append(
+        el('div', 'n', ko ? `${t.name_ko} ${t.name_hanja}` : `${t.name_en} · ${t.name_hanja}`),
+        el('div', 't', t.tagline),
+      );
+      box.append(el('div', 'g', t.unicode), txt);
+      root.append(sec(r.transformed_title, box));
+    }
+
+    // 앱 이름 · 설치 안내 주소 (그림 속 주소는 누를 수 없어 https:// 를 뺀다)
+    const foot = el('div', 'foot');
+    const brand = el('div');
+    brand.append(el('b', null, s.app_name), document.createTextNode(` · ${s.tagline}`));
+    foot.append(brand);
+    if (link) {
+      const [before, after] = r.share_install.split('{url}');
+      const ln = el('div');
+      ln.append(document.createTextNode(before), el('span', 'url', link.replace(/^https?:\/\//, '')), document.createTextNode(after || ''));
+      foot.append(ln);
+    }
+    root.append(foot);
+
+    // 그림 · 글꼴이 다 준비된 뒤 높이를 잰다
+    if (tile.tagName === 'IMG') await tile.decode().catch(() => {});
+    await document.fonts.ready;
+    return Math.ceil(root.getBoundingClientRect().height);
+  };
+</script>
+</body>
+</html>

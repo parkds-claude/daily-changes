@@ -188,8 +188,8 @@ async function savePicture(win, pic) {
   }
 }
 
-// ---------- 공유하기 (결과 화면 맨 아래 단추, 설계 D16) ----------
-// 메뉴: 보내기 ▸ (macOS 공유 메뉴: 메시지 · 메일 · AirDrop · 메모 …) / 글 복사 (카카오톡 등에 붙여 넣기)
+// ---------- 공유하기 (결과 화면 맨 아래 단추, 설계 D16 · D17) ----------
+// 메뉴: 보내기 ▸ (macOS 공유 메뉴: 공유 카드 그림 + 짧은 글) / 글 복사 (긴 글, 카카오톡 등에 붙여 넣기)
 // 앱은 네트워크에 직접 보내지 않는다. 보내는 일은 사용자가 고른 앱이 한다 (D3 유지).
 const shareDir = () => path.join(app.getPath('temp'), 'DailyChanges-share');
 const INSTALL_URL = require('./package.json').homepage; // 공유 글 끝의 설치 안내 주소 (정본: package.json)
@@ -207,20 +207,76 @@ function pruneShareDir() {
   }
 }
 
-// 비니 그림을 공유마다 새 하위 폴더에 알아보기 쉬운 이름으로 복사한다.
-function shareImage(payload) {
-  if (!payload.mascotImage) return [];
-  const src = path.join(ROOT, 'assets', 'mascot', path.basename(payload.mascotImage));
+// 공유 카드(D17): 숨은 창에 windows/share-card.html 을 열어 그리고 찍는다. 폭 540pt × 2배 = 1080px.
+const CARD_WIDTH = 540;
+const CARD_MAX_HEIGHT = 6000;
+
+const CARD_PAINT_TIMEOUT_MS = 3000;
+
+// 숨은 창(offscreen)의 장면(paint)을 받는다. 창 크기를 바꾸면 한두 장면 뒤에야 새 크기가 나오므로
+// 원하는 크기(px)의 장면이 올 때까지 다시 그리기를 시킨다.
+function frameOfSize(wc, width, height, timeoutMs) {
+  return new Promise((resolve, reject) => {
+    const onPaint = (_e, _dirty, image) => {
+      const s = image.getSize();
+      if (!image.isEmpty() && s.width === width && s.height === height) { done(); resolve(image); }
+    };
+    const timer = setTimeout(() => { done(); reject(new Error('카드 장면 시간 초과')); }, timeoutMs);
+    const again = setInterval(() => { if (!wc.isDestroyed()) wc.invalidate(); }, 100);
+    function done() { clearTimeout(timer); clearInterval(again); if (!wc.isDestroyed()) wc.removeListener('paint', onPaint); }
+    wc.on('paint', onPaint);
+    wc.invalidate();
+  });
+}
+
+async function renderShareCard(payload) {
+  const win = new BrowserWindow({
+    width: CARD_WIDTH, height: 1000, show: false, frame: false,
+    webPreferences: {
+      offscreen: { deviceScaleFactor: 2 },
+      contextIsolation: true, nodeIntegration: false, sandbox: true,
+    },
+  });
+  try {
+    win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+    win.webContents.on('will-navigate', (e) => e.preventDefault());
+    await win.loadFile(path.join('windows', 'share-card.html'), { query: { theme: process.env.DC_THEME || 'chrome' } });
+    const card = { payload: { ...payload, question: '' }, link: INSTALL_URL }; // 질문은 카드에 넘기지 않는다
+    const height = await win.webContents.executeJavaScript(`renderCard(${JSON.stringify(card)})`);
+    const h = Math.min(Math.max(Number(height) || 0, 200), CARD_MAX_HEIGHT);
+    win.setContentSize(CARD_WIDTH, h);
+    // 숨은 창은 capturePage 가 실패할 때가 있다(UnknownVizError, 2026-12-11). 장면(paint)을 받는다.
+    return await frameOfSize(win.webContents, CARD_WIDTH * 2, h * 2, CARD_PAINT_TIMEOUT_MS);
+  } finally {
+    if (!win.isDestroyed()) win.destroy();
+  }
+}
+
+// 보낼 그림 파일: 공유마다 새 하위 폴더에 둔다. 카드를 못 그리면 비니 그림 사본으로 대신한다.
+async function shareFiles(payload) {
+  const name = `DailyChanges-${String(payload.primary.num).padStart(2, '0')}.png`;
+  let dest;
   try {
     fs.mkdirSync(shareDir(), { recursive: true });
     pruneShareDir();
-    const dir = fs.mkdtempSync(path.join(shareDir(), 's-'));
-    const dest = path.join(dir, `DailyChanges-${String(payload.primary.num).padStart(2, '0')}.png`);
-    fs.copyFileSync(src, dest);
+    dest = path.join(fs.mkdtempSync(path.join(shareDir(), 's-')), name);
+  } catch (err) {
+    console.error('공유 폴더 준비 실패:', err.message);
+    return []; // 그림 없이 글만 보낸다
+  }
+  try {
+    fs.writeFileSync(dest, (await renderShareCard(payload)).toPNG());
     return [dest];
   } catch (err) {
-    console.error('공유 그림 준비 실패:', err.message);
-    return []; // 그림 없이 글만 보낸다
+    console.error('공유 카드 실패, 비니 그림으로 대신:', err.message);
+  }
+  if (!payload.mascotImage) return [];
+  try {
+    fs.copyFileSync(path.join(ROOT, 'assets', 'mascot', path.basename(payload.mascotImage)), dest);
+    return [dest];
+  } catch (err) {
+    console.error('비니 그림 사본 실패:', err.message);
+    return [];
   }
 }
 
@@ -246,15 +302,16 @@ function lowerWhileSharing(win) {
   win.setAlwaysOnTop(false);
 }
 
-function popupShareMenu(win, payload, pos) {
+async function popupShareMenu(win, payload, pos) {
   const ui = payload.strings.result; // 메뉴 글은 화면에 보이는 언어로 ("공유하기" 단추와 같게)
-  const text = share.buildShareText(payload, { link: INSTALL_URL });
+  const files = await shareFiles(payload);
+  if (win.isDestroyed()) return;
   const menu = Menu.buildFromTemplate([
     {
       role: 'shareMenu', label: ui.share_send,
-      sharingItem: { texts: [text], filePaths: shareImage(payload) },
+      sharingItem: { texts: [share.buildShareCaption(payload, { link: INSTALL_URL })], filePaths: files },
     },
-    { label: ui.share_copy, click: () => clipboard.writeText(text) },
+    { label: ui.share_copy, click: () => clipboard.writeText(share.buildShareText(payload, { link: INSTALL_URL })) },
   ]);
   lowerWhileSharing(win);
   menu.popup({
@@ -473,7 +530,7 @@ ipcMain.handle('get-reading-lang', (e, lang) => {
 });
 
 // 결과 화면의 "공유하기": 지금 보이는 언어의 괘를 글로 만들어 공유 메뉴를 띄운다.
-ipcMain.handle('share-reading', (e, opts) => {
+ipcMain.handle('share-reading', async (e, opts) => {
   const win = BrowserWindow.fromWebContents(e.sender);
   if (!win || win !== wins.result) return false; // 결과 창에서만 부를 수 있다
   if (!lastReading || !lastReading.payload) {
@@ -486,7 +543,7 @@ ipcMain.handle('share-reading', (e, opts) => {
   const [w, h] = win.getContentSize();
   const clamp = (v, max) => (Number.isFinite(v) ? Math.min(Math.max(Math.round(v), 0), max) : undefined);
   const payload = buildReadingPayload(p.values, p.question, p.ts, lang);
-  popupShareMenu(win, payload, { x: clamp(opts && opts.x, w), y: clamp(opts && opts.y, h) });
+  await popupShareMenu(win, payload, { x: clamp(opts && opts.x, w), y: clamp(opts && opts.y, h) });
   return true;
 });
 

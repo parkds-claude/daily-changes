@@ -322,6 +322,17 @@ test('buildShareText: 설치 안내 링크는 글 맨 끝 한 줄, 주지 않으
   eq(en[en.length - 1], `Try it free on your Mac: ${url}`);
 });
 
+test('buildShareCaption: 이름 · 요약 · 설치 안내 3줄만 (해설 · 질문 없음)', () => {
+  const p = payloadFor([7, 8, 9, 7, 9, 8], 'ko', '비밀 질문');
+  const url = require('../package.json').homepage;
+  const lines = share.buildShareCaption(p, { link: url }).split('\n');
+  eq(lines.length, 3);
+  ok(lines[0].startsWith('䷰ 49번째 괘'), lines[0]);
+  eq(lines[1], p.primary.tagline);
+  eq(lines[2], `맥에서 무료로 써 보기: ${url}`);
+  eq(share.buildShareCaption(p).split('\n').length, 2, '링크 없이 부르면 2줄');
+});
+
 test('buildShareText: payload 가 없으면 throw', () => {
   let threw = false;
   try { share.buildShareText(null); } catch (_) { threw = true; }
