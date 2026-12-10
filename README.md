@@ -24,6 +24,7 @@
 - ⚠️ **오늘 경계할 것** / 🔍 **돌아볼 질문**
 - ✦ **변효** — 움직이는 효가 나오면 그 효의 풀이와 흐름이 향하는 괘(지괘)까지. 나머지 효는 눌러서 펼쳐 볼 수 있어요
 - 🌐 **영어로 보기**: 결과 화면 맨 아래 단추로 같은 괘를 영어로 바꿔 볼 수 있어요
+- 📤 **공유하기**: 뽑은 괘(이름 · 괘사 · 오늘의 흐름 · 변효)를 비니 그림과 함께 메시지 · 메일 · AirDrop 으로 보내거나, 글을 복사해 카카오톡에 붙여 넣을 수 있어요. 던질 때의 질문은 보내지 않아요
 
 ### 비니가 뽑지만, 속은 정통이에요
 
@@ -51,6 +52,7 @@ npm start
 ### 프라이버시
 
 - **완전 오프라인** — 네트워크 요청이 한 건도 없어요 (API 키·계정·텔레메트리 없음)
+- 공유하기는 macOS 공유 메뉴를 열 뿐이에요. 보내는 일은 직접 고른 앱(메시지 · 메일 등)이 해요
 - 뽑은 기록은 `~/Library/Application Support/DailyChanges/` 에만 저장돼요
 
 ---
@@ -70,6 +72,7 @@ of the 64 hexagrams with a short take on the day ahead
 - ⚠️ **Watch out for** / 🔍 **Worth asking yourself**
 - ✦ **Moving lines** — with the transformed hexagram when lines move. The other lines unfold on a click
 - 🌐 **View in Korean / English**: one button at the bottom of the result switches the same reading to the other language
+- 📤 **Share**: send the reading (name, judgment, today's current, moving lines) with Vienni's picture through Messages, Mail or AirDrop, or copy the text to paste anywhere. Your question is never included
 
 ### Vienni draws it — but the engine is authentic
 
@@ -95,6 +98,7 @@ npm start
 ### Privacy
 
 - **Fully offline** — zero network requests, no API keys, no accounts, no telemetry
+- Share only opens the macOS share menu. The app you pick (Messages, Mail …) does the sending
 - Readings are stored only in `~/Library/Application Support/DailyChanges/`
 
 ---

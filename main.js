@@ -11,6 +11,7 @@ const content = require('./lib/content');
 const store = require('./lib/store');
 const schedule = require('./lib/schedule');
 const autostart = require('./lib/autostart');
+const share = require('./lib/share');
 
 const ROOT = __dirname;
 
@@ -187,6 +188,48 @@ async function savePicture(win, pic) {
   }
 }
 
+// ---------- 공유하기 (결과 화면 맨 아래 단추, 설계 D16) ----------
+// 메뉴: 보내기 ▸ (macOS 공유 메뉴: 메시지 · 메일 · AirDrop · 메모 …) / 글 복사 (카카오톡 등에 붙여 넣기)
+// 앱은 네트워크에 직접 보내지 않는다. 보내는 일은 사용자가 고른 앱이 한다 (D3 유지).
+const shareDir = () => path.join(app.getPath('temp'), 'DailyChanges-share');
+
+// 비니 그림을 임시 폴더에 알아보기 쉬운 이름으로 복사한다. 지난번 사본은 지운다.
+function shareImage(payload) {
+  if (!payload.mascotImage) return [];
+  const src = path.join(ROOT, 'assets', 'mascot', path.basename(payload.mascotImage));
+  try {
+    fs.rmSync(shareDir(), { recursive: true, force: true });
+    fs.mkdirSync(shareDir(), { recursive: true });
+    const dest = path.join(shareDir(), `DailyChanges-${String(payload.primary.num).padStart(2, '0')}.png`);
+    fs.copyFileSync(src, dest);
+    return [dest];
+  } catch (err) {
+    console.error('공유 그림 준비 실패:', err.message);
+    return []; // 그림 없이 글만 보낸다
+  }
+}
+
+// 공유 창(메시지 · 메일)이 떠 있는 결과 창 뒤에 숨지 않도록, 공유하는 동안 맨 위 고정을 푼다.
+// 사용자가 결과 창을 다시 누르면(focus) 맨 위 고정으로 돌아간다.
+function lowerWhileSharing(win) {
+  win.setAlwaysOnTop(false);
+  win.once('focus', () => { if (!win.isDestroyed()) win.setAlwaysOnTop(true, 'floating'); });
+}
+
+function popupShareMenu(win, payload, pos) {
+  const ui = content.loadStrings(ROOT, settings.lang).result;
+  const text = share.buildShareText(payload);
+  const menu = Menu.buildFromTemplate([
+    {
+      role: 'shareMenu', label: ui.share_send,
+      sharingItem: { texts: [text], filePaths: shareImage(payload) },
+    },
+    { label: ui.share_copy, click: () => clipboard.writeText(text) },
+  ]);
+  lowerWhileSharing(win);
+  menu.popup({ window: win, x: pos.x, y: pos.y });
+}
+
 function closeWin(kind) {
   if (wins[kind]) wins[kind].close();
 }
@@ -247,6 +290,23 @@ function trayIcon() {
   return nativeImage.createEmpty();
 }
 
+// 트레이 메뉴 아이콘 = SF Symbols (macOS 가 그리는 흑백 선 아이콘, 2026-12-11 이모지 대체)
+// 파일을 저장소에 넣지 않는다. 이름이 없는 기호면 아이콘 없이 보인다.
+const MENU_SYMBOLS = {
+  throw_now: 'sparkles',
+  last_reading: 'doc.text',
+  history: 'clock.arrow.circlepath',
+  language: 'globe',
+  knock_time: 'bell',
+  autostart: 'power',
+  quit: 'xmark.rectangle',
+};
+function menuIcon(key) {
+  if (process.platform !== 'darwin' || !nativeImage.createMenuSymbol) return undefined;
+  const img = nativeImage.createMenuSymbol(MENU_SYMBOLS[key]);
+  return img.isEmpty() ? undefined : img;
+}
+
 function buildTray() {
   tray = new Tray(trayIcon());
   refreshTray();
@@ -264,19 +324,19 @@ function refreshTray() {
   tray.setToolTip(`${s.app_name} — ${s.tagline}`);
 
   const menu = Menu.buildFromTemplate([
-    { label: s.tray.throw_now, click: () => openThrow() },
-    { label: s.tray.last_reading, enabled: !!lastReading, click: () => openResult() },
-    { label: s.tray.history, click: () => openHistory() },
+    { label: s.tray.throw_now, icon: menuIcon('throw_now'), click: () => openThrow() },
+    { label: s.tray.last_reading, icon: menuIcon('last_reading'), enabled: !!lastReading, click: () => openResult() },
+    { label: s.tray.history, icon: menuIcon('history'), click: () => openHistory() },
     { type: 'separator' },
     {
-      label: s.tray.language,
+      label: s.tray.language, icon: menuIcon('language'),
       submenu: [
         { label: '한국어', type: 'radio', checked: settings.lang === 'ko', click: () => setLang('ko') },
         { label: 'English', type: 'radio', checked: settings.lang === 'en', click: () => setLang('en') },
       ],
     },
     {
-      label: s.tray.knock_time,
+      label: s.tray.knock_time, icon: menuIcon('knock_time'),
       submenu: [
         ...s.onboarding.knock_choices.map((h) => ({
           label: s.tray.knock_at.replace('{hour}', h),
@@ -291,12 +351,12 @@ function refreshTray() {
       ],
     },
     {
-      label: s.tray.autostart, type: 'checkbox',
+      label: s.tray.autostart, icon: menuIcon('autostart'), type: 'checkbox',
       checked: autostartEnabled(),
       click: (item) => setAutostart(item.checked),
     },
     { type: 'separator' },
-    { label: s.tray.quit, click: () => app.quit() },
+    { label: s.tray.quit, icon: menuIcon('quit'), click: () => app.quit() },
   ]);
   tray.setContextMenu(menu);
 }
@@ -375,6 +435,18 @@ ipcMain.handle('get-reading-lang', (e, lang) => {
   if (!lastReading || !lastReading.payload) return null;
   const p = lastReading.payload;
   return buildReadingPayload(p.values, p.question, p.ts, lang === 'en' ? 'en' : 'ko');
+});
+
+// 결과 화면의 "공유하기": 지금 보이는 언어의 괘를 글로 만들어 공유 메뉴를 띄운다.
+ipcMain.handle('share-reading', (e, opts) => {
+  const win = BrowserWindow.fromWebContents(e.sender);
+  if (!win || !lastReading || !lastReading.payload) return false;
+  const p = lastReading.payload;
+  const lang = opts && opts.lang === 'en' ? 'en' : 'ko';
+  const num = (v) => (Number.isFinite(v) ? Math.round(v) : undefined);
+  const payload = buildReadingPayload(p.values, p.question, p.ts, lang);
+  popupShareMenu(win, payload, { x: num(opts && opts.x), y: num(opts && opts.y) });
+  return true;
 });
 
 ipcMain.handle('get-strings', (e, lang) => content.loadStrings(ROOT, lang === 'en' ? 'en' : 'ko'));
@@ -510,6 +582,11 @@ app.whenReady().then(() => {
       app.quit();
     })();
   }
+});
+
+// 공유하려고 복사해 둔 그림은 앱을 끌 때 지운다
+app.on('will-quit', () => {
+  try { fs.rmSync(shareDir(), { recursive: true, force: true }); } catch (_) { /* 없으면 그만 */ }
 });
 
 app.on('window-all-closed', () => { /* 트레이 상주 — 종료하지 않음 */ });

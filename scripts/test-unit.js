@@ -262,5 +262,60 @@ test('loadHexagram: base+lang 병합 (콘텐츠 파일 존재 시)', () => {
   ok(h.gwasa.hanmun.startsWith('需'), 'base 병합 유지');
 });
 
+// ---------- share ----------
+const share = require('../lib/share');
+
+console.log('lib/share.js');
+
+// main.js buildReadingPayload() 와 같은 모양을 만든다 (Electron 없이)
+function payloadFor(values, lang, question) {
+  const r = iching.castReading(values, content.loadBase(root));
+  const t = r.transformed ? content.loadHexagram(root, lang, r.transformed.num) : null;
+  return {
+    lang, question, values, moving: r.moving,
+    primary: content.loadHexagram(root, lang, r.primary.num),
+    transformed: t && { num: t.num, name_ko: t.name_ko, name_hanja: t.name_hanja, name_en: t.name_en, unicode: t.unicode, tagline: t.tagline },
+    strings: content.loadStrings(root, lang),
+  };
+}
+
+test('buildShareText: 49괘 3·5효 변효 (ko) — 이름 · 괘사 · 음독 · 변효 · 지괘, 질문은 뺀다', () => {
+  const p = payloadFor([7, 8, 9, 7, 9, 8], 'ko', '비밀 질문');
+  const text = share.buildShareText(p);
+  ok(text.startsWith('䷰ 49번째 괘 · 택화혁 澤火革'), '첫 줄: ' + text.split('\n')[0]);
+  ok(text.includes(p.primary.gwasa.hanmun) && text.includes(`(${p.primary.gwasa.eumdok})`), '괘사 + 음독');
+  ok(text.includes('[삼효 · 변효]') && text.includes('[오효 · 변효]'), '변효 2개');
+  ok(text.includes('[흐름이 향하는 곳]'), '지괘');
+  ok(!text.includes('비밀 질문'), '질문이 들어가면 안 된다');
+});
+
+test('buildShareText: 영어는 음독이 없고 영문 이름을 쓴다', () => {
+  const p = payloadFor([7, 8, 9, 7, 9, 8], 'en', '');
+  const text = share.buildShareText(p);
+  ok(text.startsWith('䷰ Hexagram 49 · Revolution · 澤火革'), '첫 줄: ' + text.split('\n')[0]);
+  ok(!text.includes(p.primary.gwasa.eumdok || '@@'), '음독 없음');
+  ok(text.includes('[Line 3 · moving]') && text.includes('[Line 5 · moving]'), '변효 2개');
+});
+
+test('buildShareText: 64괘 × ko/en, 변효 없음 · 모두 변효 — 빈 값(undefined/null) 없음', () => {
+  for (const lang of ['ko', 'en']) {
+    for (const h of content.loadBase(root)) {
+      const still = h.lines.map((b) => (b ? 7 : 8));
+      const all = h.lines.map((b) => (b ? 9 : 6));
+      for (const values of [still, all]) {
+        const text = share.buildShareText(payloadFor(values, lang, ''));
+        ok(!/undefined|null|\[object/.test(text), `${lang} ${h.num}괘: 빈 값`);
+        ok(text.includes(h.gwasa.hanmun), `${lang} ${h.num}괘: 괘사`);
+      }
+    }
+  }
+});
+
+test('buildShareText: payload 가 없으면 throw', () => {
+  let threw = false;
+  try { share.buildShareText(null); } catch (_) { threw = true; }
+  ok(threw);
+});
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -11,14 +11,14 @@
     "Body & mind"
   ],
   "tray": {
-    "throw_now": "🪙 Cast now",
-    "last_reading": "🔮 Last reading",
-    "history": "📜 History",
+    "throw_now": "Cast now",
+    "last_reading": "Last reading",
+    "history": "History",
     "language": "Language",
     "knock_time": "Morning knock",
     "knock_off": "Turn off knock",
     "knock_at": "Daily at {hour}:00",
-    "autostart": "🚀 Start at login",
+    "autostart": "Start at login",
     "quit": "Quit"
   },
   "knock": {
@@ -69,7 +69,10 @@
     "lines_show_all": "Show the six lines",
     "lines_hide_all": "Hide the six lines",
     "view_en": "View in English",
-    "view_ko": "View in Korean"
+    "view_ko": "View in Korean",
+    "share": "Share",
+    "share_send": "Send to",
+    "share_copy": "Copy text"
   },
   "history": {
     "title": "History",

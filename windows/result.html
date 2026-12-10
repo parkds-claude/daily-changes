@@ -208,6 +208,7 @@
     <div class="footer">
       <button class="btn" id="again"></button>
       <button class="btn ghost" id="lang-view"></button>
+      <button class="btn ghost" id="share"></button>
     </div>
   </div>
 </div>
@@ -358,6 +359,7 @@
     }
 
     $('again').textContent = s.result.throw_again;
+    $('share').textContent = s.result.share;
     // 단추 이름은 설정 언어로 쓴다 (영어 화면에서도 돌아갈 단추를 읽을 수 있게)
     $('lang-view').textContent = ko ? ui.result.view_en : ui.result.view_ko;
     $('content').style.display = '';
@@ -382,6 +384,15 @@
       $('content').scrollTo({ top: 0 });
     } catch (err) {
       console.error('언어 바꾸기 실패:', err); // 자료를 못 읽으면 지금 화면을 그대로 둔다
+    }
+  });
+  // 공유하기: 지금 보이는 언어의 괘를 글 + 비니 그림으로 보낸다 (메뉴는 메인이 단추 위에 띄운다)
+  $('share').addEventListener('click', async () => {
+    const r = $('share').getBoundingClientRect();
+    try {
+      await window.dc.invoke('share-reading', { lang: viewLang, x: r.left, y: r.bottom + 4 });
+    } catch (err) {
+      console.error('공유 메뉴 실패:', err);
     }
   });
   $('again').addEventListener('click', () => window.dc.send('throw-again'));

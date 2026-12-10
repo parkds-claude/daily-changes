@@ -11,14 +11,14 @@
     "몸과 마음"
   ],
   "tray": {
-    "throw_now": "🪙 지금 뽑기",
-    "last_reading": "🔮 마지막 괘 다시 보기",
-    "history": "📜 히스토리",
+    "throw_now": "지금 뽑기",
+    "last_reading": "마지막 괘 다시 보기",
+    "history": "히스토리",
     "language": "언어",
     "knock_time": "노크 시간",
     "knock_off": "노크 끄기",
     "knock_at": "매일 {hour}시",
-    "autostart": "🚀 로그인 시 자동 시작",
+    "autostart": "로그인 시 자동 시작",
     "quit": "종료"
   },
   "knock": {
@@ -69,7 +69,10 @@
     "lines_show_all": "여섯 효 보기",
     "lines_hide_all": "여섯 효 접기",
     "view_en": "영어로 보기",
-    "view_ko": "한국어로 보기"
+    "view_ko": "한국어로 보기",
+    "share": "공유하기",
+    "share_send": "보내기",
+    "share_copy": "글 복사"
   },
   "history": {
     "title": "히스토리",
