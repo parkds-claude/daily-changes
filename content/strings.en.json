@@ -72,7 +72,8 @@
     "view_ko": "View in Korean",
     "share": "Share",
     "share_send": "Send to",
-    "share_copy": "Copy text"
+    "share_copy": "Copy text",
+    "share_install": "Try it free on your Mac: {url}"
   },
   "history": {
     "title": "History",

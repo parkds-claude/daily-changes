@@ -72,7 +72,8 @@
     "view_ko": "한국어로 보기",
     "share": "공유하기",
     "share_send": "보내기",
-    "share_copy": "글 복사"
+    "share_copy": "글 복사",
+    "share_install": "맥에서 무료로 써 보기: {url}"
   },
   "history": {
     "title": "히스토리",

@@ -42,3 +42,14 @@
 - 낮음: IPC 를 결과 창이 아닌 창도 부를 수 있었다. 메뉴 자리 값을 검사하지 않았다. → 결과 창만 받고, 자리를 창 안으로 좁혔다.
 - 낮음: 메뉴 글이 설정 언어였다. → 화면에 보이는 언어로 바꿨다("공유하기" 단추와 같게).
 - 낮음(그대로 둠): 보이는 괘가 없으면 렌더러에 false 만 돌려준다. 콘솔에 한 줄 남기게만 했다.
+
+## 공유 글 끝에 설치 안내 링크
+
+- 사용자 요청: 공유하면 그림 + 글 + GitHub 링크(설치하라는 안내)가 함께 가게.
+- 그림과 글은 이미 함께 갔다. 글 맨 끝에 한 줄을 더했다: "맥에서 무료로 써 보기: https://github.com/parkds-claude/daily-changes" (영어: "Try it free on your Mac: …").
+- 주소의 정본: `package.json` 에 `homepage` 를 새로 넣었다. `main.js` `INSTALL_URL` 이 읽어 `buildShareText(payload, { link })` 에 넘긴다.
+- 링크를 글 안에 넣었다(`sharingItem.urls` 를 따로 쓰지 않음). "글 복사"로 붙여 넣어도 링크가 따라간다.
+- 저장소 공개 여부를 `gh repo view` 로 확인했다: PUBLIC.
+- 문자열 키 1개(ko · en): `result.share_install`.
+- 시험: `npm test` 31 passed(링크 시험 1개 추가), `npm run validate` 통과.
+- 실제 앱: 공유 메뉴의 글 끝 두 줄이 앱 이름 · 설치 안내 링크이고, 첨부에 `DailyChanges-49.png` 가 실린 것을 확인했다.

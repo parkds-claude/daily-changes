@@ -311,6 +311,17 @@ test('buildShareText: 64괘 × ko/en, 변효 없음 · 모두 변효 — 빈 값
   }
 });
 
+test('buildShareText: 설치 안내 링크는 글 맨 끝 한 줄, 주지 않으면 없다', () => {
+  const p = payloadFor([7, 8, 9, 7, 9, 8], 'ko', '');
+  const url = require('../package.json').homepage;
+  ok(/^https:\/\/github\.com\/[\w-]+\/daily-changes$/.test(url), 'package.json homepage: ' + url);
+  const lines = share.buildShareText(p, { link: url }).split('\n');
+  eq(lines[lines.length - 1], `맥에서 무료로 써 보기: ${url}`);
+  ok(!share.buildShareText(p).includes('http'), '링크 없이 부르면 주소가 없다');
+  const en = share.buildShareText(payloadFor([7, 8, 9, 7, 9, 8], 'en', ''), { link: url }).split('\n');
+  eq(en[en.length - 1], `Try it free on your Mac: ${url}`);
+});
+
 test('buildShareText: payload 가 없으면 throw', () => {
   let threw = false;
   try { share.buildShareText(null); } catch (_) { threw = true; }

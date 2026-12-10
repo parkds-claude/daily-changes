@@ -6,6 +6,7 @@
   "main": "main.js",
   "license": "MIT",
   "author": "parkds-claude",
+  "homepage": "https://github.com/parkds-claude/daily-changes",
   "repository": {
     "type": "git",
     "url": "https://github.com/parkds-claude/daily-changes.git"

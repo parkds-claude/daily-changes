@@ -192,6 +192,7 @@ async function savePicture(win, pic) {
 // 메뉴: 보내기 ▸ (macOS 공유 메뉴: 메시지 · 메일 · AirDrop · 메모 …) / 글 복사 (카카오톡 등에 붙여 넣기)
 // 앱은 네트워크에 직접 보내지 않는다. 보내는 일은 사용자가 고른 앱이 한다 (D3 유지).
 const shareDir = () => path.join(app.getPath('temp'), 'DailyChanges-share');
+const INSTALL_URL = require('./package.json').homepage; // 공유 글 끝의 설치 안내 주소 (정본: package.json)
 
 const SHARE_KEEP_MS = 10 * 60 * 1000; // 공유한 그림 사본을 남겨 두는 시간 (메일 · AirDrop 이 다 읽도록)
 
@@ -247,7 +248,7 @@ function lowerWhileSharing(win) {
 
 function popupShareMenu(win, payload, pos) {
   const ui = payload.strings.result; // 메뉴 글은 화면에 보이는 언어로 ("공유하기" 단추와 같게)
-  const text = share.buildShareText(payload);
+  const text = share.buildShareText(payload, { link: INSTALL_URL });
   const menu = Menu.buildFromTemplate([
     {
       role: 'shareMenu', label: ui.share_send,
