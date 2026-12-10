@@ -193,14 +193,28 @@ async function savePicture(win, pic) {
 // 앱은 네트워크에 직접 보내지 않는다. 보내는 일은 사용자가 고른 앱이 한다 (D3 유지).
 const shareDir = () => path.join(app.getPath('temp'), 'DailyChanges-share');
 
-// 비니 그림을 임시 폴더에 알아보기 쉬운 이름으로 복사한다. 지난번 사본은 지운다.
+const SHARE_KEEP_MS = 10 * 60 * 1000; // 공유한 그림 사본을 남겨 두는 시간 (메일 · AirDrop 이 다 읽도록)
+
+// 10분 넘은 사본 폴더만 지운다. 방금 공유한 사본은 받는 앱이 아직 읽고 있을 수 있다.
+function pruneShareDir() {
+  const now = Date.now();
+  for (const name of fs.readdirSync(shareDir())) {
+    const p = path.join(shareDir(), name);
+    try {
+      if (now - fs.statSync(p).mtimeMs > SHARE_KEEP_MS) fs.rmSync(p, { recursive: true, force: true });
+    } catch (_) { /* 이미 지워졌으면 그만 */ }
+  }
+}
+
+// 비니 그림을 공유마다 새 하위 폴더에 알아보기 쉬운 이름으로 복사한다.
 function shareImage(payload) {
   if (!payload.mascotImage) return [];
   const src = path.join(ROOT, 'assets', 'mascot', path.basename(payload.mascotImage));
   try {
-    fs.rmSync(shareDir(), { recursive: true, force: true });
     fs.mkdirSync(shareDir(), { recursive: true });
-    const dest = path.join(shareDir(), `DailyChanges-${String(payload.primary.num).padStart(2, '0')}.png`);
+    pruneShareDir();
+    const dir = fs.mkdtempSync(path.join(shareDir(), 's-'));
+    const dest = path.join(dir, `DailyChanges-${String(payload.primary.num).padStart(2, '0')}.png`);
     fs.copyFileSync(src, dest);
     return [dest];
   } catch (err) {
@@ -209,15 +223,30 @@ function shareImage(payload) {
   }
 }
 
-// 공유 창(메시지 · 메일)이 떠 있는 결과 창 뒤에 숨지 않도록, 공유하는 동안 맨 위 고정을 푼다.
-// 사용자가 결과 창을 다시 누르면(focus) 맨 위 고정으로 돌아간다.
+// 결과 창은 맨 위 고정(floating)이다. 공유 창(메시지 · 메일)이 그 뒤에 숨지 않게, 공유하는 동안 고정을 푼다.
+// 되돌리는 때: 공유 창이 포커스를 가져갔으면 사용자가 결과 창을 다시 누를 때(focus),
+// 메뉴를 닫은 뒤에도 결과 창이 포커스를 가지고 있으면(취소 · 글 복사) 1.5초 뒤.
+const SHARE_SETTLE_MS = 1500;
+const floatRestorers = new WeakMap(); // 창 → focus 처리기 (여러 번 눌러도 하나만 둔다)
+
+function restoreFloat(win) {
+  if (win.isDestroyed()) return;
+  const fn = floatRestorers.get(win);
+  if (fn) { win.removeListener('focus', fn); floatRestorers.delete(win); }
+  win.setAlwaysOnTop(true, 'floating');
+}
+
 function lowerWhileSharing(win) {
+  if (!floatRestorers.has(win)) {
+    const fn = () => restoreFloat(win);
+    floatRestorers.set(win, fn);
+    win.on('focus', fn);
+  }
   win.setAlwaysOnTop(false);
-  win.once('focus', () => { if (!win.isDestroyed()) win.setAlwaysOnTop(true, 'floating'); });
 }
 
 function popupShareMenu(win, payload, pos) {
-  const ui = content.loadStrings(ROOT, settings.lang).result;
+  const ui = payload.strings.result; // 메뉴 글은 화면에 보이는 언어로 ("공유하기" 단추와 같게)
   const text = share.buildShareText(payload);
   const menu = Menu.buildFromTemplate([
     {
@@ -227,7 +256,12 @@ function popupShareMenu(win, payload, pos) {
     { label: ui.share_copy, click: () => clipboard.writeText(text) },
   ]);
   lowerWhileSharing(win);
-  menu.popup({ window: win, x: pos.x, y: pos.y });
+  menu.popup({
+    window: win, x: pos.x, y: pos.y,
+    callback: () => setTimeout(() => {
+      if (!win.isDestroyed() && win.isFocused()) restoreFloat(win);
+    }, SHARE_SETTLE_MS),
+  });
 }
 
 function closeWin(kind) {
@@ -440,12 +474,18 @@ ipcMain.handle('get-reading-lang', (e, lang) => {
 // 결과 화면의 "공유하기": 지금 보이는 언어의 괘를 글로 만들어 공유 메뉴를 띄운다.
 ipcMain.handle('share-reading', (e, opts) => {
   const win = BrowserWindow.fromWebContents(e.sender);
-  if (!win || !lastReading || !lastReading.payload) return false;
+  if (!win || win !== wins.result) return false; // 결과 창에서만 부를 수 있다
+  if (!lastReading || !lastReading.payload) {
+    console.error('공유: 보이는 괘가 없음');
+    return false;
+  }
   const p = lastReading.payload;
   const lang = opts && opts.lang === 'en' ? 'en' : 'ko';
-  const num = (v) => (Number.isFinite(v) ? Math.round(v) : undefined);
+  // 메뉴 자리는 창 안으로 좁힌다. 값이 없으면 마우스 자리에 뜬다.
+  const [w, h] = win.getContentSize();
+  const clamp = (v, max) => (Number.isFinite(v) ? Math.min(Math.max(Math.round(v), 0), max) : undefined);
   const payload = buildReadingPayload(p.values, p.question, p.ts, lang);
-  popupShareMenu(win, payload, { x: num(opts && opts.x), y: num(opts && opts.y) });
+  popupShareMenu(win, payload, { x: clamp(opts && opts.x, w), y: clamp(opts && opts.y, h) });
   return true;
 });
 
