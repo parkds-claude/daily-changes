@@ -24,7 +24,7 @@
 - ⚠️ **오늘 경계할 것** / 🔍 **돌아볼 질문**
 - ✦ **변효** — 움직이는 효가 나오면 그 효의 풀이와 흐름이 향하는 괘(지괘)까지. 나머지 효는 눌러서 펼쳐 볼 수 있어요
 - 🌐 **영어로 보기**: 결과 화면 맨 아래 단추로 같은 괘를 영어로 바꿔 볼 수 있어요
-- 📤 **공유하기**: 비니 그림 · 괘 그림 · 괘사 · 오늘의 흐름 · 변효를 한 장에 담은 공유 카드를 메시지 · 메일 · AirDrop · 카카오톡으로 보내요. 설치 안내 링크도 함께 가요. 긴 글을 복사해 붙여 넣을 수도 있어요. 던질 때의 질문은 보내지 않아요
+- 📤 **공유하기**: 비니 그림 · 괘 그림 · 괘사 · 오늘의 흐름을 한 장에 담은 공유 카드를 메시지 · 메일 · AirDrop · 카카오톡으로 보내요. 설치 안내 링크도 함께 가요. 긴 글을 복사해 붙여 넣을 수도 있어요. 던질 때의 질문은 보내지 않아요
 
 ### 비니가 뽑지만, 속은 정통이에요
 
@@ -72,7 +72,7 @@ of the 64 hexagrams with a short take on the day ahead
 - ⚠️ **Watch out for** / 🔍 **Worth asking yourself**
 - ✦ **Moving lines** — with the transformed hexagram when lines move. The other lines unfold on a click
 - 🌐 **View in Korean / English**: one button at the bottom of the result switches the same reading to the other language
-- 📤 **Share**: one share card image holds Vienni's picture, the hexagram, the judgment, today's current and the moving lines. Send it through Messages, Mail, AirDrop or any share extension, with an install link, or copy the full text to paste anywhere. Your question is never included
+- 📤 **Share**: one share card image holds Vienni's picture, the hexagram, the judgment and today's current. Send it through Messages, Mail, AirDrop or any share extension, with an install link, or copy the full text to paste anywhere. Your question is never included
 
 ### Vienni draws it — but the engine is authentic
 

@@ -279,13 +279,13 @@ function payloadFor(values, lang, question) {
   };
 }
 
-test('buildShareText: 49괘 3·5효 변효 (ko) — 이름 · 괘사 · 음독 · 변효 · 지괘, 질문은 뺀다', () => {
+test('buildShareText: 49괘 (ko) — 이름 · 괘사 · 음독 · 오늘의 흐름만, 변효 · 지괘 · 질문은 뺀다', () => {
   const p = payloadFor([7, 8, 9, 7, 9, 8], 'ko', '비밀 질문');
   const text = share.buildShareText(p);
   ok(text.startsWith('䷰ 49번째 괘 · 택화혁 澤火革'), '첫 줄: ' + text.split('\n')[0]);
   ok(text.includes(p.primary.gwasa.hanmun) && text.includes(`(${p.primary.gwasa.eumdok})`), '괘사 + 음독');
-  ok(text.includes('[삼효 · 변효]') && text.includes('[오효 · 변효]'), '변효 2개');
-  ok(text.includes('[흐름이 향하는 곳]'), '지괘');
+  ok(text.includes('[오늘의 흐름]') && text.includes(p.primary.core), '오늘의 흐름');
+  ok(!text.includes('변효') && !text.includes('[흐름이 향하는 곳]'), '변효 · 지괘가 들어가면 안 된다');
   ok(!text.includes('비밀 질문'), '질문이 들어가면 안 된다');
 });
 
@@ -294,7 +294,7 @@ test('buildShareText: 영어는 음독이 없고 영문 이름을 쓴다', () =>
   const text = share.buildShareText(p);
   ok(text.startsWith('䷰ Hexagram 49 · Revolution · 澤火革'), '첫 줄: ' + text.split('\n')[0]);
   ok(!text.includes(p.primary.gwasa.eumdok || '@@'), '음독 없음');
-  ok(text.includes('[Line 3 · moving]') && text.includes('[Line 5 · moving]'), '변효 2개');
+  ok(!text.includes('moving') && !text.includes('Where this is heading'), '변효 · 지괘 없음');
 });
 
 test('buildShareText: 64괘 × ko/en, 변효 없음 · 모두 변효 — 빈 값(undefined/null) 없음', () => {

@@ -1,66 +1,66 @@
 #!/usr/bin/env python3
-"""메뉴바 템플릿 아이콘 생성 — 비니(문어 소시지) 실루엣.
+"""메뉴바 템플릿 아이콘 생성 — 易(바꿀 역) 한 글자 (설계 D18, 2026-12-11).
 
-macOS 템플릿 이미지 규칙: 검정 + 알파만 사용(다크/라이트 자동 반전).
-소시지 돔 몸통 + 아래 다리 4갈래 + 눈 2개(구멍). 6배 슈퍼샘플링.
+易 는 주역(周易)의 '역'이고 '바뀜'이라는 뜻이다. 앱 이름 DailyChanges 와 같다.
+macOS 템플릿 이미지 규칙: 검정 + 알파만 쓴다(다크/라이트 자동 반전).
+
+글꼴: Noto Sans CJK KR Bold (SIL Open Font License 1.1). 그린 그림만 저장소에 넣고 글꼴 파일은 넣지 않는다.
+필요: Pillow (`pip install pillow`), 글꼴 설치(아래 FONT_CANDIDATES 중 하나).
+실행: python3 tools/make_tray_icon.py → assets/tray.png (18px) · assets/tray@2x.png (36px)
+
+예전 비니 실루엣(D14)은 git 기록에 있다: `git show afd0fc2:tools/make_tray_icon.py`
 """
-import os, struct, zlib
+import os
+import sys
 
-SS = 6
+from PIL import Image, ImageDraw, ImageFont
 
+GLYPH = "易"
+BOX = 18.0          # 메뉴바 아이콘 칸 (pt)
+INK_SIZE = 16.0     # 글자 먹의 폭 · 높이 중 큰 쪽 (pt). 칸 네 변에 1pt 씩 남긴다
+SS = 32             # 1pt 를 32px 로 그린 뒤 줄인다
 
-def alpha_at(x, y):
-    """18px 좌표계 — 비니 실루엣."""
-    # 몸통: 캡슐 (x 4..14, 위 반원 중심 (9,7) r5, 몸통 사각 y 7..12.5)
-    body = False
-    if 4.0 <= x <= 14.0 and 7.0 <= y <= 12.5:
-        body = True
-    elif (x - 9.0) ** 2 + (y - 7.0) ** 2 <= 5.0 ** 2 and y <= 7.0:
-        body = True
-    # 다리 4갈래: 몸통 아래 y 12.5..16, 폭 1.7의 프롱
-    if not body and 12.5 <= y <= 16.0:
-        for cx in (5.2, 7.7, 10.3, 12.8):
-            if abs(x - cx) <= 0.85:
-                body = True
-                break
-    if not body:
-        return 0
-    # 눈 구멍 2개
-    for ex in (6.9, 11.1):
-        if (x - ex) ** 2 + (y - 7.2) ** 2 <= 1.15 ** 2:
-            return 0
-    return 1
+FONT_CANDIDATES = [
+    os.path.expanduser("~/Library/Fonts/NotoSansCJKkr-Bold.otf"),
+    "/Library/Fonts/NotoSansCJKkr-Bold.otf",
+]  # KR 판 otf 만 쓴다. 묶음(ttc)은 첫 글꼴이 JP 판이라 자형이 달라질 수 있다
 
 
-def make_png(size, path):
-    scale = size / 18.0
-    rows = []
-    for y in range(size):
-        row = bytearray([0])
-        for x in range(size):
-            hits = 0
-            for sy in range(SS):
-                for sx in range(SS):
-                    px = (x + (sx + 0.5) / SS) / scale
-                    py = (y + (sy + 0.5) / SS) / scale
-                    hits += alpha_at(px, py)
-            row += bytes([0, 0, 0, round(255 * hits / (SS * SS))])
-        rows.append(bytes(row))
-    raw = b"".join(rows)
-
-    def chunk(tag, data):
-        c = tag + data
-        return struct.pack(">I", len(data)) + c + struct.pack(">I", zlib.crc32(c))
-    png = (b"\x89PNG\r\n\x1a\n"
-           + chunk(b"IHDR", struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0))
-           + chunk(b"IDAT", zlib.compress(raw, 9))
-           + chunk(b"IEND", b""))
-    with open(path, "wb") as f:
-        f.write(png)
-    print(f"OK: {path} ({size}x{size})")
+def find_font():
+    for p in FONT_CANDIDATES:
+        if os.path.exists(p):
+            return p
+    sys.exit("글꼴 없음: Noto Sans CJK KR Bold 를 설치하세요 (https://github.com/notofonts/noto-cjk)")
 
 
-here = os.path.dirname(os.path.abspath(__file__))
-assets = os.path.join(here, "..", "assets")
-make_png(18, os.path.join(assets, "tray.png"))
-make_png(36, os.path.join(assets, "tray@2x.png"))
+def glyph_mask(font_path):
+    """BOX × BOX pt 칸 가운데에 먹 크기 INK_SIZE 로 그린 알파 그림 (SS 배)."""
+    n = int(BOX * SS)
+    probe = ImageFont.truetype(font_path, 1000)
+    l, t, r, b = probe.getbbox(GLYPH)
+    size = int(1000 * INK_SIZE * SS / max(r - l, b - t))
+    font = ImageFont.truetype(font_path, size)
+    l, t, r, b = font.getbbox(GLYPH)
+    im = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(im).text(((n - (r - l)) / 2 - l, (n - (b - t)) / 2 - t), GLYPH, font=font, fill=255)
+    return im
+
+
+def save_template(mask, px, path):
+    alpha = mask.resize((px, px), Image.LANCZOS)
+    out = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+    out.putalpha(alpha)
+    out.save(path, optimize=True)
+    print(f"OK: {path} ({px}x{px})")
+
+
+def main():
+    here = os.path.dirname(os.path.abspath(__file__))
+    assets = os.path.join(here, "..", "assets")
+    mask = glyph_mask(find_font())
+    save_template(mask, 18, os.path.join(assets, "tray.png"))
+    save_template(mask, 36, os.path.join(assets, "tray@2x.png"))
+
+
+if __name__ == "__main__":
+    main()
