@@ -189,7 +189,9 @@ async function savePicture(win, pic) {
 }
 
 // ---------- 공유하기 (결과 화면 맨 아래 단추, 설계 D16 · D17) ----------
-// 메뉴: 보내기 ▸ (macOS 공유 메뉴: 공유 카드 그림 + 짧은 글) / 글 복사 (긴 글, 카카오톡 등에 붙여 넣기)
+// 메뉴: 보내기 ▸ (macOS 공유 메뉴: 공유 카드 그림 + 글) / 알림 한 줄 (글을 미리 복사해 둠)
+// 카카오톡 공유 확장은 그림과 글을 함께 주면 그림만 보낸다. 그래서 메뉴를 띄울 때 글을 클립보드에 넣어 두고,
+// 사용자가 카톡 대화창에 붙여 넣게 한다 (설계 D17, 2026-12-11).
 // 앱은 네트워크에 직접 보내지 않는다. 보내는 일은 사용자가 고른 앱이 한다 (D3 유지).
 const shareDir = () => path.join(app.getPath('temp'), 'DailyChanges-share');
 const INSTALL_URL = require('./package.json').homepage; // 공유 글 끝의 설치 안내 주소 (정본: package.json)
@@ -320,12 +322,12 @@ async function popupShareMenu(win, payload, pos) {
   const ui = payload.strings.result; // 메뉴 글은 화면에 보이는 언어로 ("공유하기" 단추와 같게)
   const files = await shareFiles(payload);
   if (win.isDestroyed()) return;
+  const text = share.buildShareText(payload, { link: INSTALL_URL });
+  clipboard.writeText(text); // 그림만 받는 앱(카카오톡)에 붙여 넣을 글. 메뉴 마지막 줄로 알린다
   const menu = Menu.buildFromTemplate([
-    {
-      role: 'shareMenu', label: ui.share_send,
-      sharingItem: { texts: [share.buildShareCaption(payload, { link: INSTALL_URL })], filePaths: files },
-    },
-    { label: ui.share_copy, click: () => clipboard.writeText(share.buildShareText(payload, { link: INSTALL_URL })) },
+    { role: 'shareMenu', label: ui.share_send, sharingItem: { texts: [text], filePaths: files } },
+    { type: 'separator' },
+    { label: ui.share_copied_note, enabled: false },
   ]);
   lowerWhileSharing(win);
   menu.popup({

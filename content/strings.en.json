@@ -72,8 +72,9 @@
     "view_ko": "View in Korean",
     "share": "Share",
     "share_send": "Send to",
-    "share_copy": "Copy text",
-    "share_install": "Try it free on your Mac: {url}"
+    "share_install": "Try it free on your Mac: {url}",
+    "share_title": "Today's hexagram - {name}",
+    "share_copied_note": "Text copied. Paste it in apps that take only the picture"
   },
   "history": {
     "title": "History",

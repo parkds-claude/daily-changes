@@ -72,8 +72,9 @@
     "view_ko": "한국어로 보기",
     "share": "공유하기",
     "share_send": "보내기",
-    "share_copy": "글 복사",
-    "share_install": "맥에서 무료로 써 보기: {url}"
+    "share_install": "맥에서 무료로 써 보기: {url}",
+    "share_title": "오늘의 괘 - {name}",
+    "share_copied_note": "글은 복사해 두었어요. 카카오톡처럼 그림만 받는 앱에는 붙여 넣으세요"
   },
   "history": {
     "title": "히스토리",

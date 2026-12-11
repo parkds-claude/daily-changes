@@ -279,58 +279,40 @@ function payloadFor(values, lang, question) {
   };
 }
 
-test('buildShareText: 49괘 (ko) — 이름 · 괘사 · 음독 · 오늘의 흐름만, 변효 · 지괘 · 질문은 뺀다', () => {
-  const p = payloadFor([7, 8, 9, 7, 9, 8], 'ko', '비밀 질문');
-  const text = share.buildShareText(p);
-  ok(text.startsWith('䷰ 49번째 괘 · 택화혁 澤火革'), '첫 줄: ' + text.split('\n')[0]);
-  ok(text.includes(p.primary.gwasa.hanmun) && text.includes(`(${p.primary.gwasa.eumdok})`), '괘사 + 음독');
-  ok(text.includes('[오늘의 흐름]') && text.includes(p.primary.core), '오늘의 흐름');
-  ok(!text.includes('변효') && !text.includes('[흐름이 향하는 곳]'), '변효 · 지괘가 들어가면 안 된다');
+test('buildShareText: 20괘 (ko) — 사용자가 정한 꼴, 질문 · 괘사 · 변효는 없다', () => {
+  const url = require('../package.json').homepage;
+  const p = payloadFor([6, 8, 8, 8, 7, 7], 'ko', '비밀 질문');
+  const lines = share.buildShareText(p, { link: url }).split('\n');
+  eq(lines[0], '오늘의 괘 - 풍지관');
+  eq(lines[1], p.primary.tagline);
+  eq(lines[2], '');
+  eq(lines[3], p.primary.core);
+  eq(lines[4], '');
+  eq(lines[5], 'DailyChanges · 비엔나소시지 비니가 뽑아 주는 주역 64괘');
+  eq(lines[6], `맥에서 무료로 써 보기: ${url}`);
+  eq(lines.length, 7);
+  const text = lines.join('\n');
   ok(!text.includes('비밀 질문'), '질문이 들어가면 안 된다');
+  ok(!text.includes(p.primary.gwasa.hanmun) && !text.includes('변효'), '괘사 · 변효는 카드 그림에만');
 });
 
-test('buildShareText: 영어는 음독이 없고 영문 이름을 쓴다', () => {
-  const p = payloadFor([7, 8, 9, 7, 9, 8], 'en', '');
-  const text = share.buildShareText(p);
-  ok(text.startsWith('䷰ Hexagram 49 · Revolution · 澤火革'), '첫 줄: ' + text.split('\n')[0]);
-  ok(!text.includes(p.primary.gwasa.eumdok || '@@'), '음독 없음');
-  ok(!text.includes('moving') && !text.includes('Where this is heading'), '변효 · 지괘 없음');
+test('buildShareText: 영어 꼴, 링크 없이 부르면 6줄', () => {
+  const p = payloadFor([6, 8, 8, 8, 7, 7], 'en', '');
+  const lines = share.buildShareText(p).split('\n');
+  eq(lines[0], "Today's hexagram - Contemplation");
+  eq(lines[5], 'DailyChanges · Vienni the wiener draws your daily hexagram');
+  eq(lines.length, 6);
 });
 
-test('buildShareText: 64괘 × ko/en, 변효 없음 · 모두 변효 — 빈 값(undefined/null) 없음', () => {
+test('buildShareText: 64괘 × ko/en — 빈 값(undefined/null) 없음, 이름 · 오늘의 흐름 포함', () => {
   for (const lang of ['ko', 'en']) {
     for (const h of content.loadBase(root)) {
-      const still = h.lines.map((b) => (b ? 7 : 8));
-      const all = h.lines.map((b) => (b ? 9 : 6));
-      for (const values of [still, all]) {
-        const text = share.buildShareText(payloadFor(values, lang, ''));
-        ok(!/undefined|null|\[object/.test(text), `${lang} ${h.num}괘: 빈 값`);
-        ok(text.includes(h.gwasa.hanmun), `${lang} ${h.num}괘: 괘사`);
-      }
+      const p = payloadFor(h.lines.map((b) => (b ? 7 : 8)), lang, '');
+      const text = share.buildShareText(p, { link: 'https://example.invalid/x' });
+      ok(!/undefined|null|\[object/.test(text), `${lang} ${h.num}괘: 빈 값`);
+      ok(text.includes(lang === 'ko' ? h.name_ko : h.name_en) && text.includes(p.primary.core), `${lang} ${h.num}괘: 이름 · 흐름`);
     }
   }
-});
-
-test('buildShareText: 설치 안내 링크는 글 맨 끝 한 줄, 주지 않으면 없다', () => {
-  const p = payloadFor([7, 8, 9, 7, 9, 8], 'ko', '');
-  const url = require('../package.json').homepage;
-  ok(/^https:\/\/github\.com\/[\w-]+\/daily-changes$/.test(url), 'package.json homepage: ' + url);
-  const lines = share.buildShareText(p, { link: url }).split('\n');
-  eq(lines[lines.length - 1], `맥에서 무료로 써 보기: ${url}`);
-  ok(!share.buildShareText(p).includes('http'), '링크 없이 부르면 주소가 없다');
-  const en = share.buildShareText(payloadFor([7, 8, 9, 7, 9, 8], 'en', ''), { link: url }).split('\n');
-  eq(en[en.length - 1], `Try it free on your Mac: ${url}`);
-});
-
-test('buildShareCaption: 이름 · 요약 · 설치 안내 3줄만 (해설 · 질문 없음)', () => {
-  const p = payloadFor([7, 8, 9, 7, 9, 8], 'ko', '비밀 질문');
-  const url = require('../package.json').homepage;
-  const lines = share.buildShareCaption(p, { link: url }).split('\n');
-  eq(lines.length, 3);
-  ok(lines[0].startsWith('䷰ 49번째 괘'), lines[0]);
-  eq(lines[1], p.primary.tagline);
-  eq(lines[2], `맥에서 무료로 써 보기: ${url}`);
-  eq(share.buildShareCaption(p).split('\n').length, 2, '링크 없이 부르면 2줄');
 });
 
 test('buildShareText: payload 가 없으면 throw', () => {
