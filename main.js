@@ -298,7 +298,7 @@ async function shareFiles(payload) {
 
 // 결과 창은 맨 위 고정(floating)이다. 공유 창(메시지 · 메일)이 그 뒤에 숨지 않게, 공유하는 동안 고정을 푼다.
 // 되돌리는 때: 공유 창이 포커스를 가져갔으면 사용자가 결과 창을 다시 누를 때(focus),
-// 메뉴를 닫은 뒤에도 결과 창이 포커스를 가지고 있으면(취소 · 글 복사) 1.5초 뒤.
+// 메뉴를 닫은 뒤에도 결과 창이 포커스를 가지고 있으면(취소했을 때) 1.5초 뒤.
 const SHARE_SETTLE_MS = 1500;
 const floatRestorers = new WeakMap(); // 창 → focus 처리기 (여러 번 눌러도 하나만 둔다)
 

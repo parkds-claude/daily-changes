@@ -74,6 +74,7 @@
     "share_send": "보내기",
     "share_install": "맥에서 무료로 써 보기: {url}",
     "share_title": "오늘의 괘 - {name}",
+    "share_title_dated": "{date}의 괘 - {name}",
     "share_copied_note": "글은 복사해 두었어요. 카카오톡처럼 그림만 받는 앱에는 붙여 넣으세요"
   },
   "history": {

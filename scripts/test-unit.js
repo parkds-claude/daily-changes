@@ -304,6 +304,16 @@ test('buildShareText: 영어 꼴, 링크 없이 부르면 6줄', () => {
   eq(lines.length, 6);
 });
 
+test('buildShareText: 기록에서 연 지난 괘는 "오늘의 괘" 대신 날짜', () => {
+  const ts = new Date(2026, 11, 9, 9, 0).getTime();
+  const now = new Date(2026, 11, 11, 10, 0).getTime();
+  const ko = { ...payloadFor([6, 8, 8, 8, 7, 7], 'ko', ''), ts };
+  const en = { ...payloadFor([6, 8, 8, 8, 7, 7], 'en', ''), ts };
+  eq(share.buildShareText(ko, { now }).split('\n')[0], '12월 9일의 괘 - 풍지관');
+  eq(share.buildShareText(en, { now }).split('\n')[0], 'Hexagram of December 9 - Contemplation');
+  eq(share.buildShareText({ ...ko, ts: now - 3600 * 1000 }, { now }).split('\n')[0], '오늘의 괘 - 풍지관', '같은 날이면 오늘의 괘');
+});
+
 test('buildShareText: 64괘 × ko/en — 빈 값(undefined/null) 없음, 이름 · 오늘의 흐름 포함', () => {
   for (const lang of ['ko', 'en']) {
     for (const h of content.loadBase(root)) {

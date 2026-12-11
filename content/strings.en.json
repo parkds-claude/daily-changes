@@ -74,6 +74,7 @@
     "share_send": "Send to",
     "share_install": "Try it free on your Mac: {url}",
     "share_title": "Today's hexagram - {name}",
+    "share_title_dated": "Hexagram of {date} - {name}",
     "share_copied_note": "Text copied. Paste it in apps that take only the picture"
   },
   "history": {
